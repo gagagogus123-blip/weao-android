@@ -1,7 +1,7 @@
 {
-  "versionCode": 37,
-  "versionName": "1.10.5",
+  "versionCode": 38,
+  "versionName": "1.10.6",
   "url": "https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk",
-  "sha256": "0E250A5242493E159C42E2A97DD06C9BAE14615FE23703243EAAEEA2196AAE67",
-  "changelog": "Восемь языков интерфейса с автоматическим выбором из системы и английским fallback. Локализованы основные экраны и относительные даты."
+  "sha256": "E73D55226C89B0AEFFF14E0C519980B18EA99FF28E4F543AD19E8D5559D627C2",
+  "changelog": "Полные переводы всех экранов и истории What's New, аккуратные даты после подписей, правки FunPay и ключей за рубли."
 }

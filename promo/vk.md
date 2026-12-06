@@ -3,7 +3,7 @@
 **Картинка:** `press/social-1080x1080.png`
 
 ```text
-🎮 WEAO Companion 1.10.5 — неофициальный Android-клиент трекера WEAO
+🎮 WEAO Companion 1.10.6 — неофициальный Android-клиент трекера WEAO
 
 Статусы эксплойтов, версии Roblox, сравнение, цены и обновления — в нативном приложении на Kotlin + Jetpack Compose.
 

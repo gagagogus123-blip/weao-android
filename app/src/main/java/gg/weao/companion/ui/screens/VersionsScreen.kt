@@ -412,7 +412,7 @@ private fun VersionCard(
         }
     }
     val human = entry.humanVersion?.takeIf { it.isNotBlank() && it != entry.hash }
-    val updated = WeaoDates.relative(entry.updatedAt)
+    val updated = WeaoDates.relativeLower(entry.updatedAt)
     val absolute = WeaoDates.absolute(context, entry.updatedAt)
     val binaryType = when (platform) {
         RobloxPlatform.WINDOWS -> "WindowsPlayer"

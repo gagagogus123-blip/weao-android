@@ -72,7 +72,7 @@
     <string name="scripts_delete_message">«%1$s» будет удалён навсегда.</string>
     <string name="scripts_copied">Скрипт скопирован</string>
     <string name="scripts_saved">Скрипт сохранён</string>
-    <string name="scripts_updated">Обновлено %1$s</string>
+    <string name="scripts_updated">Обновлено: %1$s</string>
     <string name="scripts_copy">Копировать код</string>
     <string name="scripts_share">Поделиться скриптом</string>
     <string name="scripts_edit">Редактировать</string>
@@ -256,7 +256,7 @@
     <string name="badge_detected">Обнаружен</string>
     <string name="badge_undetected">Не обнаружен</string>
     <string name="badge_beta">BETA</string>
-    <string name="last_updated_short">Обновлено %1$s</string>
+    <string name="last_updated_short">Обновлено: %1$s</string>
 
     <string name="notice_title">Внимание</string>
     <string name="notice_client_mods">Эксплойты, обходящие блокировки за модификацию клиента, могут вызывать отложенные баны.</string>
@@ -346,7 +346,7 @@
     <string name="funpay_seller_stale">Не удалось обновить</string>
     <string name="funpay_seller_stale_sub">Прошлая проверка: %1$d лотов. Сейчас открываем профиль.</string>
     <string name="funpay_seller_in_stock">Лотов в наличии: %1$d</string>
-    <string name="funpay_seller_checked">Проверено %1$s</string>
+    <string name="funpay_seller_checked">Проверено: %1$s</string>
     <string name="funpay_seller_refresh">Обновить наличие</string>
     <string name="funpay_seller_lot_stock">В наличии · %1$d шт.</string>
     <string name="funpay_seller_lot_out">Нет в наличии</string>
@@ -407,7 +407,7 @@
     <string name="versions_error">Не удалось загрузить версии. Проверьте подключение.</string>
     <string name="version_unknown">Неизвестно</string>
     <string name="deploy_history">RDD</string>
-    <string name="deploy_date">Обновлено %1$s</string>
+    <string name="deploy_date">Обновлено: %1$s</string>
     <string name="platform_windows">Windows</string>
     <string name="platform_mac">Mac</string>
     <string name="platform_android">Android</string>
@@ -543,4 +543,6 @@
     <string name="log_1_2_0_body">Блок «Недавно обновились»\nПохожие эксплойты и случайный эксплойт\nЗолотая подсветка избранного\nПервый экран «Что нового»</string>
     <string name="log_1_1_0_tagline">База: избранное, поиск и темы</string>
     <string name="log_1_1_0_body">Избранное и быстрые фильтры\nИстория поиска\nКомпактный хедер и кнопка «Наверх»\nГалерея, версии Roblox и темы</string>
+    <string name="log_1_10_6_tagline">Полные переводы и аккуратные даты</string>
+    <string name="log_1_10_6_body">История What’s New переведена полностью\nЭкраны FunPay и ключей за рубли локализованы\nДаты после подписи со строчной буквы: «18 ч назад»\nМелкие правки текста и вёрстки во всех языках</string>
 </resources>

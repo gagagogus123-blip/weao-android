@@ -72,7 +72,7 @@
     <string name="scripts_delete_message">“%1$s” will be deleted permanently.</string>
     <string name="scripts_copied">Script copied</string>
     <string name="scripts_saved">Script saved</string>
-    <string name="scripts_updated">Updated %1$s</string>
+    <string name="scripts_updated">Updated: %1$s</string>
     <string name="scripts_copy">Copy code</string>
     <string name="scripts_share">Share script</string>
     <string name="scripts_edit">Edit</string>
@@ -256,7 +256,7 @@
     <string name="badge_detected">Detected</string>
     <string name="badge_undetected">Undetected</string>
     <string name="badge_beta">BETA</string>
-    <string name="last_updated_short">Updated %1$s</string>
+    <string name="last_updated_short">Updated: %1$s</string>
 
     <string name="notice_title">Heads up</string>
     <string name="notice_client_mods">Exploits that bypass client modification bans may be causing delayed bans.</string>
@@ -346,7 +346,7 @@
     <string name="funpay_seller_stale">Update failed</string>
     <string name="funpay_seller_stale_sub">Last check: %1$d lots. Opening the profile instead.</string>
     <string name="funpay_seller_in_stock">In stock: %1$d lots</string>
-    <string name="funpay_seller_checked">Checked %1$s</string>
+    <string name="funpay_seller_checked">Checked: %1$s</string>
     <string name="funpay_seller_refresh">Refresh availability</string>
     <string name="funpay_seller_lot_stock">In stock · %1$d pcs.</string>
     <string name="funpay_seller_lot_out">Out of stock</string>
@@ -407,7 +407,7 @@
     <string name="versions_error">Couldn’t load versions. Check your connection.</string>
     <string name="version_unknown">Unknown</string>
     <string name="deploy_history">RDD</string>
-    <string name="deploy_date">Updated %1$s</string>
+    <string name="deploy_date">Updated: %1$s</string>
     <string name="platform_windows">Windows</string>
     <string name="platform_mac">Mac</string>
     <string name="platform_android">Android</string>
@@ -543,4 +543,6 @@
     <string name="log_1_2_0_body">“Recently updated” block\nRelated exploits and a random exploit\nGold highlight for favorites\nFirst “What’s new” screen</string>
     <string name="log_1_1_0_tagline">The base: favorites, search and themes</string>
     <string name="log_1_1_0_body">Favorites and quick filters\nSearch history\nCompact header and back-to-top button\nGallery, Roblox versions and themes</string>
+    <string name="log_1_10_6_tagline">Complete translations and tidier dates</string>
+    <string name="log_1_10_6_body">All What’s New history is localized\nFunPay and key-market screens translated\nDates after labels are lowercase: “hace 18 h”\nSmall text and layout fixes in all languages</string>
 </resources>

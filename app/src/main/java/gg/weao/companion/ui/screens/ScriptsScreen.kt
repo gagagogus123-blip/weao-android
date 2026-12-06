@@ -328,7 +328,7 @@ private fun ScriptCard(
     onShare: () -> Unit,
     onDelete: () -> Unit
 ) {
-    val relative = WeaoDates.relative(script.updatedAt)
+    val relative = WeaoDates.relativeLower(script.updatedAt)
     Surface(
         modifier = modifier
             .fillMaxWidth()

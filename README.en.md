@@ -57,7 +57,7 @@ The app displays exploit statuses, Roblox versions, prices, detection state, rec
 - **Compare** — two exploits side by side: price, update, detection, keys, UNC/sUNC and features.
 - **Swipe deck** — fast card browsing and favorites in full mode.
 - **Favorites, history & notes** — stored locally on the device.
-- **8 languages.** English, Russian, Spanish, Portuguese, German, French, Turkish and Ukrainian. The app follows the system language and falls back to English; on Android 13+ you can also change it in the app settings.
+- **8 languages.** English, Russian, Spanish, Portuguese, German, French, Turkish and Ukrainian. Every screen, the What's New history, FunPay and the keys-for-rubles section are fully translated. The app follows the system language and falls back to English; on Android 13+ you can also change it in the app settings.
 - **Themes & modes** — system, dark, light, AMOLED; simple and full UI.
 - **In-app updates** — checks GitHub Releases and installs over the previous sideload build.
 - **No WebView** — native Compose UI with smooth transitions and a custom bottom bar.
@@ -80,11 +80,15 @@ The app displays exploit statuses, Roblox versions, prices, detection state, rec
 | --- | --- |
 | ![Español](screenshots/42-languages.png) | ![Türkçe](screenshots/43-turkce.png) |
 
+| Keys for rubles (DE) | FunPay (DE) |
+| --- | --- |
+| ![Keys für Rubel](screenshots/44-keys-de.png) | ![SynapseXseller](screenshots/45-funpay-de.png) |
+
 More in [`screenshots/`](screenshots/) and on the [project website](https://gagagogus123-blip.github.io/weao-android/).
 
 ## Download
 
-**Latest: 1.10.5** · Android 8.0+ · ~3.24 MB · free
+**Latest: 1.10.6** · Android 8.0+ · ~3.33 MB · free
 
 - [**Download WEAO.apk**](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk)
 - [Latest release](https://github.com/gagagogus123-blip/weao-android/releases/latest)
@@ -93,7 +97,7 @@ More in [`screenshots/`](screenshots/) and on the [project website](https://gaga
 SHA-256 of the current APK:
 
 ```text
-0E250A5242493E159C42E2A97DD06C9BAE14615FE23703243EAAEEA2196AAE67
+E73D55226C89B0AEFFF14E0C519980B18EA99FF28E4F543AD19E8D5559D627C2
 ```
 
 > The APK is signed with a debug key so sideload updates install over previous versions. This is intentional for direct distribution; a Google Play release would need a separate signing key and AAB.

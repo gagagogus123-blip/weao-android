@@ -446,7 +446,7 @@ private fun AvailabilityCard(
     availableCount: Int,
     onRefresh: () -> Unit
 ) {
-    val checkedRelative = WeaoDates.relative(state.checkedAt)
+    val checkedRelative = WeaoDates.relativeLower(state.checkedAt)
     Row(
         modifier = Modifier
             .fillMaxWidth()

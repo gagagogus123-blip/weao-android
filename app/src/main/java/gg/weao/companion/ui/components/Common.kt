@@ -474,7 +474,7 @@ fun CompactExploitCard(
 ) {
     val accent = if (exploit.updateStatus) WEAOGreen else WEAORed
     val shape = RoundedCornerShape(14.dp)
-    val relative = WeaoDates.relative(exploit.updatedAt)
+    val relative = WeaoDates.relativeLower(exploit.updatedAt)
     Row(
         modifier = modifier
             .width(176.dp)
@@ -632,7 +632,7 @@ fun ExploitCard(
     )
     val isIdeal = isIdealRecommendation(exploit)
     val shape = MaterialTheme.shapes.medium
-    val relativeUpdate = WeaoDates.relative(exploit.updatedAt)
+    val relativeUpdate = WeaoDates.relativeLower(exploit.updatedAt)
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val cardScale by animateFloatAsState(

@@ -67,6 +67,18 @@ object WeaoDates {
         }
     }
 
+    /**
+     * Same as [relative], but suitable after a label: "Updated: yesterday"
+     * instead of "Updated: Yesterday". The first character is lowercased in
+     * the app language; languages whose relative dates start with a digit are
+     * unchanged.
+     */
+    fun relativeLower(timestamp: Long?): String? {
+        val value = relative(timestamp) ?: return null
+        if (value.isEmpty()) return value
+        return value.replaceFirstChar { it.lowercase(dateLocale) }
+    }
+
     fun absolute(context: Context, timestamp: Long?): String? {
         if (timestamp == null || timestamp <= 0L) return null
         return DateUtils.formatDateTime(

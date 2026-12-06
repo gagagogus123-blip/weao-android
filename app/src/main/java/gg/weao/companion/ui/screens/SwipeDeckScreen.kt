@@ -947,7 +947,7 @@ private fun DeckCard(
                 )
             }
 
-            val relativeUpdate = WeaoDates.relative(exploit.updatedAt)
+            val relativeUpdate = WeaoDates.relativeLower(exploit.updatedAt)
             val owner = exploit.owner?.takeIf { it.isNotBlank() }
             if (relativeUpdate != null || owner != null) {
                 Spacer(Modifier.weight(0.4f))
