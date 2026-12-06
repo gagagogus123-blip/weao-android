@@ -154,6 +154,12 @@ For security issues, use [SECURITY.md](SECURITY.md) instead of a public issue.
 
 Source code is licensed under the [MIT License](LICENSE). Third-party names, logos, data and images are not covered by this license — see [NOTICE](NOTICE).
 
+## Share
+
+- [X / Twitter](https://twitter.com/intent/tweet?text=WEAO%20Companion%20%E2%80%94%20Android%20WEAO%20tracker&url=https%3A%2F%2Fgagagogus123-blip.github.io%2Fweao-android%2F)
+- [Telegram](https://t.me/share/url?url=https%3A%2F%2Fgagagogus123-blip.github.io%2Fweao-android%2F&text=WEAO%20Companion%20%E2%80%94%20Android%20WEAO%20tracker)
+- [Reddit](https://www.reddit.com/submit?url=https%3A%2F%2Fgagagogus123-blip.github.io%2Fweao-android%2F&title=WEAO%20Companion%20%E2%80%94%20Android%20WEAO%20tracker)
+
 ---
 
 <p align="center">

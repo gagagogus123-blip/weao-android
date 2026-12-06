@@ -182,6 +182,13 @@ Issues и pull request'ы приветствуются. Пожалуйста, н
 
 Код распространяется по [MIT License](LICENSE). Сторонние названия, логотипы, данные и изображения не покрываются этой лицензией — см. [NOTICE](NOTICE).
 
+## Поделиться проектом
+
+- [X / Twitter](https://twitter.com/intent/tweet?text=WEAO%20Companion%20%E2%80%94%20Android-%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%20%D1%82%D1%80%D0%B5%D0%BA%D0%B5%D1%80%D0%B0%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BB%D0%BE%D0%B9%D1%82%D0%BE%D0%B2&url=https%3A%2F%2Fgagagogus123-blip.github.io%2Fweao-android%2F)
+- [Telegram](https://t.me/share/url?url=https%3A%2F%2Fgagagogus123-blip.github.io%2Fweao-android%2F&text=WEAO%20Companion%20%E2%80%94%20Android-%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%20%D1%82%D1%80%D0%B5%D0%BA%D0%B5%D1%80%D0%B0%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BB%D0%BE%D0%B9%D1%82%D0%BE%D0%B2)
+- [ВКонтакте](https://vk.com/share.php?url=https%3A%2F%2Fgagagogus123-blip.github.io%2Fweao-android%2F&title=WEAO%20Companion%20%E2%80%94%20Android-%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%20%D1%82%D1%80%D0%B5%D0%BA%D0%B5%D1%80%D0%B0)
+- [Reddit](https://www.reddit.com/submit?url=https%3A%2F%2Fgagagogus123-blip.github.io%2Fweao-android%2F&title=WEAO%20Companion%20%E2%80%94%20Android%20WEAO%20tracker)
+
 ---
 
 <p align="center">
