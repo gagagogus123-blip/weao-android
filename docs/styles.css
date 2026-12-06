@@ -188,7 +188,8 @@ footer { border-top: 1px solid var(--border); padding: 30px 0 40px; margin-top: 
 @media (max-width: 900px) {
   .hero-grid, .about-grid, .download-card { grid-template-columns: 1fr; }
   .hero { padding-top: 48px; }
-  .hero-visual { order: -1; }
+  .hero-visual { order: 0; }
+  .nav-actions .btn-ghost { display: none; }
   .features, .gallery, .install-grid { grid-template-columns: repeat(2, 1fr); }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }
   .nav-links { display: none; }
@@ -196,6 +197,11 @@ footer { border-top: 1px solid var(--border); padding: 30px 0 40px; margin-top: 
 }
 @media (max-width: 560px) {
   .wrap { width: calc(100% - 28px); }
+  .brand { font-size: 14px; gap: 8px; }
+  .brand img { width: 30px; height: 30px; }
+  .nav { gap: 10px; }
+  .btn-small { padding: 0 12px; }
+  .phone { width: min(260px, 76%); }
   .features, .gallery, .install-grid { grid-template-columns: 1fr; }
   .hero-visual .float-card { display: none; }
   .download-card { padding: 22px; }
