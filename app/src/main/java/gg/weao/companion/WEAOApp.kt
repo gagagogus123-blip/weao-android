@@ -148,6 +148,7 @@ fun WeaoApp(
     val showUpdateSheet by viewModel.showUpdateSheet.collectAsStateWithLifecycle()
     val autoUpdate by viewModel.autoUpdate.collectAsStateWithLifecycle()
     val theme by viewModel.theme.collectAsStateWithLifecycle()
+    val accent by viewModel.accent.collectAsStateWithLifecycle()
     val uiMode by viewModel.uiMode.collectAsStateWithLifecycle()
     val simpleMode = uiMode == UiMode.SIMPLE
     val showWhatsNew by viewModel.showWhatsNew.collectAsStateWithLifecycle()
@@ -293,6 +294,8 @@ fun WeaoApp(
                 MoreScreen(
                     theme = theme,
                     onThemeChange = viewModel::setTheme,
+                    accent = accent,
+                    onAccentChange = viewModel::setAccent,
                     simpleMode = simpleMode,
                     onFullModeChange = { full ->
                         viewModel.setUiMode(if (full) UiMode.FULL else UiMode.SIMPLE)

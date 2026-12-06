@@ -548,4 +548,13 @@
     <string name="log_1_10_7_body">Animasyonlu puanlarla akıcı öneri çubukları\nKartlarda yumuşak parıltı ve nabız atan ideal seçim\nLIVE halkası, arama odağı ve yüzen başlık\nYaylı sekme simgeleri ve animasyonlu ayrıntı puanı</string>
     <string name="log_1_10_8_tagline">Yumuşak tema geçişi ve karşılaştırma</string>
     <string name="log_1_10_8_body">Temalar arasında yumuşak geçiş\nKarşılaştırmada VS rozeti ve rastgele çift\nBağlantılarda dokunma geri bildirimi\nKüçük erişilebilirlik iyileştirmeleri</string>
+    <string name="accent_title">Vurgu rengi</string>
+    <string name="accent_green">Zümrüt</string>
+    <string name="accent_blue">Okyanus</string>
+    <string name="accent_violet">Lavanta</string>
+    <string name="accent_amber">Amber</string>
+    <string name="accent_rose">Gül</string>
+    <string name="accent_teal">Turkuaz</string>
+    <string name="log_1_10_9_tagline">Altı renk vurgusu</string>
+    <string name="log_1_10_9_body">Zümrüt, Okyanus, Lavanta, Amber, Gül ve Turkuaz\nVurgu kartlara, düğmelere ve gezinmeye uygulanır\nKoyu, açık ve AMOLED için ayrı paletler\nSeçim kaydedilir</string>
 </resources>

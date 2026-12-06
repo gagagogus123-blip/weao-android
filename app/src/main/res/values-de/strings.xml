@@ -548,4 +548,13 @@
     <string name="log_1_10_7_body">Weiche Empfehlungsbalken mit animierter Punktzahl\nSanftes Kartenleuchten und pulsierende Idealawahl\nLIVE-Halo, Suchfokus und schwebender Kopfbereich\nFedernde Tab-Icons und animierte Detailwertung</string>
     <string name="log_1_10_8_tagline">Sanfte Themenwechsel und Vergleich</string>
     <string name="log_1_10_8_body">Sanfter Wechsel zwischen Themes\nVS-Badge und Zufallspaar im Vergleich\nDruckfeedback für Link-Zeilen\nKleine Verbesserungen der Barrierefreiheit</string>
+    <string name="accent_title">Akzentfarbe</string>
+    <string name="accent_green">Smaragd</string>
+    <string name="accent_blue">Ozean</string>
+    <string name="accent_violet">Lavendel</string>
+    <string name="accent_amber">Bernstein</string>
+    <string name="accent_rose">Rose</string>
+    <string name="accent_teal">Türkis</string>
+    <string name="log_1_10_9_tagline">Sechs Farbakzente</string>
+    <string name="log_1_10_9_body">Smaragd, Ozean, Lavendel, Bernstein, Rose und Türkis\nDer Akzent gilt für Karten, Buttons und Navigation\nEigene Paletten für Dunkel, Hell und AMOLED\nDie Auswahl wird gespeichert</string>
 </resources>

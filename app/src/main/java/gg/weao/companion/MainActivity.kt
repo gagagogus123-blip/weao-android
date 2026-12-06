@@ -37,6 +37,7 @@ class MainActivity : ComponentActivity() {
         WeaoDates.updateLocale(this)
         setContent {
             val theme by viewModel.theme.collectAsStateWithLifecycle()
+            val accent by viewModel.accent.collectAsStateWithLifecycle()
             val exploits by viewModel.exploits.collectAsStateWithLifecycle()
             var minimumElapsed by rememberSaveable { mutableStateOf(false) }
             var maximumElapsed by rememberSaveable { mutableStateOf(false) }
@@ -55,7 +56,7 @@ class MainActivity : ComponentActivity() {
                 !maximumElapsed &&
                 (!minimumElapsed || (exploits.isLoading && exploits.exploits.isEmpty()))
 
-            WeaoTheme(theme = theme) {
+            WeaoTheme(theme = theme, accent = accent) {
                 Box(Modifier.fillMaxSize()) {
                     WeaoApp(viewModel, suppressOverlays = showLaunch)
                     AnimatedVisibility(

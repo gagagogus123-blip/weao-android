@@ -61,6 +61,7 @@ The app displays exploit statuses, Roblox versions, prices, detection state, rec
 - **Lively UI** — animated recommendation bars, soft card glows, LIVE pulse, search focus, a floating header and springy tab icons.
 - **Smooth theme switching** — dark, light and AMOLED colors animate instead of snapping.
 - **Compare** — VS badge, random pair and a springy response when both exploits are selected.
+- **6 color accents** — Emerald, Ocean, Lavender, Amber, Rose and Teal. The accent applies to cards, buttons, chips and navigation, with separate dark, light and AMOLED palettes. Your choice is saved.
 - **Themes & modes** — system, dark, light, AMOLED; simple and full UI.
 - **In-app updates** — checks GitHub Releases and installs over the previous sideload build.
 - **No WebView** — native Compose UI with smooth transitions and a custom bottom bar.
@@ -95,11 +96,15 @@ The app displays exploit statuses, Roblox versions, prices, detection state, rec
 | --- | --- |
 | ![Compare](screenshots/48-compare-light.png) | ![Compare](screenshots/49-compare-filled.png) |
 
+| Color accents | Amber | Ocean |
+| --- | --- | --- |
+| ![Accents](screenshots/50-accents.png) | ![Amber](screenshots/51-accent-amber.png) | ![Ocean](screenshots/52-accent-ocean.png) |
+
 More in [`screenshots/`](screenshots/) and on the [project website](https://gagagogus123-blip.github.io/weao-android/).
 
 ## Download
 
-**Latest: 1.10.8** · Android 8.0+ · ~3.34 MB · free
+**Latest: 1.10.9** · Android 8.0+ · ~3.35 MB · free
 
 - [**Download WEAO.apk**](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk)
 - [Latest release](https://github.com/gagagogus123-blip/weao-android/releases/latest)
@@ -108,7 +113,7 @@ More in [`screenshots/`](screenshots/) and on the [project website](https://gaga
 SHA-256 of the current APK:
 
 ```text
-D4D0FE7479A2F8CC9D2D8FAF7067F637EBF52DBDDC228424757887DC78A352D8
+4FC5AB8FB20882E26E8F3C1D8F88F793551F401DC6B2576E76F391F6276F687A
 ```
 
 > The APK is signed with a debug key so sideload updates install over previous versions. This is intentional for direct distribution; a Google Play release would need a separate signing key and AAB.

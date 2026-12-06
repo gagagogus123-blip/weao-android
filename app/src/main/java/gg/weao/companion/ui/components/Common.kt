@@ -162,8 +162,7 @@ fun LivePill(modifier: Modifier = Modifier, offline: Boolean = false) {
         ),
         label = "liveHalo"
     )
-    val accent = if (offline) MaterialTheme.colorScheme.tertiary
-    else MaterialTheme.colorScheme.primary
+    val accent = if (offline) WEAOAmber else WEAOGreen
     val dotColor = if (offline) WEAOAmber else WEAOGreen
     Row(
         modifier = modifier
@@ -848,11 +847,14 @@ fun displayVersion(version: String): String {
 }
 
 @Composable
-fun recommendationColor(score: Int): Color = when {
-    score >= 85 -> MaterialTheme.colorScheme.primary
-    score >= 70 -> MaterialTheme.colorScheme.secondary
-    score >= 55 -> MaterialTheme.colorScheme.tertiary
-    else -> MaterialTheme.colorScheme.error
+fun recommendationColor(score: Int): Color {
+    val light = isLightTheme()
+    return when {
+        score >= 85 -> if (light) StatusGreen else WEAOGreen
+        score >= 70 -> if (light) StatusBlue else WEAOBlue
+        score >= 55 -> if (light) Color(0xFFB45309) else WEAOAmber
+        else -> if (light) StatusRed else WEAORed
+    }
 }
 
 @Composable
@@ -942,10 +944,13 @@ fun RecommendationBar(
 }
 
 @Composable
-fun scoreColor(score: Int): Color = when {
-    score >= 90 -> MaterialTheme.colorScheme.primary
-    score >= 60 -> MaterialTheme.colorScheme.tertiary
-    else -> MaterialTheme.colorScheme.error
+fun scoreColor(score: Int): Color {
+    val light = isLightTheme()
+    return when {
+        score >= 90 -> if (light) StatusGreen else WEAOGreen
+        score >= 60 -> if (light) Color(0xFFB45309) else WEAOAmber
+        else -> if (light) StatusRed else WEAORed
+    }
 }
 
 @Composable
@@ -1170,7 +1175,7 @@ fun ClientModsNotice(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val accent = MaterialTheme.colorScheme.tertiary
+    val accent = WEAOAmber
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = MaterialTheme.shapes.medium,

@@ -1,7 +1,7 @@
 {
-  "versionCode": 40,
-  "versionName": "1.10.8",
-  "url": "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.8/WEAO.apk",
-  "sha256": "D4D0FE7479A2F8CC9D2D8FAF7067F637EBF52DBDDC228424757887DC78A352D8",
-  "changelog": "Плавная смена темы, обновлённый экран сравнения с VS-бейджем и случайной парой, отклик на нажатие в ссылках и мелкие улучшения доступности."
+  "versionCode": 41,
+  "versionName": "1.10.9",
+  "url": "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.9/WEAO.apk",
+  "sha256": "4FC5AB8FB20882E26E8F3C1D8F88F793551F401DC6B2576E76F391F6276F687A",
+  "changelog": "Шесть цветовых акцентов: изумруд, океан, лаванда, янтарь, роза и бирюза. Акцент применяется к карточкам, кнопкам и навигации, отдельно для тёмной, светлой и AMOLED-темы."
 }

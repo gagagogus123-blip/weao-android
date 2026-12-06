@@ -1,6 +1,9 @@
 package gg.weao.companion.ui.screens
 
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -24,6 +27,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material.icons.rounded.Casino
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material.icons.rounded.ChevronRight
 import androidx.compose.material.icons.rounded.Cloud
 import androidx.compose.material.icons.rounded.CompareArrows
@@ -56,6 +60,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -69,6 +75,7 @@ import gg.weao.companion.ui.components.CardDivider
 import gg.weao.companion.ui.components.InfoCard
 import gg.weao.companion.ui.components.LinkRow
 import gg.weao.companion.ui.theme.AppTheme
+import gg.weao.companion.ui.theme.AppAccent
 import gg.weao.companion.util.openUrl
 import kotlinx.coroutines.launch
 
@@ -76,6 +83,8 @@ import kotlinx.coroutines.launch
 fun MoreScreen(
     theme: AppTheme,
     onThemeChange: (AppTheme) -> Unit,
+    accent: AppAccent,
+    onAccentChange: (AppAccent) -> Unit,
     simpleMode: Boolean,
     onFullModeChange: (Boolean) -> Unit,
     onRandomExploit: () -> Unit,
@@ -228,7 +237,73 @@ fun MoreScreen(
                     }
                 }
             }
-        }
+            }
+            item(key = "accent") {
+                InfoCard(
+                    title = stringResource(R.string.accent_title),
+                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp)
+                ) {
+                    Text(
+                        text = stringResource(accent.labelRes),
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.primary
+                    )
+                    Spacer(Modifier.height(10.dp))
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        AppAccent.entries.forEach { option ->
+                            val selected = accent == option
+                            val scale by animateFloatAsState(
+                                targetValue = if (selected) 1.12f else 1f,
+                                animationSpec = spring(
+                                    dampingRatio = Spring.DampingRatioMediumBouncy,
+                                    stiffness = Spring.StiffnessMedium
+                                ),
+                                label = "accentScale_${option.key}"
+                            )
+                            Box(
+                                modifier = Modifier
+                                    .size(38.dp)
+                                    .graphicsLayer {
+                                        scaleX = scale
+                                        scaleY = scale
+                                    }
+                                    .clip(CircleShape)
+                                    .background(option.color)
+                                    .border(
+                                        width = if (selected) 2.dp else 1.dp,
+                                        color = if (selected) {
+                                            MaterialTheme.colorScheme.onSurface
+                                        } else {
+                                            MaterialTheme.colorScheme.outlineVariant
+                                        },
+                                        shape = CircleShape
+                                    )
+                                    .clickable(
+                                        onClickLabel = stringResource(option.labelRes)
+                                    ) { onAccentChange(option) },
+                                contentAlignment = Alignment.Center
+                            ) {
+                                if (selected) {
+                                    Icon(
+                                        imageVector = Icons.Rounded.Check,
+                                        contentDescription = null,
+                                        tint = if (option.color.luminance() > 0.6f) {
+                                            Color.Black
+                                        } else {
+                                            Color.White
+                                        },
+                                        modifier = Modifier.size(18.dp)
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            }
 
         item(key = "discover") {
             InfoCard(

@@ -548,4 +548,13 @@
     <string name="log_1_10_7_body">Barres de recommandation fluides avec score animé\nHalo doux sur les cartes et choix idéal pulsant\nHalo LIVE, focus de recherche et en-tête flottant\nIcônes d’onglets élastiques et score animé</string>
     <string name="log_1_10_8_tagline">Transitions de thème et comparaison</string>
     <string name="log_1_10_8_body">Bascule fluide entre les thèmes\nBadge VS et paire aléatoire dans Comparer\nRetour au toucher sur les liens\nPetites améliorations d’accessibilité</string>
+    <string name="accent_title">Couleur d’accent</string>
+    <string name="accent_green">Émeraude</string>
+    <string name="accent_blue">Océan</string>
+    <string name="accent_violet">Lavande</string>
+    <string name="accent_amber">Ambre</string>
+    <string name="accent_rose">Rose</string>
+    <string name="accent_teal">Turquoise</string>
+    <string name="log_1_10_9_tagline">Six accents de couleur</string>
+    <string name="log_1_10_9_body">Émeraude, Océan, Lavande, Ambre, Rose et Turquoise\nL’accent s’applique aux cartes, boutons et navigation\nPalettes pour thème sombre, clair et AMOLED\nLe choix est enregistré</string>
 </resources>

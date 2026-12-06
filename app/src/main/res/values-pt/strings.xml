@@ -548,4 +548,13 @@
     <string name="log_1_10_7_body">Barras de recomendação suaves com pontuação animada\nBrilho suave nos cartões e escolha ideal pulsante\nHalo LIVE, foco de busca e cabeçalho flutuante\nÍcones de abas elásticos e pontuação animada</string>
     <string name="log_1_10_8_tagline">Transições de tema e comparação</string>
     <string name="log_1_10_8_body">Troca suave entre temas\nSelo VS e par aleatório em Comparar\nResposta ao toque nos links\nPequenas melhorias de acessibilidade</string>
+    <string name="accent_title">Cor de destaque</string>
+    <string name="accent_green">Esmeralda</string>
+    <string name="accent_blue">Oceano</string>
+    <string name="accent_violet">Lavanda</string>
+    <string name="accent_amber">Âmbar</string>
+    <string name="accent_rose">Rosa</string>
+    <string name="accent_teal">Turquesa</string>
+    <string name="log_1_10_9_tagline">Seis acentos de cor</string>
+    <string name="log_1_10_9_body">Esmeralda, Oceano, Lavanda, Âmbar, Rosa e Turquesa\nO acento é aplicado a cartões, botões e navegação\nPaletas para tema escuro, claro e AMOLED\nA escolha é salva</string>
 </resources>

@@ -548,4 +548,13 @@
     <string name="log_1_10_7_body">Плавні смуги рекомендацій з анімованою оцінкою\nМ’яке світіння карток і пульсуючий ідеальний вибір\nHalo LIVE, фокус пошуку й плаваюча шапка\nПружні іконки вкладок і анімована оцінка в деталях</string>
     <string name="log_1_10_8_tagline">Плавна зміна теми й порівняння</string>
     <string name="log_1_10_8_body">Плавний перехід між темами\nVS-бейдж і випадкова пара в порівнянні\nВідгук на натискання в посиланнях\nДрібні покращення доступності</string>
+    <string name="accent_title">Колір акценту</string>
+    <string name="accent_green">Смарагд</string>
+    <string name="accent_blue">Океан</string>
+    <string name="accent_violet">Лаванда</string>
+    <string name="accent_amber">Бурштин</string>
+    <string name="accent_rose">Троянда</string>
+    <string name="accent_teal">Бірюза</string>
+    <string name="log_1_10_9_tagline">Шість кольорових акцентів</string>
+    <string name="log_1_10_9_body">Смарагд, Океан, Лаванда, Бурштин, Троянда й Бірюза\nАкцент застосовується до карток, кнопок і навігації\nОкремі палітри для темної, світлої та AMOLED-теми\nВибір зберігається</string>
 </resources>

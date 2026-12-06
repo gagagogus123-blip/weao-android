@@ -21,6 +21,7 @@ import gg.weao.companion.data.VersionKind
 import gg.weao.companion.data.WeaoApi
 import gg.weao.companion.data.WeaoHttpException
 import gg.weao.companion.ui.theme.AppTheme
+import gg.weao.companion.ui.theme.AppAccent
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -83,6 +84,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _theme = MutableStateFlow(AppTheme.fromKey(prefs.getString(KEY_THEME, null)))
     val theme: StateFlow<AppTheme> = _theme.asStateFlow()
+
+    private val _accent = MutableStateFlow(AppAccent.fromKey(prefs.getString(KEY_ACCENT, null)))
+    val accent: StateFlow<AppAccent> = _accent.asStateFlow()
 
     private val _uiMode = MutableStateFlow(
         UiMode.fromKey(prefs.getString(KEY_UI_MODE, null))
@@ -571,6 +575,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         prefs.edit().putString(KEY_THEME, theme.key).apply()
     }
 
+    fun setAccent(accent: AppAccent) {
+        _accent.value = accent
+        prefs.edit().putString(KEY_ACCENT, accent.key).apply()
+    }
+
     fun setUiMode(mode: UiMode) {
         _uiMode.value = mode
         prefs.edit().putString(KEY_UI_MODE, mode.name).apply()
@@ -606,6 +615,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private companion object {
         const val PREFS = "weao_prefs"
         const val KEY_THEME = "theme"
+        const val KEY_ACCENT = "accent"
         const val KEY_UI_MODE = "ui_mode"
         const val KEY_FAVORITES = "favorites"
         const val KEY_RECENT_SEARCHES = "recent_searches"
@@ -618,6 +628,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         const val STALE_AFTER_MS = 90_000L
         const val SELLER_STALE_AFTER_MS = 5 * 60_000L
         const val UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60_000L
-        const val WHATS_NEW_CODE = 34
+        const val WHATS_NEW_CODE = 35
     }
 }

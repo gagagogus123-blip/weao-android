@@ -17,6 +17,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.SideEffect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.TextStyle
@@ -59,6 +60,59 @@ enum class AppTheme(val key: String) {
     companion object {
         fun fromKey(key: String?): AppTheme = entries.firstOrNull { it.key == key } ?: DARK
     }
+}
+
+enum class AppAccent(
+    val key: String,
+    val labelRes: Int,
+    val color: Color,
+    val secondary: Color,
+    val tertiary: Color
+) {
+    GREEN("green", R.string.accent_green, WEAOGreen, WEAOBlue, WEAOAmber),
+    BLUE("blue", R.string.accent_blue, Color(0xFF3B82F6), Color(0xFF06B6D4), Color(0xFFA78BFA)),
+    VIOLET("violet", R.string.accent_violet, Color(0xFFA78BFA), Color(0xFF60A5FA), Color(0xFFF472B6)),
+    AMBER("amber", R.string.accent_amber, Color(0xFFF59E0B), Color(0xFFFB923C), WEAOGreen),
+    ROSE("rose", R.string.accent_rose, Color(0xFFF472B6), Color(0xFFC084FC), WEAOAmber),
+    TEAL("teal", R.string.accent_teal, Color(0xFF2DD4BF), Color(0xFF38BDF8), WEAOAmber);
+
+    companion object {
+        fun fromKey(key: String?): AppAccent = entries.firstOrNull { it.key == key } ?: GREEN
+    }
+}
+
+private fun accentScheme(base: ColorScheme, accent: AppAccent, dark: Boolean): ColorScheme {
+    fun tone(color: Color): Color =
+        if (dark) color else lerp(color, Color.Black, 0.35f)
+
+    fun container(color: Color): Color =
+        if (dark) lerp(color, Color.Black, 0.68f)
+        else lerp(color, Color.White, 0.84f)
+
+    fun onContainer(color: Color): Color =
+        if (dark) lerp(color, Color.White, 0.72f)
+        else lerp(color, Color.Black, 0.58f)
+
+    val primary = tone(accent.color)
+    val secondary = tone(accent.secondary)
+    val tertiary = tone(accent.tertiary)
+    val onAccent = if (dark) Color(0xFF07110B) else Color.White
+    return base.copy(
+        primary = primary,
+        onPrimary = onAccent,
+        primaryContainer = container(accent.color),
+        onPrimaryContainer = onContainer(accent.color),
+        inversePrimary = accent.color,
+        secondary = secondary,
+        onSecondary = onAccent,
+        secondaryContainer = container(accent.secondary),
+        onSecondaryContainer = onContainer(accent.secondary),
+        tertiary = tertiary,
+        onTertiary = onAccent,
+        tertiaryContainer = container(accent.tertiary),
+        onTertiaryContainer = onContainer(accent.tertiary),
+        surfaceTint = primary
+    )
 }
 
 private val DarkColors = darkColorScheme(
@@ -239,18 +293,23 @@ val WeaoShapes = Shapes(
 fun isLightTheme(): Boolean = MaterialTheme.colorScheme.background.luminance() > 0.5f
 
 @Composable
-fun WeaoTheme(theme: AppTheme, content: @Composable () -> Unit) {
+fun WeaoTheme(
+    theme: AppTheme,
+    accent: AppAccent = AppAccent.GREEN,
+    content: @Composable () -> Unit
+) {
     val systemDark = isSystemInDarkTheme()
     val dark = when (theme) {
         AppTheme.SYSTEM -> systemDark
         AppTheme.DARK, AppTheme.AMOLED -> true
         AppTheme.LIGHT -> false
     }
-    val colors = when {
+    val baseColors = when {
         theme == AppTheme.AMOLED -> AmoledColors
         dark -> DarkColors
         else -> LightColors
     }
+    val colors = accentScheme(baseColors, accent, dark)
     val animatedColors = animatedScheme(colors)
 
     val view = LocalView.current
