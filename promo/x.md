@@ -7,7 +7,7 @@
 **1/4**
 
 ```text
-WEAO Companion 1.10.9 — неофициальный Android-клиент трекера WEAO.
+WEAO Companion 1.10.10 — неофициальный Android-клиент трекера WEAO.
 
 Статусы эксплойтов, версии Roblox, сравнение, цены и обновления в нативном Kotlin + Jetpack Compose приложении. Без WebView, рекламы и аккаунтов.
 
@@ -47,7 +47,7 @@ GitHub: https://github.com/gagagogus123-blip/weao-android
 ## Короткий пост
 
 ```text
-WEAO Companion 1.10.9 — нативный Android-клиент трекера WEAO: статусы, версии, сравнение, цены и обновления. Kotlin + Compose, без рекламы и аккаунтов.
+WEAO Companion 1.10.10 — нативный Android-клиент трекера WEAO: статусы, версии, сравнение, цены и обновления. Kotlin + Compose, без рекламы и аккаунтов.
 
 https://github.com/gagagogus123-blip/weao-android/releases/latest
 

@@ -1,10 +1,14 @@
 package gg.weao.companion.ui.screens
 
+import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -63,7 +67,9 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -100,7 +106,18 @@ fun MoreScreen(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val haptic = LocalHapticFeedback.current
     val linkError = stringResource(R.string.open_link_error)
+
+    fun selectTheme(option: AppTheme) {
+        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        onThemeChange(option)
+    }
+
+    fun selectAccent(option: AppAccent) {
+        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+        onAccentChange(option)
+    }
 
     fun open(url: String) {
         openUrl(context, url) {
@@ -218,7 +235,7 @@ fun MoreScreen(
                             .fillMaxWidth()
                             .clip(RoundedCornerShape(10.dp))
                             .background(rowBackground)
-                            .clickable { onThemeChange(option) }
+                            .clickable { selectTheme(option) }
                             .padding(horizontal = 8.dp, vertical = 6.dp),
                         verticalAlignment = Alignment.CenterVertically
                     ) {
@@ -232,7 +249,7 @@ fun MoreScreen(
                         )
                         RadioButton(
                             selected = selected,
-                            onClick = { onThemeChange(option) }
+                            onClick = { selectTheme(option) }
                         )
                     }
                 }
@@ -244,11 +261,39 @@ fun MoreScreen(
                     contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp)
                 ) {
                     Text(
-                        text = stringResource(accent.labelRes),
+                        text = stringResource(R.string.accent_subtitle),
                         style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.primary
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
-                    Spacer(Modifier.height(10.dp))
+                    Spacer(Modifier.height(6.dp))
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        AnimatedContent(
+                            targetState = accent,
+                            transitionSpec = {
+                                fadeIn(tween(180)) togetherWith fadeOut(tween(120))
+                            },
+                            label = "accentName"
+                        ) { option ->
+                            Text(
+                                text = stringResource(option.labelRes),
+                                style = MaterialTheme.typography.bodyMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                        Spacer(Modifier.width(8.dp))
+                        Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
+                            listOf(accent.color, accent.secondary, accent.tertiary).forEach { dot ->
+                                Box(
+                                    Modifier
+                                        .size(6.dp)
+                                        .clip(CircleShape)
+                                        .background(dot)
+                                )
+                            }
+                        }
+                    }
+                    Spacer(Modifier.height(8.dp))
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.SpaceBetween,
@@ -257,7 +302,7 @@ fun MoreScreen(
                         AppAccent.entries.forEach { option ->
                             val selected = accent == option
                             val scale by animateFloatAsState(
-                                targetValue = if (selected) 1.12f else 1f,
+                                targetValue = if (selected) 1.10f else 1f,
                                 animationSpec = spring(
                                     dampingRatio = Spring.DampingRatioMediumBouncy,
                                     stiffness = Spring.StiffnessMedium
@@ -266,38 +311,44 @@ fun MoreScreen(
                             )
                             Box(
                                 modifier = Modifier
-                                    .size(38.dp)
-                                    .graphicsLayer {
-                                        scaleX = scale
-                                        scaleY = scale
-                                    }
-                                    .clip(CircleShape)
-                                    .background(option.color)
-                                    .border(
-                                        width = if (selected) 2.dp else 1.dp,
-                                        color = if (selected) {
-                                            MaterialTheme.colorScheme.onSurface
-                                        } else {
-                                            MaterialTheme.colorScheme.outlineVariant
-                                        },
-                                        shape = CircleShape
-                                    )
+                                    .size(48.dp)
                                     .clickable(
                                         onClickLabel = stringResource(option.labelRes)
-                                    ) { onAccentChange(option) },
+                                    ) { selectAccent(option) },
                                 contentAlignment = Alignment.Center
                             ) {
-                                if (selected) {
-                                    Icon(
-                                        imageVector = Icons.Rounded.Check,
-                                        contentDescription = null,
-                                        tint = if (option.color.luminance() > 0.6f) {
-                                            Color.Black
-                                        } else {
-                                            Color.White
-                                        },
-                                        modifier = Modifier.size(18.dp)
-                                    )
+                                Box(
+                                    modifier = Modifier
+                                        .size(38.dp)
+                                        .graphicsLayer {
+                                            scaleX = scale
+                                            scaleY = scale
+                                        }
+                                        .clip(CircleShape)
+                                        .background(option.color)
+                                        .border(
+                                            width = if (selected) 2.dp else 1.dp,
+                                            color = if (selected) {
+                                                MaterialTheme.colorScheme.onSurface
+                                            } else {
+                                                MaterialTheme.colorScheme.outlineVariant
+                                            },
+                                            shape = CircleShape
+                                        ),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    if (selected) {
+                                        Icon(
+                                            imageVector = Icons.Rounded.Check,
+                                            contentDescription = null,
+                                            tint = if (option.color.luminance() > 0.6f) {
+                                                Color.Black
+                                            } else {
+                                                Color.White
+                                            },
+                                            modifier = Modifier.size(18.dp)
+                                        )
+                                    }
                                 }
                             }
                         }

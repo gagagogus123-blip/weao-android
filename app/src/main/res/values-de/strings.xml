@@ -549,6 +549,7 @@
     <string name="log_1_10_8_tagline">Sanfte Themenwechsel und Vergleich</string>
     <string name="log_1_10_8_body">Sanfter Wechsel zwischen Themes\nVS-Badge und Zufallspaar im Vergleich\nDruckfeedback für Link-Zeilen\nKleine Verbesserungen der Barrierefreiheit</string>
     <string name="accent_title">Akzentfarbe</string>
+    <string name="accent_subtitle">Gilt für Buttons, Karten und Navigation</string>
     <string name="accent_green">Smaragd</string>
     <string name="accent_blue">Ozean</string>
     <string name="accent_violet">Lavendel</string>
@@ -557,4 +558,6 @@
     <string name="accent_teal">Türkis</string>
     <string name="log_1_10_9_tagline">Sechs Farbakzente</string>
     <string name="log_1_10_9_body">Smaragd, Ozean, Lavendel, Bernstein, Rose und Türkis\nDer Akzent gilt für Karten, Buttons und Navigation\nEigene Paletten für Dunkel, Hell und AMOLED\nDie Auswahl wird gespeichert</string>
+    <string name="log_1_10_10_tagline">Angenehmer im Detail</string>
+    <string name="log_1_10_10_body">Größere, klarere Akzentauswahl\nWeicher Übergang des Farbnamens\nHinweis, wo der Akzent gilt\nStabile Prozent- und Zählerziffern\nHaptisches Feedback bei Theme- und Akzentwahl</string>
 </resources>

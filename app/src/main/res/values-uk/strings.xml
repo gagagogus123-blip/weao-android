@@ -549,6 +549,7 @@
     <string name="log_1_10_8_tagline">Плавна зміна теми й порівняння</string>
     <string name="log_1_10_8_body">Плавний перехід між темами\nVS-бейдж і випадкова пара в порівнянні\nВідгук на натискання в посиланнях\nДрібні покращення доступності</string>
     <string name="accent_title">Колір акценту</string>
+    <string name="accent_subtitle">Застосовується до кнопок, карток і навігації</string>
     <string name="accent_green">Смарагд</string>
     <string name="accent_blue">Океан</string>
     <string name="accent_violet">Лаванда</string>
@@ -557,4 +558,6 @@
     <string name="accent_teal">Бірюза</string>
     <string name="log_1_10_9_tagline">Шість кольорових акцентів</string>
     <string name="log_1_10_9_body">Смарагд, Океан, Лаванда, Бурштин, Троянда й Бірюза\nАкцент застосовується до карток, кнопок і навігації\nОкремі палітри для темної, світлої та AMOLED-теми\nВибір зберігається</string>
+    <string name="log_1_10_10_tagline">Приємніше в деталях</string>
+    <string name="log_1_10_10_body">Більший і зрозуміліший вибір акценту\nПлавна поява назви кольору\nПідказка, де застосовується акцент\nСтабільні цифри відсотків і лічильників\nТактильний відгук під час вибору теми й акценту</string>
 </resources>

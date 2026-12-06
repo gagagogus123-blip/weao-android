@@ -549,6 +549,7 @@
     <string name="log_1_10_8_tagline">Yumuşak tema geçişi ve karşılaştırma</string>
     <string name="log_1_10_8_body">Temalar arasında yumuşak geçiş\nKarşılaştırmada VS rozeti ve rastgele çift\nBağlantılarda dokunma geri bildirimi\nKüçük erişilebilirlik iyileştirmeleri</string>
     <string name="accent_title">Vurgu rengi</string>
+    <string name="accent_subtitle">Düğmelere, kartlara ve gezinmeye uygulanır</string>
     <string name="accent_green">Zümrüt</string>
     <string name="accent_blue">Okyanus</string>
     <string name="accent_violet">Lavanta</string>
@@ -557,4 +558,6 @@
     <string name="accent_teal">Turkuaz</string>
     <string name="log_1_10_9_tagline">Altı renk vurgusu</string>
     <string name="log_1_10_9_body">Zümrüt, Okyanus, Lavanta, Amber, Gül ve Turkuaz\nVurgu kartlara, düğmelere ve gezinmeye uygulanır\nKoyu, açık ve AMOLED için ayrı paletler\nSeçim kaydedilir</string>
+    <string name="log_1_10_10_tagline">Ayrıntılarda daha keyifli</string>
+    <string name="log_1_10_10_body">Daha büyük ve net vurgu seçici\nYumuşak renk adı geçişi\nVurgunun nerede kullanıldığına dair ipucu\nSabit yüzde ve sayaç rakamları\nTema ve vurgu seçiminde dokunsal geri bildirim</string>
 </resources>

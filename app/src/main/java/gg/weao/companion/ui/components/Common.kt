@@ -936,7 +936,7 @@ fun RecommendationBar(
         Spacer(Modifier.width(6.dp))
         Text(
             text = "$shownScore%",
-            style = MaterialTheme.typography.labelSmall,
+            style = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum"),
             fontWeight = FontWeight.SemiBold,
             color = color
         )
@@ -983,7 +983,7 @@ fun ScoreBar(
             )
             Text(
                 text = "$animatedValue%",
-                style = MaterialTheme.typography.titleSmall,
+                style = MaterialTheme.typography.titleSmall.copy(fontFeatureSettings = "tnum"),
                 fontWeight = FontWeight.SemiBold,
                 color = color
             )

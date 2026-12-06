@@ -104,7 +104,7 @@ More in [`screenshots/`](screenshots/) and on the [project website](https://gaga
 
 ## Download
 
-**Latest: 1.10.9** · Android 8.0+ · ~3.35 MB · free
+**Latest: 1.10.10** · Android 8.0+ · ~3.35 MB · free
 
 - [**Download WEAO.apk**](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk)
 - [Latest release](https://github.com/gagagogus123-blip/weao-android/releases/latest)
@@ -113,7 +113,7 @@ More in [`screenshots/`](screenshots/) and on the [project website](https://gaga
 SHA-256 of the current APK:
 
 ```text
-4FC5AB8FB20882E26E8F3C1D8F88F793551F401DC6B2576E76F391F6276F687A
+8965C64CE540F96BB8EB2BE96D8E79A14529633020F98BBE843F053021704FBB
 ```
 
 > The APK is signed with a debug key so sideload updates install over previous versions. This is intentional for direct distribution; a Google Play release would need a separate signing key and AAB.

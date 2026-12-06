@@ -550,6 +550,7 @@
     <string name="log_1_10_8_tagline">Smooth theme transitions and comparison</string>
     <string name="log_1_10_8_body">Smooth switch between themes\nVS badge and random pair in Compare\nPress feedback on link rows\nSmall accessibility improvements</string>
     <string name="accent_title">Accent color</string>
+    <string name="accent_subtitle">Applied to buttons, cards and navigation</string>
     <string name="accent_green">Emerald</string>
     <string name="accent_blue">Ocean</string>
     <string name="accent_violet">Lavender</string>
@@ -558,4 +559,6 @@
     <string name="accent_teal">Teal</string>
     <string name="log_1_10_9_tagline">Six color accents</string>
     <string name="log_1_10_9_body">Emerald, Ocean, Lavender, Amber, Rose and Teal\nThe accent applies to cards, buttons and navigation\nSeparate dark, light and AMOLED palettes\nYour choice is saved</string>
+    <string name="log_1_10_10_tagline">Pleasanter in the details</string>
+    <string name="log_1_10_10_body">Larger, clearer accent picker\nSmooth color-name transition\nHint where the accent is applied\nStable percentage and counter digits\nHaptic feedback for theme and accent selection</string>
 </resources>

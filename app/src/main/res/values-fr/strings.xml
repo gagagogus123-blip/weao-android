@@ -549,6 +549,7 @@
     <string name="log_1_10_8_tagline">Transitions de thème et comparaison</string>
     <string name="log_1_10_8_body">Bascule fluide entre les thèmes\nBadge VS et paire aléatoire dans Comparer\nRetour au toucher sur les liens\nPetites améliorations d’accessibilité</string>
     <string name="accent_title">Couleur d’accent</string>
+    <string name="accent_subtitle">Appliqué aux boutons, cartes et navigation</string>
     <string name="accent_green">Émeraude</string>
     <string name="accent_blue">Océan</string>
     <string name="accent_violet">Lavande</string>
@@ -557,4 +558,6 @@
     <string name="accent_teal">Turquoise</string>
     <string name="log_1_10_9_tagline">Six accents de couleur</string>
     <string name="log_1_10_9_body">Émeraude, Océan, Lavande, Ambre, Rose et Turquoise\nL’accent s’applique aux cartes, boutons et navigation\nPalettes pour thème sombre, clair et AMOLED\nLe choix est enregistré</string>
+    <string name="log_1_10_10_tagline">Plus agréable dans les détails</string>
+    <string name="log_1_10_10_body">Sélecteur d’accent plus grand et clair\nTransition douce du nom de couleur\nIndication de l’application de l’accent\nChiffres stables dans les pourcentages et compteurs\nRetour haptique lors du choix du thème et de l’accent</string>
 </resources>

@@ -549,6 +549,7 @@
     <string name="log_1_10_8_tagline">Transiciones de tema y comparación</string>
     <string name="log_1_10_8_body">Cambio suave entre temas\nInsignia VS y pareja aleatoria en Comparar\nRespuesta al pulsar en enlaces\nPequeñas mejoras de accesibilidad</string>
     <string name="accent_title">Color de acento</string>
+    <string name="accent_subtitle">Se aplica a botones, tarjetas y navegación</string>
     <string name="accent_green">Esmeralda</string>
     <string name="accent_blue">Océano</string>
     <string name="accent_violet">Lavanda</string>
@@ -557,4 +558,6 @@
     <string name="accent_teal">Turquesa</string>
     <string name="log_1_10_9_tagline">Seis acentos de color</string>
     <string name="log_1_10_9_body">Esmeralda, Océano, Lavanda, Ámbar, Rosa y Turquesa\nEl acento se aplica a tarjetas, botones y navegación\nPaletas para tema oscuro, claro y AMOLED\nLa elección se guarda</string>
+    <string name="log_1_10_10_tagline">Más agradable en los detalles</string>
+    <string name="log_1_10_10_body">Selector de acento más grande y claro\nTransición suave del nombre del color\nPista sobre dónde se aplica el acento\nDígitos estables en porcentajes y contadores\nRespuesta háptica al elegir tema y acento</string>
 </resources>
