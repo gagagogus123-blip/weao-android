@@ -1,0 +1,33 @@
+# Gradle
+.gradle/
+.kotlin/
+build/
+app/build/
+.tools/
+local.properties
+
+# IDE
+.idea/
+*.iml
+.DS_Store
+Thumbs.db
+
+# APK / AAB / keys
+*.apk
+*.aab
+*.keystore
+*.jks
+*.p12
+
+# Temp captures and local test files
+frames*/
+*.mp4
+tmp_page*.html
+test_prefs*.xml
+final_check*.apk
+final_short*.apk
+release_apk*.apk
+upload_check*.apk
+
+# Logs
+*.log

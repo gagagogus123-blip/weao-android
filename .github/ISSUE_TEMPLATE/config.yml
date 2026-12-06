@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Сайт и FAQ
+    url: https://gagagogus123-blip.github.io/weao-android/
+    about: Скачивание, установка и частые вопросы
+  - name: GitHub Releases
+    url: https://github.com/gagagogus123-blip/weao-android/releases
+    about: APK, история версий и контрольные суммы

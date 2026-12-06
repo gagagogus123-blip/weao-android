@@ -1,0 +1,623 @@
+﻿package gg.weao.companion
+
+import android.app.Application
+import android.content.Context
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import gg.weao.companion.data.CacheStore
+import gg.weao.companion.data.ChangelogEntry
+import gg.weao.companion.data.Exploit
+import gg.weao.companion.data.ExploitFilters
+import gg.weao.companion.data.ExploitNotesStore
+import gg.weao.companion.data.FunPayLot
+import gg.weao.companion.data.FunPaySeller
+import gg.weao.companion.data.RobloxVersions
+import gg.weao.companion.data.SavedScript
+import gg.weao.companion.data.SavedScriptsStore
+import gg.weao.companion.data.UpdateChecker
+import gg.weao.companion.data.UiMode
+import gg.weao.companion.data.UpdateInfo
+import gg.weao.companion.data.VersionKind
+import gg.weao.companion.data.WeaoApi
+import gg.weao.companion.data.WeaoHttpException
+import gg.weao.companion.ui.theme.AppTheme
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.withContext
+import java.io.File
+import java.io.IOException
+import java.util.UUID
+
+data class ExploitsUiState(
+    val exploits: List<Exploit> = emptyList(),
+    val isLoading: Boolean = false,
+    val isRefreshing: Boolean = false,
+    val error: String? = null,
+    val lastSync: Long? = null,
+    val fromCache: Boolean = false
+)
+
+data class VersionsUiState(
+    val current: RobloxVersions? = null,
+    val future: RobloxVersions? = null,
+    val past: RobloxVersions? = null,
+    val isLoading: Boolean = false,
+    val isRefreshing: Boolean = false,
+    val error: String? = null,
+    val lastSync: Long? = null,
+    val fromCache: Boolean = false
+)
+
+data class FunPaySellerState(
+    val isLoading: Boolean = false,
+    val lots: List<FunPayLot> = FunPaySeller.lots,
+    val stock: Map<String, Int> = emptyMap(),
+    val parsedLots: Int = 0,
+    val checkedAt: Long? = null,
+    val error: Boolean = false
+)
+
+data class UpdateUiState(
+    val isChecking: Boolean = false,
+    val available: Boolean = false,
+    val info: UpdateInfo? = null,
+    val isDownloading: Boolean = false,
+    val progress: Float = 0f,
+    val downloadedPath: String? = null,
+    val error: Boolean = false,
+    val checkCompleted: Boolean = false,
+    val lastChecked: Long? = null
+)
+
+class MainViewModel(application: Application) : AndroidViewModel(application) {
+
+    private val api = WeaoApi(application)
+    private val prefs = application.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
+
+    private val _theme = MutableStateFlow(AppTheme.fromKey(prefs.getString(KEY_THEME, null)))
+    val theme: StateFlow<AppTheme> = _theme.asStateFlow()
+
+    private val _uiMode = MutableStateFlow(
+        UiMode.fromKey(prefs.getString(KEY_UI_MODE, null))
+    )
+    val uiMode: StateFlow<UiMode> = _uiMode.asStateFlow()
+
+    private val _exploits = MutableStateFlow(ExploitsUiState(isLoading = true))
+    val exploits: StateFlow<ExploitsUiState> = _exploits.asStateFlow()
+
+    private val _versions = MutableStateFlow(VersionsUiState(isLoading = true))
+    val versions: StateFlow<VersionsUiState> = _versions.asStateFlow()
+
+    private val _filters = MutableStateFlow(ExploitFilters())
+    val filters: StateFlow<ExploitFilters> = _filters.asStateFlow()
+
+    private val _favorites = MutableStateFlow(loadFavorites())
+    val favorites: StateFlow<Set<String>> = _favorites.asStateFlow()
+
+    private val _recentSearches = MutableStateFlow(loadRecentSearches())
+    val recentSearches: StateFlow<List<String>> = _recentSearches.asStateFlow()
+
+    private val _recentlyViewed = MutableStateFlow(loadRecentlyViewed())
+    val recentlyViewed: StateFlow<List<String>> = _recentlyViewed.asStateFlow()
+
+    private val _funPaySeller = MutableStateFlow(FunPaySellerState())
+    val funPaySeller: StateFlow<FunPaySellerState> = _funPaySeller.asStateFlow()
+    private var sellerRefreshInFlight = false
+
+    private val _savedScripts = MutableStateFlow(SavedScriptsStore.load(prefs))
+    val savedScripts: StateFlow<List<SavedScript>> = _savedScripts.asStateFlow()
+
+    private val _exploitNotes = MutableStateFlow(ExploitNotesStore.load(prefs))
+    val exploitNotes: StateFlow<Map<String, String>> = _exploitNotes.asStateFlow()
+
+    private val _updateState = MutableStateFlow(UpdateUiState())
+    val updateState: StateFlow<UpdateUiState> = _updateState.asStateFlow()
+
+    private val _showUpdateSheet = MutableStateFlow(false)
+    val showUpdateSheet: StateFlow<Boolean> = _showUpdateSheet.asStateFlow()
+
+    private val _autoUpdate = MutableStateFlow(prefs.getBoolean(KEY_AUTO_UPDATE, true))
+    val autoUpdate: StateFlow<Boolean> = _autoUpdate.asStateFlow()
+    private var updateCheckInFlight = false
+    private var lastUpdateCheck = 0L
+
+    private val _showWhatsNew = MutableStateFlow(
+        prefs.getInt(KEY_LAST_SEEN_VERSION, 0) < WHATS_NEW_CODE
+    )
+    val showWhatsNew: StateFlow<Boolean> = _showWhatsNew.asStateFlow()
+
+    private val exploitsMutex = Mutex()
+    private val versionsMutex = Mutex()
+
+    init {
+        viewModelScope.launch {
+            loadExploitsCache()
+            refreshExploitsNow()
+        }
+        viewModelScope.launch {
+            loadVersionsCache()
+            refreshVersionsNow()
+        }
+        viewModelScope.launch {
+            delay(1600)
+            if (_autoUpdate.value) {
+                checkForUpdates(force = false, showSheet = false)
+            }
+        }
+    }
+
+    private suspend fun loadExploitsCache() {
+        val cached = api.cachedExploits() ?: return
+        _exploits.update { current ->
+            if (current.exploits.isNotEmpty() || current.lastSync != null) {
+                current
+            } else {
+                current.copy(
+                    exploits = cached.value,
+                    isLoading = false,
+                    lastSync = cached.savedAt,
+                    fromCache = true
+                )
+            }
+        }
+    }
+
+    private suspend fun refreshExploitsNow() {
+        if (!exploitsMutex.tryLock()) return
+        try {
+            _exploits.update {
+                it.copy(
+                    isLoading = it.exploits.isEmpty(),
+                    isRefreshing = it.exploits.isNotEmpty(),
+                    error = null
+                )
+            }
+            try {
+                val list = api.fetchExploits()
+                _exploits.value = ExploitsUiState(
+                    exploits = list,
+                    isLoading = false,
+                    isRefreshing = false,
+                    lastSync = System.currentTimeMillis(),
+                    fromCache = false
+                )
+            } catch (t: Throwable) {
+                if (t is CancellationException) throw t
+                _exploits.update {
+                    it.copy(
+                        isLoading = false,
+                        isRefreshing = false,
+                        error = errorMessage(t)
+                    )
+                }
+            }
+        } finally {
+            exploitsMutex.unlock()
+        }
+    }
+
+    private suspend fun loadVersionsCache() {
+        val current = api.cachedVersions(VersionKind.CURRENT)
+        val future = api.cachedVersions(VersionKind.FUTURE)
+        val past = api.cachedVersions(VersionKind.PAST)
+        if (current == null && future == null && past == null) return
+        _versions.update { state ->
+            if (state.current != null || state.future != null || state.past != null) {
+                state
+            } else {
+                state.copy(
+                    current = current?.value,
+                    future = future?.value,
+                    past = past?.value,
+                    isLoading = false,
+                    lastSync = listOfNotNull(current, future, past).maxOfOrNull { it.savedAt },
+                    fromCache = true
+                )
+            }
+        }
+    }
+
+    private suspend fun refreshVersionsNow() {
+        if (!versionsMutex.tryLock()) return
+        try {
+            _versions.update {
+                it.copy(
+                    isLoading = it.current == null,
+                    isRefreshing = it.current != null,
+                    error = null
+                )
+            }
+            val results = withContext(Dispatchers.IO) {
+                VersionKind.entries.map { kind ->
+                    val result = try {
+                        api.fetchVersions(kind)
+                    } catch (t: Throwable) {
+                        if (t is CancellationException) throw t
+                        null
+                    }
+                    kind to result
+                }
+            }
+            val successful = results.mapNotNull { (kind, value) -> value?.let { kind to it } }.toMap()
+            if (successful.isEmpty()) {
+                _versions.update {
+                    it.copy(
+                        isLoading = false,
+                        isRefreshing = false,
+                        error = errorMessage(IOException())
+                    )
+                }
+                return
+            }
+            _versions.update { state ->
+                state.copy(
+                    current = successful[VersionKind.CURRENT] ?: state.current,
+                    future = successful[VersionKind.FUTURE] ?: state.future,
+                    past = successful[VersionKind.PAST] ?: state.past,
+                    isLoading = false,
+                    isRefreshing = false,
+                    error = null,
+                    lastSync = System.currentTimeMillis(),
+                    fromCache = false
+                )
+            }
+        } finally {
+            versionsMutex.unlock()
+        }
+    }
+
+    fun refreshExploits() {
+        viewModelScope.launch { refreshExploitsNow() }
+    }
+
+    fun refreshVersions() {
+        viewModelScope.launch { refreshVersionsNow() }
+    }
+
+    fun refreshIfStale() {
+        val now = System.currentTimeMillis()
+        if (now - (_exploits.value.lastSync ?: 0L) > STALE_AFTER_MS) refreshExploits()
+        if (now - (_versions.value.lastSync ?: 0L) > STALE_AFTER_MS) refreshVersions()
+    }
+
+    fun refreshFunPaySeller(force: Boolean = false) {
+        val current = _funPaySeller.value
+        val now = System.currentTimeMillis()
+        if (!force &&
+            !current.error &&
+            current.checkedAt != null &&
+            now - current.checkedAt < SELLER_STALE_AFTER_MS
+        ) {
+            return
+        }
+        if (sellerRefreshInFlight || current.isLoading) return
+        sellerRefreshInFlight = true
+        _funPaySeller.update { it.copy(isLoading = true, error = false) }
+        viewModelScope.launch {
+            try {
+                val knownTitles = (
+                    _exploits.value.exploits.map { it.title } +
+                        FunPaySeller.lots.mapNotNull { it.exploitTitle }
+                    ).distinctBy { it.lowercase() }
+                val availability = FunPaySeller.fetchAvailability(knownTitles)
+                _funPaySeller.value = FunPaySellerState(
+                    isLoading = false,
+                    lots = availability.lots,
+                    stock = availability.stock,
+                    parsedLots = availability.parsedLots,
+                    checkedAt = System.currentTimeMillis(),
+                    error = false
+                )
+            } catch (t: Throwable) {
+                if (t is CancellationException) throw t
+                _funPaySeller.update { it.copy(isLoading = false, error = true) }
+            } finally {
+                sellerRefreshInFlight = false
+            }
+        }
+    }
+
+    fun setFilters(filters: ExploitFilters) {
+        _filters.value = filters
+    }
+
+    fun resetFilters() {
+        _filters.value = ExploitFilters()
+    }
+
+    fun toggleFavorite(id: String) {
+        if (id.isBlank()) return
+        val updated = _favorites.value.toMutableSet()
+        if (!updated.add(id)) updated.remove(id)
+        _favorites.value = updated
+        prefs.edit().putStringSet(KEY_FAVORITES, updated).apply()
+    }
+
+    fun setExploitNote(id: String, rawNote: String) {
+        if (id.isBlank()) return
+        val note = rawNote.trim()
+        val updated = _exploitNotes.value.toMutableMap()
+        if (note.isEmpty()) updated.remove(id) else updated[id] = note
+        _exploitNotes.value = updated
+        ExploitNotesStore.save(prefs, updated)
+    }
+
+    fun setAutoUpdate(enabled: Boolean) {
+        _autoUpdate.value = enabled
+        prefs.edit().putBoolean(KEY_AUTO_UPDATE, enabled).apply()
+        if (enabled) {
+            checkForUpdates(force = false, showSheet = false)
+        }
+    }
+
+    fun checkForUpdates(force: Boolean = false, showSheet: Boolean = true) {
+        val now = System.currentTimeMillis()
+        if (!force &&
+            _updateState.value.checkCompleted &&
+            now - lastUpdateCheck < UPDATE_CHECK_INTERVAL_MS
+        ) {
+            if (_updateState.value.available && showSheet) {
+                _showUpdateSheet.value = true
+            }
+            return
+        }
+        if (updateCheckInFlight) {
+            if (showSheet) _showUpdateSheet.value = true
+            return
+        }
+        updateCheckInFlight = true
+        if (showSheet) _showUpdateSheet.value = true
+        _updateState.update {
+            it.copy(
+                isChecking = true,
+                error = false,
+                checkCompleted = false
+            )
+        }
+        viewModelScope.launch {
+            try {
+                val info = UpdateChecker.fetchUpdateInfo()
+                val available = info.versionCode > BuildConfig.VERSION_CODE
+                lastUpdateCheck = System.currentTimeMillis()
+                if (available) {
+                    _updateState.value = UpdateUiState(
+                        isChecking = false,
+                        available = true,
+                        info = info,
+                        checkCompleted = true,
+                        lastChecked = lastUpdateCheck
+                    )
+                    _showUpdateSheet.value = true
+                    if (_autoUpdate.value) downloadUpdate()
+                } else {
+                    _updateState.value = UpdateUiState(
+                        isChecking = false,
+                        available = false,
+                        checkCompleted = true,
+                        lastChecked = lastUpdateCheck
+                    )
+                    if (showSheet) _showUpdateSheet.value = true
+                }
+            } catch (t: Throwable) {
+                if (t is CancellationException) throw t
+                lastUpdateCheck = System.currentTimeMillis()
+                _updateState.update {
+                    it.copy(
+                        isChecking = false,
+                        error = true,
+                        checkCompleted = true,
+                        lastChecked = lastUpdateCheck
+                    )
+                }
+                if (showSheet) _showUpdateSheet.value = true
+            } finally {
+                updateCheckInFlight = false
+            }
+        }
+    }
+
+    fun downloadUpdate() {
+        val info = _updateState.value.info ?: return
+        if (_updateState.value.isDownloading) return
+        val destination = UpdateChecker.updateFile(getApplication(), info.versionCode)
+        _updateState.update {
+            it.copy(
+                isDownloading = true,
+                progress = 0f,
+                error = false,
+                downloadedPath = null
+            )
+        }
+        _showUpdateSheet.value = true
+        viewModelScope.launch {
+            try {
+                val expected = info.sha256
+                if (destination.exists() &&
+                    !expected.isNullOrBlank() &&
+                    UpdateChecker.sha256(destination).equals(expected, ignoreCase = true)
+                ) {
+                    _updateState.update {
+                        it.copy(
+                            isDownloading = false,
+                            progress = 1f,
+                            downloadedPath = destination.absolutePath
+                        )
+                    }
+                    return@launch
+                }
+                destination.delete()
+                val file = UpdateChecker.downloadUpdate(info, destination) { progress ->
+                    _updateState.update { it.copy(progress = progress) }
+                }
+                _updateState.update {
+                    it.copy(
+                        isDownloading = false,
+                        progress = 1f,
+                        downloadedPath = file.absolutePath
+                    )
+                }
+            } catch (t: Throwable) {
+                if (t is CancellationException) throw t
+                destination.delete()
+                _updateState.update {
+                    it.copy(
+                        isDownloading = false,
+                        progress = 0f,
+                        error = true
+                    )
+                }
+            }
+        }
+    }
+
+    fun dismissUpdateSheet() {
+        _showUpdateSheet.value = false
+    }
+
+    fun saveScript(id: String?, title: String, code: String, note: String?) {
+        val cleanTitle = title.trim()
+        val cleanCode = code.trim()
+        if (cleanTitle.isBlank() || cleanCode.isBlank()) return
+        val now = System.currentTimeMillis()
+        val existing = id?.let { scriptId -> _savedScripts.value.firstOrNull { it.id == scriptId } }
+        val script = if (existing != null) {
+            existing.copy(
+                title = cleanTitle,
+                code = cleanCode,
+                note = note?.trim()?.takeIf { it.isNotBlank() },
+                updatedAt = now
+            )
+        } else {
+            SavedScript(
+                id = UUID.randomUUID().toString(),
+                title = cleanTitle,
+                code = cleanCode,
+                note = note?.trim()?.takeIf { it.isNotBlank() },
+                createdAt = now,
+                updatedAt = now
+            )
+        }
+        val updated = (listOf(script) + _savedScripts.value.filterNot { it.id == script.id })
+            .sortedByDescending { it.updatedAt }
+        _savedScripts.value = updated
+        SavedScriptsStore.save(prefs, updated)
+    }
+
+    fun deleteScript(id: String) {
+        val updated = _savedScripts.value.filterNot { it.id == id }
+        _savedScripts.value = updated
+        SavedScriptsStore.save(prefs, updated)
+    }
+
+    fun rememberSearch(raw: String) {
+        val query = raw.trim()
+        if (query.length < 2) return
+        val updated = (listOf(query) + _recentSearches.value.filterNot {
+            it.equals(query, ignoreCase = true)
+        }).take(MAX_RECENT_SEARCHES)
+        _recentSearches.value = updated
+        prefs.edit().putString(KEY_RECENT_SEARCHES, updated.joinToString(SEARCH_SEPARATOR)).apply()
+    }
+
+    fun clearRecentSearches() {
+        _recentSearches.value = emptyList()
+        prefs.edit().remove(KEY_RECENT_SEARCHES).apply()
+    }
+
+    fun markViewed(id: String) {
+        if (id.isBlank()) return
+        val updated = (listOf(id) + _recentlyViewed.value.filterNot { it == id })
+            .take(MAX_RECENTLY_VIEWED)
+        _recentlyViewed.value = updated
+        prefs.edit()
+            .putString(KEY_RECENTLY_VIEWED, updated.joinToString(SEARCH_SEPARATOR))
+            .apply()
+    }
+
+    fun clearRecentlyViewed() {
+        _recentlyViewed.value = emptyList()
+        prefs.edit().remove(KEY_RECENTLY_VIEWED).apply()
+    }
+
+    fun dismissWhatsNew() {
+        prefs.edit().putInt(KEY_LAST_SEEN_VERSION, WHATS_NEW_CODE).apply()
+        _showWhatsNew.value = false
+    }
+
+    private fun loadFavorites(): Set<String> =
+        prefs.getStringSet(KEY_FAVORITES, emptySet()).orEmpty().toSet()
+
+    private fun loadRecentSearches(): List<String> =
+        prefs.getString(KEY_RECENT_SEARCHES, "")
+            .orEmpty()
+            .split(SEARCH_SEPARATOR)
+            .filter { it.isNotBlank() }
+
+    private fun loadRecentlyViewed(): List<String> =
+        prefs.getString(KEY_RECENTLY_VIEWED, "")
+            .orEmpty()
+            .split(SEARCH_SEPARATOR)
+            .filter { it.isNotBlank() }
+
+    fun setTheme(theme: AppTheme) {
+        _theme.value = theme
+        prefs.edit().putString(KEY_THEME, theme.key).apply()
+    }
+
+    fun setUiMode(mode: UiMode) {
+        _uiMode.value = mode
+        prefs.edit().putString(KEY_UI_MODE, mode.name).apply()
+    }
+
+    fun clearCache() {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { CacheStore.clear(getApplication()) }
+            _exploits.update { it.copy(fromCache = false) }
+            _versions.update { it.copy(fromCache = false) }
+        }
+    }
+
+    suspend fun loadChangelogs(key: String): List<ChangelogEntry> {
+        return try {
+            api.fetchChangelogs(key)
+        } catch (t: Throwable) {
+            if (t is CancellationException) throw t
+            emptyList()
+        }
+    }
+
+    private fun errorMessage(throwable: Throwable): String {
+        val context = getApplication<Application>()
+        return when {
+            throwable is WeaoHttpException && throwable.code == 429 ->
+                context.getString(R.string.error_rate_limited)
+            throwable is IOException -> context.getString(R.string.error_network)
+            else -> context.getString(R.string.error_generic)
+        }
+    }
+
+    private companion object {
+        const val PREFS = "weao_prefs"
+        const val KEY_THEME = "theme"
+        const val KEY_UI_MODE = "ui_mode"
+        const val KEY_FAVORITES = "favorites"
+        const val KEY_RECENT_SEARCHES = "recent_searches"
+        const val KEY_RECENTLY_VIEWED = "recently_viewed"
+        const val KEY_LAST_SEEN_VERSION = "last_seen_version"
+        const val KEY_AUTO_UPDATE = "auto_update"
+        const val SEARCH_SEPARATOR = "\u001F"
+        const val MAX_RECENT_SEARCHES = 6
+        const val MAX_RECENTLY_VIEWED = 8
+        const val STALE_AFTER_MS = 90_000L
+        const val SELLER_STALE_AFTER_MS = 5 * 60_000L
+        const val UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60_000L
+        const val WHATS_NEW_CODE = 30
+    }
+}

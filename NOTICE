@@ -1,0 +1,26 @@
+# NOTICE
+
+WEAO Companion is an **unofficial** Android client for the public WhatExpsAre.Online tracker.
+
+The MIT License in [LICENSE](LICENSE) applies only to the original source code of this
+repository. It does **not** grant rights to any third-party names, trademarks, logos,
+data, screenshots or other assets.
+
+## Third-party names and assets
+
+- **WEAO / WhatExpsAre.Online** and the WEAO logo are used to identify the service this
+  unofficial client connects to. All rights belong to their respective owners.
+- **Roblox** is a trademark of Roblox Corporation. This project is not affiliated with,
+  endorsed by or sponsored by Roblox Corporation.
+- Exploit names, logos, descriptions, prices and status data are provided by the public
+  WEAO API and belong to their respective authors. They are displayed for identification
+  and informational purposes only.
+- **Montserrat** is licensed under the SIL Open Font License 1.1. The font files are
+  included for the website and app branding.
+- Screenshots in `screenshots/`, `docs/assets/` and `press/` may contain third-party
+  logos and interface elements. They are included for documentation and promotion of
+  this unofficial client.
+
+If you are a rights holder and believe an asset should be removed or attributed
+differently, please open an issue at
+<https://github.com/gagagogus123-blip/weao-android/issues>.

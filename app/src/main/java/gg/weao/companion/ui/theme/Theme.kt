@@ -1,0 +1,274 @@
+package gg.weao.companion.ui.theme
+
+import android.app.Activity
+import android.content.Context
+import android.content.ContextWrapper
+import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Shapes
+import androidx.compose.material3.Typography
+import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.SideEffect
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.core.view.WindowCompat
+import gg.weao.companion.R
+
+val WEAOGreen = Color(0xFF22C55E)
+val WEAOAmber = Color(0xFFF59E0B)
+val WEAORed = Color(0xFFEF4444)
+val WEAOBlue = Color(0xFF3B82F6)
+val WEAOPurple = Color(0xFFA78BFA)
+
+val StatusGreen = Color(0xFF15803D)
+val StatusRed = Color(0xFFB91C1C)
+val StatusBlue = Color(0xFF1D4ED8)
+
+val MontserratFamily = FontFamily(
+    Font(R.font.montserrat_400, FontWeight.Normal, FontStyle.Normal),
+    Font(R.font.montserrat_500, FontWeight.Medium, FontStyle.Normal),
+    Font(R.font.montserrat_600, FontWeight.SemiBold, FontStyle.Normal),
+    Font(R.font.montserrat_700, FontWeight.Bold, FontStyle.Normal)
+)
+
+val PoppinsFamily = FontFamily(
+    Font(R.font.poppins_semibold, FontWeight.SemiBold, FontStyle.Normal)
+)
+
+enum class AppTheme(val key: String) {
+    SYSTEM("system"),
+    DARK("dark"),
+    LIGHT("light"),
+    AMOLED("amoled");
+
+    companion object {
+        fun fromKey(key: String?): AppTheme = entries.firstOrNull { it.key == key } ?: DARK
+    }
+}
+
+private val DarkColors = darkColorScheme(
+    primary = WEAOGreen,
+    onPrimary = Color(0xFF04150A),
+    primaryContainer = Color(0xFF0E3A23),
+    onPrimaryContainer = Color(0xFFA7F3C4),
+    inversePrimary = Color(0xFF15803D),
+    secondary = WEAOBlue,
+    onSecondary = Color.White,
+    secondaryContainer = Color(0xFF1E3A8A),
+    onSecondaryContainer = Color(0xFFBFDBFE),
+    tertiary = WEAOAmber,
+    onTertiary = Color(0xFF1C1200),
+    tertiaryContainer = Color(0xFF451A03),
+    onTertiaryContainer = Color(0xFFFDE68A),
+    background = Color(0xFF1A1A1A),
+    onBackground = Color.White,
+    surface = Color(0xFF212425),
+    onSurface = Color.White,
+    surfaceVariant = Color(0xFF2A2D2E),
+    onSurfaceVariant = Color(0xFFA6A6AD),
+    surfaceTint = WEAOGreen,
+    inverseSurface = Color(0xFFE6E6E6),
+    inverseOnSurface = Color(0xFF1A1A1A),
+    error = WEAORed,
+    onError = Color.White,
+    errorContainer = Color(0xFF450A0A),
+    onErrorContainer = Color(0xFFFECACA),
+    outline = Color(0xFF45484A),
+    outlineVariant = Color(0xFF2C2F31),
+    scrim = Color.Black,
+    surfaceBright = Color(0xFF3A3D3E),
+    surfaceDim = Color(0xFF141414),
+    surfaceContainerLowest = Color(0xFF141414),
+    surfaceContainerLow = Color(0xFF1B1D1E),
+    surfaceContainer = Color(0xFF212425),
+    surfaceContainerHigh = Color(0xFF282B2C),
+    surfaceContainerHighest = Color(0xFF303334)
+)
+
+private val AmoledColors = DarkColors.copy(
+    background = Color.Black,
+    surface = Color(0xFF0B0C0C),
+    surfaceVariant = Color(0xFF17191A),
+    surfaceDim = Color.Black,
+    surfaceContainerLowest = Color.Black,
+    surfaceContainerLow = Color(0xFF050505),
+    surfaceContainer = Color(0xFF0B0C0C),
+    surfaceContainerHigh = Color(0xFF121414),
+    surfaceContainerHighest = Color(0xFF191B1B),
+    outlineVariant = Color(0xFF202223)
+)
+
+private val LightColors = lightColorScheme(
+    primary = Color(0xFF15803D),
+    onPrimary = Color.White,
+    primaryContainer = Color(0xFFDCFCE7),
+    onPrimaryContainer = Color(0xFF052E16),
+    inversePrimary = WEAOGreen,
+    secondary = Color(0xFF2563EB),
+    onSecondary = Color.White,
+    secondaryContainer = Color(0xFFDBEAFE),
+    onSecondaryContainer = Color(0xFF172554),
+    tertiary = Color(0xFFB45309),
+    onTertiary = Color.White,
+    tertiaryContainer = Color(0xFFFEF3C7),
+    onTertiaryContainer = Color(0xFF451A03),
+    background = Color(0xFFF6F7F9),
+    onBackground = Color(0xFF121417),
+    surface = Color.White,
+    onSurface = Color(0xFF121417),
+    surfaceVariant = Color(0xFFEEF0F3),
+    onSurfaceVariant = Color(0xFF5B6068),
+    surfaceTint = Color(0xFF15803D),
+    inverseSurface = Color(0xFF2B2F33),
+    inverseOnSurface = Color(0xFFF3F4F6),
+    error = Color(0xFFDC2626),
+    onError = Color.White,
+    errorContainer = Color(0xFFFEE2E2),
+    onErrorContainer = Color(0xFF7F1D1D),
+    outline = Color(0xFFC7CBD1),
+    outlineVariant = Color(0xFFE2E5E9),
+    scrim = Color.Black,
+    surfaceBright = Color.White,
+    surfaceDim = Color(0xFFE8EAED),
+    surfaceContainerLowest = Color.White,
+    surfaceContainerLow = Color(0xFFFAFBFC),
+    surfaceContainer = Color(0xFFFFFFFF),
+    surfaceContainerHigh = Color(0xFFF1F3F5),
+    surfaceContainerHighest = Color(0xFFEAEDF0)
+)
+
+val WeaoTypography = Typography(
+    displaySmall = TextStyle(
+        fontFamily = MontserratFamily,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 32.sp,
+        lineHeight = 40.sp
+    ),
+    headlineMedium = TextStyle(
+        fontFamily = MontserratFamily,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 26.sp,
+        lineHeight = 34.sp
+    ),
+    headlineSmall = TextStyle(
+        fontFamily = MontserratFamily,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 22.sp,
+        lineHeight = 30.sp
+    ),
+    titleLarge = TextStyle(
+        fontFamily = MontserratFamily,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 20.sp,
+        lineHeight = 27.sp
+    ),
+    titleMedium = TextStyle(
+        fontFamily = MontserratFamily,
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 16.sp,
+        lineHeight = 23.sp
+    ),
+    titleSmall = TextStyle(
+        fontFamily = MontserratFamily,
+        fontWeight = FontWeight.Medium,
+        fontSize = 14.sp,
+        lineHeight = 20.sp
+    ),
+    bodyLarge = TextStyle(
+        fontFamily = MontserratFamily,
+        fontWeight = FontWeight.Normal,
+        fontSize = 16.sp,
+        lineHeight = 24.sp
+    ),
+    bodyMedium = TextStyle(
+        fontFamily = MontserratFamily,
+        fontWeight = FontWeight.Normal,
+        fontSize = 14.sp,
+        lineHeight = 21.sp
+    ),
+    bodySmall = TextStyle(
+        fontFamily = MontserratFamily,
+        fontWeight = FontWeight.Normal,
+        fontSize = 12.sp,
+        lineHeight = 18.sp
+    ),
+    labelLarge = TextStyle(
+        fontFamily = MontserratFamily,
+        fontWeight = FontWeight.Medium,
+        fontSize = 14.sp,
+        lineHeight = 20.sp
+    ),
+    labelMedium = TextStyle(
+        fontFamily = MontserratFamily,
+        fontWeight = FontWeight.Medium,
+        fontSize = 12.sp,
+        lineHeight = 16.sp
+    ),
+    labelSmall = TextStyle(
+        fontFamily = MontserratFamily,
+        fontWeight = FontWeight.Medium,
+        fontSize = 10.sp,
+        lineHeight = 14.sp
+    )
+)
+
+val WeaoShapes = Shapes(
+    extraSmall = RoundedCornerShape(6.dp),
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(14.dp),
+    large = RoundedCornerShape(20.dp),
+    extraLarge = RoundedCornerShape(28.dp)
+)
+
+@Composable
+fun isLightTheme(): Boolean = MaterialTheme.colorScheme.background.luminance() > 0.5f
+
+@Composable
+fun WeaoTheme(theme: AppTheme, content: @Composable () -> Unit) {
+    val systemDark = isSystemInDarkTheme()
+    val dark = when (theme) {
+        AppTheme.SYSTEM -> systemDark
+        AppTheme.DARK, AppTheme.AMOLED -> true
+        AppTheme.LIGHT -> false
+    }
+    val colors = when {
+        theme == AppTheme.AMOLED -> AmoledColors
+        dark -> DarkColors
+        else -> LightColors
+    }
+
+    val view = LocalView.current
+    if (!view.isInEditMode) {
+        SideEffect {
+            val activity = view.context.findActivity() ?: return@SideEffect
+            WindowCompat.getInsetsController(activity.window, view).apply {
+                isAppearanceLightStatusBars = !dark
+                isAppearanceLightNavigationBars = !dark
+            }
+        }
+    }
+
+    MaterialTheme(
+        colorScheme = colors,
+        typography = WeaoTypography,
+        shapes = WeaoShapes,
+        content = content
+    )
+}
+
+private tailrec fun Context.findActivity(): Activity? = when (this) {
+    is Activity -> this
+    is ContextWrapper -> baseContext.findActivity()
+    else -> null
+}

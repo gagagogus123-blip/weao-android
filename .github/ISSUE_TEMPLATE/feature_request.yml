@@ -1,0 +1,39 @@
+name: Feature request
+description: Предложить улучшение WEAO Companion
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Опишите задачу и пользу для пользователя. Не предлагайте читы, обход античита,
+        продажу ключей или сбор персональных данных.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую проблему решает идея?
+      placeholder: "Сейчас приходится…"
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Предлагаемое решение
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Альтернативы
+    validations:
+      required: false
+
+  - type: textarea
+    id: media
+    attributes:
+      label: Скетчи или примеры
+    validations:
+      required: false

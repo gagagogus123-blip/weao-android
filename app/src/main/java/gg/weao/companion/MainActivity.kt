@@ -1,0 +1,78 @@
+package gg.weao.companion
+
+import android.os.Bundle
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.setContent
+import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.scaleOut
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import gg.weao.companion.ui.components.LaunchScreen
+import gg.weao.companion.ui.theme.WeaoTheme
+import kotlinx.coroutines.delay
+
+class MainActivity : ComponentActivity() {
+
+    private val viewModel: MainViewModel by viewModels()
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        installSplashScreen()
+        super.onCreate(savedInstanceState)
+        enableEdgeToEdge()
+        setContent {
+            val theme by viewModel.theme.collectAsStateWithLifecycle()
+            val exploits by viewModel.exploits.collectAsStateWithLifecycle()
+            var minimumElapsed by rememberSaveable { mutableStateOf(false) }
+            var maximumElapsed by rememberSaveable { mutableStateOf(false) }
+            var skipped by rememberSaveable { mutableStateOf(false) }
+
+            LaunchedEffect(Unit) {
+                delay(1000)
+                minimumElapsed = true
+            }
+            LaunchedEffect(Unit) {
+                delay(2600)
+                maximumElapsed = true
+            }
+
+            val showLaunch = !skipped &&
+                !maximumElapsed &&
+                (!minimumElapsed || (exploits.isLoading && exploits.exploits.isEmpty()))
+
+            WeaoTheme(theme = theme) {
+                Box(Modifier.fillMaxSize()) {
+                    WeaoApp(viewModel, suppressOverlays = showLaunch)
+                    AnimatedVisibility(
+                        visible = showLaunch,
+                        enter = EnterTransition.None,
+                        exit = fadeOut(tween(480)) + scaleOut(
+                            targetScale = 1.03f,
+                            animationSpec = tween(520)
+                        )
+                    ) {
+                        LaunchScreen(onSkip = { skipped = true })
+                    }
+                }
+            }
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        viewModel.refreshIfStale()
+    }
+}
