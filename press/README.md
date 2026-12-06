@@ -37,6 +37,12 @@
 - `press/qr.png` — QR на сайт.
 - `press/screenshots/` — 9 полноразмерных скриншотов.
 
+## GitHub social preview
+
+Откройте **Settings → Social preview** репозитория и загрузите
+`press/banner-1280x640.png`. Это изображение будет показываться при шаринге ссылки
+на GitHub в социальных сетях и мессенджерах.
+
 ## Контакт
 
 GitHub Issues: https://github.com/gagagogus123-blip/weao-android/issues
