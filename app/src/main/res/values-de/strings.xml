@@ -544,4 +544,6 @@
     <string name="log_1_1_0_body">Favoriten und Schnellfilter\nSuchverlauf\nKompakter Kopfbereich und Nach-oben-Button\nGalerie, Roblox-Versionen und Themes</string>
     <string name="log_1_10_6_tagline">Vollständige Übersetzungen und saubere Daten</string>
     <string name="log_1_10_6_body">Der komplette What’s-New-Verlauf ist übersetzt\nFunPay- und Key-Markets-Bildschirme lokalisiert\nDatum nach dem Label klein: „vor 18 Std.“\nKleine Text- und Layoutkorrekturen in allen Sprachen</string>
+    <string name="log_1_10_7_tagline">Eine lebendigere Oberfläche</string>
+    <string name="log_1_10_7_body">Weiche Empfehlungsbalken mit animierter Punktzahl\nSanftes Kartenleuchten und pulsierende Idealawahl\nLIVE-Halo, Suchfokus und schwebender Kopfbereich\nFedernde Tab-Icons und animierte Detailwertung</string>
 </resources>

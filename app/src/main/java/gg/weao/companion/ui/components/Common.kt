@@ -76,6 +76,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
@@ -152,6 +153,15 @@ fun LivePill(modifier: Modifier = Modifier, offline: Boolean = false) {
         ),
         label = "liveDot"
     )
+    val halo by transition.animateFloat(
+        initialValue = 0.65f,
+        targetValue = 1.45f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(1800, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "liveHalo"
+    )
     val accent = if (offline) MaterialTheme.colorScheme.tertiary
     else MaterialTheme.colorScheme.primary
     val dotColor = if (offline) WEAOAmber else WEAOGreen
@@ -162,13 +172,25 @@ fun LivePill(modifier: Modifier = Modifier, offline: Boolean = false) {
             .padding(horizontal = 8.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
-        Box(
-            Modifier
-                .size(6.dp)
-                .clip(CircleShape)
-                .background(dotColor.copy(alpha = dotAlpha))
-        )
-        Spacer(Modifier.width(5.dp))
+        Box(Modifier.size(12.dp), contentAlignment = Alignment.Center) {
+            Box(
+                Modifier
+                    .size(12.dp)
+                    .graphicsLayer {
+                        scaleX = halo
+                        scaleY = halo
+                        alpha = ((1.45f - halo) / 0.8f * 0.30f).coerceIn(0f, 0.30f)
+                    }
+                    .border(1.dp, dotColor, CircleShape)
+            )
+            Box(
+                Modifier
+                    .size(6.dp)
+                    .clip(CircleShape)
+                    .background(dotColor.copy(alpha = dotAlpha))
+            )
+        }
+        Spacer(Modifier.width(4.dp))
         Text(
             text = if (offline) stringResource(R.string.offline).uppercase()
             else stringResource(R.string.live),
@@ -475,14 +497,42 @@ fun CompactExploitCard(
     val accent = if (exploit.updateStatus) WEAOGreen else WEAORed
     val shape = RoundedCornerShape(14.dp)
     val relative = WeaoDates.relativeLower(exploit.updatedAt)
+    val light = isLightTheme()
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val scale by animateFloatAsState(
+        targetValue = if (pressed) 0.968f else 1f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessMediumLow
+        ),
+        label = "compactCardScale"
+    )
     Row(
         modifier = modifier
             .width(176.dp)
             .height(IntrinsicSize.Min)
+            .graphicsLayer {
+                scaleX = scale
+                scaleY = scale
+            }
             .clip(shape)
             .background(MaterialTheme.colorScheme.surface)
+            .background(
+                Brush.verticalGradient(
+                    listOf(
+                        if (light) Color.Black.copy(alpha = 0.02f)
+                        else Color.White.copy(alpha = 0.025f),
+                        Color.Transparent
+                    )
+                )
+            )
             .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
-            .clickable(onClick = onClick)
+            .clickable(
+                interactionSource = interaction,
+                indication = LocalIndication.current,
+                onClick = onClick
+            )
     ) {
         Box(
             Modifier
@@ -632,6 +682,7 @@ fun ExploitCard(
     )
     val isIdeal = isIdealRecommendation(exploit)
     val shape = MaterialTheme.shapes.medium
+    val light = isLightTheme()
     val relativeUpdate = WeaoDates.relativeLower(exploit.updatedAt)
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
@@ -662,6 +713,15 @@ fun ExploitCard(
             .clip(shape)
             .background(MaterialTheme.colorScheme.surface)
             .background(favoriteTint)
+            .background(
+                Brush.verticalGradient(
+                    listOf(
+                        if (light) Color.Black.copy(alpha = 0.018f)
+                        else Color.White.copy(alpha = 0.025f),
+                        Color.Transparent
+                    )
+                )
+            )
             .border(1.dp, favoriteBorder, shape)
             .clickable(
                 interactionSource = interaction,
@@ -814,6 +874,19 @@ fun RecommendationBar(
     modifier: Modifier = Modifier
 ) {
     val color = recommendationColor(rawScore)
+    val target = score.coerceIn(0, 100)
+    var revealed by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { revealed = true }
+    val progress by animateFloatAsState(
+        targetValue = if (revealed) target / 100f else 0f,
+        animationSpec = tween(720, easing = FastOutSlowInEasing),
+        label = "recommendationProgress"
+    )
+    val shownScore by animateIntAsState(
+        targetValue = if (revealed) target else 0,
+        animationSpec = tween(720, easing = FastOutSlowInEasing),
+        label = "recommendationValue"
+    )
     Row(
         modifier = modifier.fillMaxWidth(),
         verticalAlignment = Alignment.CenterVertically
@@ -821,8 +894,8 @@ fun RecommendationBar(
         Text(
             text = stringResource(
                 when {
-                    isIdeal && score >= 100 -> R.string.recommendation_ideal_short
-                    score >= 100 -> R.string.recommendation_best_short
+                    isIdeal && target >= 100 -> R.string.recommendation_ideal_short
+                    target >= 100 -> R.string.recommendation_best_short
                     else -> R.string.recommendation_short
                 }
             ),
@@ -839,14 +912,28 @@ fun RecommendationBar(
         ) {
             Box(
                 modifier = Modifier
-                    .fillMaxWidth(score.coerceIn(0, 100) / 100f)
+                    .fillMaxWidth(progress)
                     .fillMaxHeight()
-                    .background(color)
+                    .background(
+                        Brush.horizontalGradient(
+                            listOf(color.copy(alpha = 0.72f), color)
+                        )
+                    )
+                    .drawWithContent {
+                        drawContent()
+                        if (size.width > 0f) {
+                            drawCircle(
+                                color = color.copy(alpha = 0.30f),
+                                radius = size.height * 1.9f,
+                                center = Offset(size.width, size.height / 2f)
+                            )
+                        }
+                    }
             )
         }
         Spacer(Modifier.width(6.dp))
         Text(
-            text = "$score%",
+            text = "$shownScore%",
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.SemiBold,
             color = color

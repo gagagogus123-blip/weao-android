@@ -544,4 +544,6 @@
     <string name="log_1_1_0_body">Favoriler ve hızlı filtreler\nArama geçmişi\nKompakt başlık ve başa dön düğmesi\nGaleri, Roblox sürümleri ve temalar</string>
     <string name="log_1_10_6_tagline">Tam çeviriler ve daha düzenli tarihler</string>
     <string name="log_1_10_6_body">Tüm yenilikler geçmişi çevrildi\nFunPay ve rubleyle anahtar ekranları yerelleştirildi\nEtiketten sonraki tarihler küçük harfle: “18 sa. önce”\nTüm dillerde küçük metin ve düzen düzeltmeleri</string>
+    <string name="log_1_10_7_tagline">Daha canlı bir arayüz</string>
+    <string name="log_1_10_7_body">Animasyonlu puanlarla akıcı öneri çubukları\nKartlarda yumuşak parıltı ve nabız atan ideal seçim\nLIVE halkası, arama odağı ve yüzen başlık\nYaylı sekme simgeleri ve animasyonlu ayrıntı puanı</string>
 </resources>

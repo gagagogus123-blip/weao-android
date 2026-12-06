@@ -58,6 +58,7 @@ The app displays exploit statuses, Roblox versions, prices, detection state, rec
 - **Swipe deck** — fast card browsing and favorites in full mode.
 - **Favorites, history & notes** — stored locally on the device.
 - **8 languages.** English, Russian, Spanish, Portuguese, German, French, Turkish and Ukrainian. Every screen, the What's New history, FunPay and the keys-for-rubles section are fully translated. The app follows the system language and falls back to English; on Android 13+ you can also change it in the app settings.
+- **Lively UI** — animated recommendation bars, soft card glows, LIVE pulse, search focus, a floating header and springy tab icons.
 - **Themes & modes** — system, dark, light, AMOLED; simple and full UI.
 - **In-app updates** — checks GitHub Releases and installs over the previous sideload build.
 - **No WebView** — native Compose UI with smooth transitions and a custom bottom bar.
@@ -84,11 +85,15 @@ The app displays exploit statuses, Roblox versions, prices, detection state, rec
 | --- | --- |
 | ![Keys für Rubel](screenshots/44-keys-de.png) | ![SynapseXseller](screenshots/45-funpay-de.png) |
 
+| New visual polish | Light-theme details |
+| --- | --- |
+| ![Visual](screenshots/46-visual.png) | ![Details](screenshots/47-detail-light.png) |
+
 More in [`screenshots/`](screenshots/) and on the [project website](https://gagagogus123-blip.github.io/weao-android/).
 
 ## Download
 
-**Latest: 1.10.6** · Android 8.0+ · ~3.33 MB · free
+**Latest: 1.10.7** · Android 8.0+ · ~3.34 MB · free
 
 - [**Download WEAO.apk**](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk)
 - [Latest release](https://github.com/gagagogus123-blip/weao-android/releases/latest)
@@ -97,7 +102,7 @@ More in [`screenshots/`](screenshots/) and on the [project website](https://gaga
 SHA-256 of the current APK:
 
 ```text
-E73D55226C89B0AEFFF14E0C519980B18EA99FF28E4F543AD19E8D5559D627C2
+5AD7AC1903742A000D3A579FEFB719D3B6A53ED82E8E07DAB64984B91E0A1905
 ```
 
 > The APK is signed with a debug key so sideload updates install over previous versions. This is intentional for direct distribution; a Google Play release would need a separate signing key and AAB.

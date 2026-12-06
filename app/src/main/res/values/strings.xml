@@ -545,4 +545,6 @@
     <string name="log_1_1_0_body">Favorites and quick filters\nSearch history\nCompact header and back-to-top button\nGallery, Roblox versions and themes</string>
     <string name="log_1_10_6_tagline">Complete translations and tidier dates</string>
     <string name="log_1_10_6_body">All What’s New history is localized\nFunPay and key-market screens translated\nDates after labels are lowercase: “hace 18 h”\nSmall text and layout fixes in all languages</string>
+    <string name="log_1_10_7_tagline">A livelier interface</string>
+    <string name="log_1_10_7_body">Smooth recommendation bars with animated scores\nSoft card glows and a pulsing ideal pick\nLIVE halo, search focus and a floating header\nBouncy tab icons and an animated detail score</string>
 </resources>

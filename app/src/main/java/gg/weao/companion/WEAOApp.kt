@@ -875,6 +875,14 @@ private fun WeaoBottomBar(
                             animationSpec = tween(180),
                             label = "navColor_$index"
                         )
+                        val iconScale by animateFloatAsState(
+                            targetValue = if (active) 1.12f else 1f,
+                            animationSpec = spring(
+                                dampingRatio = Spring.DampingRatioMediumBouncy,
+                                stiffness = Spring.StiffnessMedium
+                            ),
+                            label = "navIconScale_$index"
+                        )
                         val interaction = remember(tab.route) { MutableInteractionSource() }
                         Column(
                             modifier = Modifier
@@ -892,7 +900,12 @@ private fun WeaoBottomBar(
                                 imageVector = tab.icon,
                                 contentDescription = null,
                                 tint = if (active) MaterialTheme.colorScheme.onSurface else contentColor,
-                                modifier = Modifier.size(22.dp)
+                                modifier = Modifier
+                                    .size(22.dp)
+                                    .graphicsLayer {
+                                        scaleX = iconScale
+                                        scaleY = iconScale
+                                    }
                             )
                             Spacer(Modifier.height(18.dp))
                             Text(

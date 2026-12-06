@@ -544,4 +544,6 @@
     <string name="log_1_1_0_body">Favoritos y filtros rápidos\nHistorial de búsqueda\nCabecera compacta y botón de volver arriba\nGalería, versiones de Roblox y temas</string>
     <string name="log_1_10_6_tagline">Traducciones completas y fechas más cuidadas</string>
     <string name="log_1_10_6_body">Todo el historial de novedades está traducido\nPantallas de FunPay y claves por rublos localizadas\nLas fechas tras la etiqueta van en minúscula: «hace 18 h»\nPequeños ajustes de texto y diseño en todos los idiomas</string>
+    <string name="log_1_10_7_tagline">Una interfaz más viva</string>
+    <string name="log_1_10_7_body">Barras de recomendación suaves con puntuación animada\nBrillo suave en tarjetas y elección ideal pulsante\nHalo LIVE, foco de búsqueda y cabecera flotante\nIconos de pestañas elásticos y puntuación animada</string>
 </resources>
