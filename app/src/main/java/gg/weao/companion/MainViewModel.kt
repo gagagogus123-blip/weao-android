@@ -618,6 +618,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         const val STALE_AFTER_MS = 90_000L
         const val SELLER_STALE_AFTER_MS = 5 * 60_000L
         const val UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60_000L
-        const val WHATS_NEW_CODE = 33
+        const val WHATS_NEW_CODE = 34
     }
 }

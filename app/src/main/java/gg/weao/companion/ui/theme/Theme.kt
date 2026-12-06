@@ -3,8 +3,12 @@ package gg.weao.companion.ui.theme
 import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.Typography
@@ -247,6 +251,7 @@ fun WeaoTheme(theme: AppTheme, content: @Composable () -> Unit) {
         dark -> DarkColors
         else -> LightColors
     }
+    val animatedColors = animatedScheme(colors)
 
     val view = LocalView.current
     if (!view.isInEditMode) {
@@ -260,10 +265,76 @@ fun WeaoTheme(theme: AppTheme, content: @Composable () -> Unit) {
     }
 
     MaterialTheme(
-        colorScheme = colors,
+        colorScheme = animatedColors,
         typography = WeaoTypography,
         shapes = WeaoShapes,
         content = content
+    )
+}
+
+@Composable
+private fun animatedScheme(target: ColorScheme): ColorScheme {
+    val spec = tween<Color>(durationMillis = 260, easing = FastOutSlowInEasing)
+    return target.copy(
+        primary = animateColorAsState(target.primary, spec, label = "themePrimary").value,
+        onPrimary = animateColorAsState(target.onPrimary, spec, label = "themeOnPrimary").value,
+        primaryContainer = animateColorAsState(
+            target.primaryContainer,
+            spec,
+            label = "themePrimaryContainer"
+        ).value,
+        onPrimaryContainer = animateColorAsState(
+            target.onPrimaryContainer,
+            spec,
+            label = "themeOnPrimaryContainer"
+        ).value,
+        secondary = animateColorAsState(target.secondary, spec, label = "themeSecondary").value,
+        tertiary = animateColorAsState(target.tertiary, spec, label = "themeTertiary").value,
+        background = animateColorAsState(target.background, spec, label = "themeBackground").value,
+        onBackground = animateColorAsState(
+            target.onBackground,
+            spec,
+            label = "themeOnBackground"
+        ).value,
+        surface = animateColorAsState(target.surface, spec, label = "themeSurface").value,
+        onSurface = animateColorAsState(target.onSurface, spec, label = "themeOnSurface").value,
+        surfaceVariant = animateColorAsState(
+            target.surfaceVariant,
+            spec,
+            label = "themeSurfaceVariant"
+        ).value,
+        onSurfaceVariant = animateColorAsState(
+            target.onSurfaceVariant,
+            spec,
+            label = "themeOnSurfaceVariant"
+        ).value,
+        error = animateColorAsState(target.error, spec, label = "themeError").value,
+        outline = animateColorAsState(target.outline, spec, label = "themeOutline").value,
+        outlineVariant = animateColorAsState(
+            target.outlineVariant,
+            spec,
+            label = "themeOutlineVariant"
+        ).value,
+        surfaceContainerLow = animateColorAsState(
+            target.surfaceContainerLow,
+            spec,
+            label = "themeSurfaceContainerLow"
+        ).value,
+        surfaceContainer = animateColorAsState(
+            target.surfaceContainer,
+            spec,
+            label = "themeSurfaceContainer"
+        ).value,
+        surfaceContainerHigh = animateColorAsState(
+            target.surfaceContainerHigh,
+            spec,
+            label = "themeSurfaceContainerHigh"
+        ).value,
+        surfaceContainerHighest = animateColorAsState(
+            target.surfaceContainerHighest,
+            spec,
+            label = "themeSurfaceContainerHighest"
+        ).value
     )
 }
 

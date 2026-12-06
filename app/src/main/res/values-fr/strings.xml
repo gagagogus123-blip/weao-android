@@ -546,4 +546,6 @@
     <string name="log_1_10_6_body">Tout l’historique des nouveautés est traduit\nÉcrans FunPay et clés en roubles localisés\nDates après le libellé en minuscules : « il y a 18 h »\nPetits ajustements de texte et de mise en page dans toutes les langues</string>
     <string name="log_1_10_7_tagline">Une interface plus vivante</string>
     <string name="log_1_10_7_body">Barres de recommandation fluides avec score animé\nHalo doux sur les cartes et choix idéal pulsant\nHalo LIVE, focus de recherche et en-tête flottant\nIcônes d’onglets élastiques et score animé</string>
+    <string name="log_1_10_8_tagline">Transitions de thème et comparaison</string>
+    <string name="log_1_10_8_body">Bascule fluide entre les thèmes\nBadge VS et paire aléatoire dans Comparer\nRetour au toucher sur les liens\nPetites améliorations d’accessibilité</string>
 </resources>

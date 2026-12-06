@@ -1,5 +1,14 @@
 package gg.weao.companion.ui.screens
 
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.RepeatMode
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.infiniteRepeatable
+import androidx.compose.animation.core.rememberInfiniteTransition
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
@@ -65,7 +74,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -129,6 +140,24 @@ fun CompareScreen(
             bestRawScore = bestBySection[it.section] ?: 0
         )
     }
+    val vsTransition = rememberInfiniteTransition(label = "compareVs")
+    val vsPulse by vsTransition.animateFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(2600, easing = FastOutSlowInEasing),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "compareVsPulse"
+    )
+    val vsScale by animateFloatAsState(
+        targetValue = if (left != null && right != null) 1.10f else 1f,
+        animationSpec = spring(
+            dampingRatio = Spring.DampingRatioMediumBouncy,
+            stiffness = Spring.StiffnessMedium
+        ),
+        label = "compareVsScale"
+    )
 
     fun pick(side: CompareSide, exploit: Exploit) {
         if (side == CompareSide.LEFT) {
@@ -219,18 +248,41 @@ fun CompareScreen(
                             modifier = Modifier.weight(1f)
                         )
                     }
-                    if (left != null && right != null) {
+                    val bothSelected = left != null && right != null
+                    Box(
+                        modifier = Modifier
+                            .align(Alignment.Center)
+                            .size(42.dp)
+                            .background(
+                                Brush.radialGradient(
+                                    listOf(
+                                        MaterialTheme.colorScheme.primary.copy(
+                                            alpha = 0.08f + vsPulse * 0.07f
+                                        ),
+                                        Color.Transparent
+                                    )
+                                )
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
                         Surface(
                             modifier = Modifier
-                                .align(Alignment.Center)
-                                .size(30.dp),
+                                .size(30.dp)
+                                .graphicsLayer {
+                                    scaleX = vsScale
+                                    scaleY = vsScale
+                                },
                             shape = CircleShape,
                             color = MaterialTheme.colorScheme.surface,
                             border = BorderStroke(
                                 1.dp,
-                                MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
+                                if (bothSelected) {
+                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.55f)
+                                } else {
+                                    MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
+                                }
                             ),
-                            shadowElevation = 5.dp
+                            shadowElevation = if (bothSelected) 5.dp else 2.dp
                         ) {
                             Box(
                                 modifier = Modifier.fillMaxSize(),
@@ -240,7 +292,11 @@ fun CompareScreen(
                                     text = "VS",
                                     style = MaterialTheme.typography.labelSmall,
                                     fontWeight = FontWeight.Bold,
-                                    color = MaterialTheme.colorScheme.primary
+                                    color = if (bothSelected) {
+                                        MaterialTheme.colorScheme.primary
+                                    } else {
+                                        MaterialTheme.colorScheme.primary.copy(alpha = 0.65f)
+                                    }
                                 )
                             }
                         }
@@ -368,6 +424,29 @@ fun CompareScreen(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
+                    }
+                }
+                if (exploits.size >= 2) {
+                    item(key = "random_pair") {
+                        OutlinedButton(
+                            onClick = { randomPair() },
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .height(48.dp),
+                            shape = RoundedCornerShape(14.dp),
+                            border = BorderStroke(
+                                1.dp,
+                                MaterialTheme.colorScheme.primary.copy(alpha = 0.35f)
+                            )
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Casino,
+                                contentDescription = null,
+                                modifier = Modifier.size(17.dp)
+                            )
+                            Spacer(Modifier.width(7.dp))
+                            Text(stringResource(R.string.compare_random))
+                        }
                     }
                 }
             }

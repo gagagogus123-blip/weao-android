@@ -546,4 +546,6 @@
     <string name="log_1_10_6_body">Todo el historial de novedades está traducido\nPantallas de FunPay y claves por rublos localizadas\nLas fechas tras la etiqueta van en minúscula: «hace 18 h»\nPequeños ajustes de texto y diseño en todos los idiomas</string>
     <string name="log_1_10_7_tagline">Una interfaz más viva</string>
     <string name="log_1_10_7_body">Barras de recomendación suaves con puntuación animada\nBrillo suave en tarjetas y elección ideal pulsante\nHalo LIVE, foco de búsqueda y cabecera flotante\nIconos de pestañas elásticos y puntuación animada</string>
+    <string name="log_1_10_8_tagline">Transiciones de tema y comparación</string>
+    <string name="log_1_10_8_body">Cambio suave entre temas\nInsignia VS y pareja aleatoria en Comparar\nRespuesta al pulsar en enlaces\nPequeñas mejoras de accesibilidad</string>
 </resources>
