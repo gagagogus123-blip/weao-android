@@ -20,6 +20,7 @@ Features:
 • side-by-side comparison and a 0–100 recommendation
 • prices, price per day and value comparison
 • simple/full UI, light/dark/AMOLED themes, swipe deck
+• eight languages: English, Russian, Spanish, Portuguese, German, French, Turkish, Ukrainian
 • favorites, history and local notes
 • in-app updates from GitHub Releases
 

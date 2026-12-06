@@ -471,6 +471,8 @@
     <string name="whats_new_current_version">Current</string>
     <string name="whats_new_history_end">That\'s the full WEAO history. Thanks for using it!</string>
 
+    <string name="log_1_10_5_tagline">Eight interface languages</string>
+    <string name="log_1_10_5_body">The app follows your system language\nEnglish, Russian, Spanish, Portuguese, German, French, Turkish, Ukrainian\nIf your language is missing, English is used\nYou can change the app language in Android settings</string>
     <string name="log_1_10_4_tagline">A calmer launch screen</string>
     <string name="log_1_10_4_body">One soft glow instead of dozens of particles\nA clean circular logo medallion\nA thin orbit with a travelling dot\nNo bars, squares or visual noise</string>
     <string name="log_1_10_3_tagline">Quick filters that wrap</string>

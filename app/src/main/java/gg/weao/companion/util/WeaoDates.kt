@@ -9,6 +9,21 @@ import java.util.TimeZone
 
 object WeaoDates {
 
+    private val supportedLanguages = setOf("en", "ru", "es", "pt", "de", "fr", "tr", "uk")
+
+    @Volatile
+    private var dateLocale: Locale = Locale.ENGLISH
+
+    /**
+     * DateUtils uses Locale.getDefault(), not the app resource locale. Keep a
+     * locale that matches the app language; unsupported languages fall back
+     * to English, just like the resources do.
+     */
+    fun updateLocale(context: Context) {
+        val requested = context.resources.configuration.locales[0]
+        dateLocale = if (requested.language in supportedLanguages) requested else Locale.ENGLISH
+    }
+
     private val patterns = listOf(
         "M/d/yyyy 'at' h:mm a z",
         "M/d/yyyy 'at' h:mm:ss a z",
@@ -35,14 +50,21 @@ object WeaoDates {
         return null
     }
 
+    @Synchronized
     fun relative(timestamp: Long?): String? {
         if (timestamp == null || timestamp <= 0L) return null
-        return DateUtils.getRelativeTimeSpanString(
-            timestamp,
-            System.currentTimeMillis(),
-            DateUtils.MINUTE_IN_MILLIS,
-            DateUtils.FORMAT_ABBREV_RELATIVE
-        ).toString()
+        val previous = Locale.getDefault()
+        return try {
+            Locale.setDefault(dateLocale)
+            DateUtils.getRelativeTimeSpanString(
+                timestamp,
+                System.currentTimeMillis(),
+                DateUtils.MINUTE_IN_MILLIS,
+                DateUtils.FORMAT_ABBREV_RELATIVE
+            ).toString()
+        } finally {
+            Locale.setDefault(previous)
+        }
     }
 
     fun absolute(context: Context, timestamp: Long?): String? {

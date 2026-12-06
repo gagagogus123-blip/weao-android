@@ -23,6 +23,7 @@ import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import gg.weao.companion.ui.components.LaunchScreen
 import gg.weao.companion.ui.theme.WeaoTheme
+import gg.weao.companion.util.WeaoDates
 import kotlinx.coroutines.delay
 
 class MainActivity : ComponentActivity() {
@@ -33,6 +34,7 @@ class MainActivity : ComponentActivity() {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        WeaoDates.updateLocale(this)
         setContent {
             val theme by viewModel.theme.collectAsStateWithLifecycle()
             val exploits by viewModel.exploits.collectAsStateWithLifecycle()

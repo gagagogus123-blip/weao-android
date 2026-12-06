@@ -1,7 +1,7 @@
 {
-  "versionCode": 36,
-  "versionName": "1.10.4",
+  "versionCode": 37,
+  "versionName": "1.10.5",
   "url": "https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk",
-  "sha256": "E914F304821D40B956512BD162727C0879496FF1F36097AE0BFA79915A2793F7",
-  "changelog": "Спокойный экран загрузки: один мягкий свет, чистый круглый медальон с логотипом и тонкая орбита вместо частиц и лишних панелей."
+  "sha256": "0E250A5242493E159C42E2A97DD06C9BAE14615FE23703243EAAEEA2196AAE67",
+  "changelog": "Восемь языков интерфейса с автоматическим выбором из системы и английским fallback. Локализованы основные экраны и относительные даты."
 }
