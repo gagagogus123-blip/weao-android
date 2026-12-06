@@ -9,6 +9,7 @@
 - **Последний релиз:** https://github.com/gagagogus123-blip/weao-android/releases/latest
 - **Прямой APK:** https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk
 - **English README:** https://github.com/gagagogus123-blip/weao-android/blob/main/README.en.md
+- **Короткая ссылка:** https://is.gd/QziXcB (ведёт на сайт)
 
 ## Готовые материалы
 

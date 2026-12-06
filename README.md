@@ -174,6 +174,8 @@ dist/                манифесты обновлений
 
 Issues и pull request'ы приветствуются. Пожалуйста, не добавляйте в проект читы, ключи, вредоносный код и способы обхода античита. Перед PR прочитайте [CONTRIBUTING.md](CONTRIBUTING.md).
 
+Обсуждения, вопросы и показ своих настроек — в [GitHub Discussions](https://github.com/gagagogus123-blip/weao-android/discussions).
+
 Для уязвимостей используйте [SECURITY.md](SECURITY.md), а не публичный issue.
 
 ## Лицензия
@@ -186,5 +188,6 @@ Issues и pull request'ы приветствуются. Пожалуйста, н
   Сделано на Kotlin и Jetpack Compose.<br>
   <a href="https://github.com/gagagogus123-blip/weao-android">GitHub</a> ·
   <a href="https://gagagogus123-blip.github.io/weao-android/">Сайт</a> ·
+  <a href="https://github.com/gagagogus123-blip/weao-android/discussions">Discussions</a> ·
   <a href="https://github.com/gagagogus123-blip/weao-android/releases/latest">Скачать</a>
 </p>

@@ -146,6 +146,8 @@ CI workflow template: [`ci/android.yml`](ci/android.yml). To enable it, add the 
 
 Issues and pull requests are welcome. Please do not add cheats, keys, malware or anti-cheat bypasses. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR.
 
+Questions and community posts: [GitHub Discussions](https://github.com/gagagogus123-blip/weao-android/discussions).
+
 For security issues, use [SECURITY.md](SECURITY.md) instead of a public issue.
 
 ## License
@@ -158,5 +160,6 @@ Source code is licensed under the [MIT License](LICENSE). Third-party names, log
   Built with Kotlin and Jetpack Compose.<br>
   <a href="https://github.com/gagagogus123-blip/weao-android">GitHub</a> ·
   <a href="https://gagagogus123-blip.github.io/weao-android/">Website</a> ·
+  <a href="https://github.com/gagagogus123-blip/weao-android/discussions">Discussions</a> ·
   <a href="https://github.com/gagagogus123-blip/weao-android/releases/latest">Download</a>
 </p>
