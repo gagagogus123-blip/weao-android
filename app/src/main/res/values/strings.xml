@@ -561,4 +561,6 @@
     <string name="log_1_10_9_body">Emerald, Ocean, Lavender, Amber, Rose and Teal\nThe accent applies to cards, buttons and navigation\nSeparate dark, light and AMOLED palettes\nYour choice is saved</string>
     <string name="log_1_10_10_tagline">Pleasanter in the details</string>
     <string name="log_1_10_10_body">Larger, clearer accent picker\nSmooth color-name transition\nHint where the accent is applied\nStable percentage and counter digits\nHaptic feedback for theme and accent selection</string>
+    <string name="log_1_10_11_tagline">App icon restored</string>
+    <string name="log_1_10_11_body">Fixed the adaptive launcher icon on Android 8+\nThe icon is back on the home screen and in settings\nRemoved a stale resource-shrinker build issue\nAll 1.10.10 improvements are included</string>
 </resources>

@@ -560,4 +560,6 @@
     <string name="log_1_10_9_body">Émeraude, Océan, Lavande, Ambre, Rose et Turquoise\nL’accent s’applique aux cartes, boutons et navigation\nPalettes pour thème sombre, clair et AMOLED\nLe choix est enregistré</string>
     <string name="log_1_10_10_tagline">Plus agréable dans les détails</string>
     <string name="log_1_10_10_body">Sélecteur d’accent plus grand et clair\nTransition douce du nom de couleur\nIndication de l’application de l’accent\nChiffres stables dans les pourcentages et compteurs\nRetour haptique lors du choix du thème et de l’accent</string>
+    <string name="log_1_10_11_tagline">Icône de l’app restauré</string>
+    <string name="log_1_10_11_body">Icône adaptative corrigée sous Android 8+\nL’icône revient sur l’écran d’accueil et dans les réglages\nCorrection d’un problème de ressources de compilation\nToutes les améliorations de 1.10.10 sont incluses</string>
 </resources>

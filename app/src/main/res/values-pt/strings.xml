@@ -560,4 +560,6 @@
     <string name="log_1_10_9_body">Esmeralda, Oceano, Lavanda, Âmbar, Rosa e Turquesa\nO acento é aplicado a cartões, botões e navegação\nPaletas para tema escuro, claro e AMOLED\nA escolha é salva</string>
     <string name="log_1_10_10_tagline">Mais agradável nos detalhes</string>
     <string name="log_1_10_10_body">Seletor de acento maior e mais claro\nTransição suave do nome da cor\nDica de onde o acento é aplicado\nDígitos estáveis em porcentagens e contadores\nResposta tátil ao escolher tema e acento</string>
+    <string name="log_1_10_11_tagline">Ícone do app restaurado</string>
+    <string name="log_1_10_11_body">Ícone adaptativo corrigido no Android 8+\nO ícone voltou à tela inicial e às configurações\nCorrigida uma falha de recursos da compilação\nTodas as melhorias da 1.10.10 incluídas</string>
 </resources>

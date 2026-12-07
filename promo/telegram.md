@@ -3,7 +3,7 @@
 **Картинка:** `press/social-1080x1080.png` или `press/banner-1280x640.png`
 
 ```text
-🎮 WEAO Companion 1.10.10 — неофициальный Android-клиент трекера WEAO
+🎮 WEAO Companion 1.10.11 — неофициальный Android-клиент трекера WEAO
 
 Что внутри:
 • статусы и обнаружение эксплойтов
@@ -27,5 +27,5 @@
 **Короткая версия для чата:**
 
 ```text
-WEAO Companion 1.10.10 — Android-клиент трекера WEAO: статусы, версии, сравнение, цены и обновления. Нативный Kotlin/Compose, без рекламы. APK: https://github.com/gagagogus123-blip/weao-android/releases/latest
+WEAO Companion 1.10.11 — Android-клиент трекера WEAO: статусы, версии, сравнение, цены и обновления. Нативный Kotlin/Compose, без рекламы. APK: https://github.com/gagagogus123-blip/weao-android/releases/latest
 ```

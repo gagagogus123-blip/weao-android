@@ -560,4 +560,6 @@
     <string name="log_1_10_9_body">Zümrüt, Okyanus, Lavanta, Amber, Gül ve Turkuaz\nVurgu kartlara, düğmelere ve gezinmeye uygulanır\nKoyu, açık ve AMOLED için ayrı paletler\nSeçim kaydedilir</string>
     <string name="log_1_10_10_tagline">Ayrıntılarda daha keyifli</string>
     <string name="log_1_10_10_body">Daha büyük ve net vurgu seçici\nYumuşak renk adı geçişi\nVurgunun nerede kullanıldığına dair ipucu\nSabit yüzde ve sayaç rakamları\nTema ve vurgu seçiminde dokunsal geri bildirim</string>
+    <string name="log_1_10_11_tagline">Uygulama simgesi geri geldi</string>
+    <string name="log_1_10_11_body">Android 8+ uyarlanabilir simge düzeltildi\nSimge ana ekranda ve ayarlarda yeniden görünüyor\nDerleme kaynak küçültme sorunu giderildi\n1.10.10 iyileştirmelerinin tümü dahil</string>
 </resources>

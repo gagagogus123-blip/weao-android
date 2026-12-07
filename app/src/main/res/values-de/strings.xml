@@ -560,4 +560,6 @@
     <string name="log_1_10_9_body">Smaragd, Ozean, Lavendel, Bernstein, Rose und Türkis\nDer Akzent gilt für Karten, Buttons und Navigation\nEigene Paletten für Dunkel, Hell und AMOLED\nDie Auswahl wird gespeichert</string>
     <string name="log_1_10_10_tagline">Angenehmer im Detail</string>
     <string name="log_1_10_10_body">Größere, klarere Akzentauswahl\nWeicher Übergang des Farbnamens\nHinweis, wo der Akzent gilt\nStabile Prozent- und Zählerziffern\nHaptisches Feedback bei Theme- und Akzentwahl</string>
+    <string name="log_1_10_11_tagline">App-Symbol wiederhergestellt</string>
+    <string name="log_1_10_11_body">Adaptives Symbol unter Android 8+ korrigiert\nSymbol ist wieder auf dem Startbildschirm und in den Einstellungen\nFehlerhafte Ressourcen-Schrumpfung der Builds behoben\nAlle Verbesserungen aus 1.10.10 enthalten</string>
 </resources>
