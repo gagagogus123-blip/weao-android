@@ -562,4 +562,6 @@
     <string name="log_1_10_10_body">Sélecteur d’accent plus grand et clair\nTransition douce du nom de couleur\nIndication de l’application de l’accent\nChiffres stables dans les pourcentages et compteurs\nRetour haptique lors du choix du thème et de l’accent</string>
     <string name="log_1_10_11_tagline">Icône de l’app restauré</string>
     <string name="log_1_10_11_body">Icône adaptative corrigée sous Android 8+\nL’icône revient sur l’écran d’accueil et dans les réglages\nCorrection d’un problème de ressources de compilation\nToutes les améliorations de 1.10.10 sont incluses</string>
+    <string name="log_1_10_12_tagline">Logo d’icône plus grand et navigation accentuée</string>
+    <string name="log_1_10_12_body">Le logo de l’icône est plus grand\nLa bulle de navigation utilise l’accent choisi\nDégradés doux de la palette principale, secondaire et tertiaire\nPetits ajustements visuels</string>
 </resources>

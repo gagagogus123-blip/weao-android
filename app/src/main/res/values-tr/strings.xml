@@ -562,4 +562,6 @@
     <string name="log_1_10_10_body">Daha büyük ve net vurgu seçici\nYumuşak renk adı geçişi\nVurgunun nerede kullanıldığına dair ipucu\nSabit yüzde ve sayaç rakamları\nTema ve vurgu seçiminde dokunsal geri bildirim</string>
     <string name="log_1_10_11_tagline">Uygulama simgesi geri geldi</string>
     <string name="log_1_10_11_body">Android 8+ uyarlanabilir simge düzeltildi\nSimge ana ekranda ve ayarlarda yeniden görünüyor\nDerleme kaynak küçültme sorunu giderildi\n1.10.10 iyileştirmelerinin tümü dahil</string>
+    <string name="log_1_10_12_tagline">Daha büyük simge logosu ve vurgulu gezinme</string>
+    <string name="log_1_10_12_body">Uygulama simgesindeki logo daha büyük\nYüzen gezinme balonu seçilen vurguyu kullanır\nAna, ikincil ve üçüncül paletten yumuşak geçişler\nKüçük görsel iyileştirmeler</string>
 </resources>

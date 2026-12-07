@@ -1,7 +1,7 @@
 {
-  "versionCode": 43,
-  "versionName": "1.10.11",
-  "url": "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.11/WEAO.apk",
-  "sha256": "1ED9EA6555922C11EA25CBEAC6FDA279AD648187200C634F2F22826FF261EC51",
-  "changelog": "Вернули иконку приложения: исправлена адаптивная иконка на Android 8+, устранён сбой ресурсов при сборке. Все улучшения 1.10.10 сохранены."
+  "versionCode": 44,
+  "versionName": "1.10.12",
+  "url": "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.12/WEAO.apk",
+  "sha256": "C44075DE2B3519CBFA9D291C398E3AF280079BFECFD8CA45B70B57A76D20C4B6",
+  "changelog": "Крупнее логотип на иконке приложения и цветная навигация: парящая кнопка окрашивается в выбранный акцент и плавно переливается оттенками палитры."
 }

@@ -665,13 +665,11 @@ private fun WeaoBottomBar(
                 ),
                 label = "navPressScale"
             )
-            val rainbowColors = listOf(
-                Color(0xFFFF7AA2),
-                Color(0xFFB388FF),
-                Color(0xFF63B3FF),
-                Color(0xFF4ADE80),
-                Color(0xFFFDE047),
-                Color(0xFFFF7AA2)
+            val bubbleColors = listOf(
+                MaterialTheme.colorScheme.primary,
+                MaterialTheme.colorScheme.secondary,
+                MaterialTheme.colorScheme.tertiary,
+                MaterialTheme.colorScheme.primary
             )
             val soapTintAlpha = if (lightTheme) 0.11f else 0.07f
             val rimAlpha = if (lightTheme) 0.72f else 0.88f
@@ -811,7 +809,7 @@ private fun WeaoBottomBar(
                             // Very light prismatic wash; the color lives mostly on the rim.
                             drawRect(
                                 brush = Brush.linearGradient(
-                                    colors = rainbowColors.map {
+                                    colors = bubbleColors.map {
                                         it.copy(alpha = soapTintAlpha)
                                     },
                                     start = Offset.Zero,
@@ -855,7 +853,7 @@ private fun WeaoBottomBar(
                         .border(
                             width = 1.6.dp,
                             brush = Brush.sweepGradient(
-                                colors = rainbowColors.map {
+                                colors = bubbleColors.map {
                                     it.copy(
                                         alpha = (rimAlpha * (1f + abs(stretch) * 0.8f))
                                             .coerceAtMost(1f)

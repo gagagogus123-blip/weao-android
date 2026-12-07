@@ -100,11 +100,15 @@ The app displays exploit statuses, Roblox versions, prices, detection state, rec
 | --- | --- | --- |
 | ![Accents](screenshots/50-accents.png) | ![Amber](screenshots/51-accent-amber.png) | ![Ocean](screenshots/52-accent-ocean.png) |
 
+| Accent-aware navigation |
+| --- |
+| ![Navigation](screenshots/53-nav-accent.png) |
+
 More in [`screenshots/`](screenshots/) and on the [project website](https://gagagogus123-blip.github.io/weao-android/).
 
 ## Download
 
-**Latest: 1.10.11** · Android 8.0+ · ~3.35 MB · free
+**Latest: 1.10.12** · Android 8.0+ · ~3.40 MB · free
 
 - [**Download WEAO.apk**](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk)
 - [Latest release](https://github.com/gagagogus123-blip/weao-android/releases/latest)
@@ -113,7 +117,7 @@ More in [`screenshots/`](screenshots/) and on the [project website](https://gaga
 SHA-256 of the current APK:
 
 ```text
-1ED9EA6555922C11EA25CBEAC6FDA279AD648187200C634F2F22826FF261EC51
+C44075DE2B3519CBFA9D291C398E3AF280079BFECFD8CA45B70B57A76D20C4B6
 ```
 
 > The APK is signed with a debug key so sideload updates install over previous versions. This is intentional for direct distribution; a Google Play release would need a separate signing key and AAB.

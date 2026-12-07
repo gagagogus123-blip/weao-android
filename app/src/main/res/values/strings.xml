@@ -563,4 +563,6 @@
     <string name="log_1_10_10_body">Larger, clearer accent picker\nSmooth color-name transition\nHint where the accent is applied\nStable percentage and counter digits\nHaptic feedback for theme and accent selection</string>
     <string name="log_1_10_11_tagline">App icon restored</string>
     <string name="log_1_10_11_body">Fixed the adaptive launcher icon on Android 8+\nThe icon is back on the home screen and in settings\nRemoved a stale resource-shrinker build issue\nAll 1.10.10 improvements are included</string>
+    <string name="log_1_10_12_tagline">Larger icon logo and accent navigation</string>
+    <string name="log_1_10_12_body">App icon logo is larger\nFloating navigation bubble uses the selected accent\nSmooth blends from primary, secondary and tertiary palette\nSmall visual refinements</string>
 </resources>

@@ -102,11 +102,15 @@
 | --- | --- | --- |
 | ![Акценты](screenshots/50-accents.png) | ![Янтарь](screenshots/51-accent-amber.png) | ![Океан](screenshots/52-accent-ocean.png) |
 
+| Навигация с акцентом |
+| --- |
+| ![Навигация](screenshots/53-nav-accent.png) |
+
 Больше скриншотов — в папке [`screenshots/`](screenshots/) и на [сайте проекта](https://gagagogus123-blip.github.io/weao-android/).
 
 ## Скачать
 
-**Последняя версия: 1.10.11** · Android 8.0+ · ~3.35 МБ · бесплатно
+**Последняя версия: 1.10.12** · Android 8.0+ · ~3.40 МБ · бесплатно
 
 - [**Скачать WEAO.apk**](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk)
 - [Страница релиза](https://github.com/gagagogus123-blip/weao-android/releases/latest)
@@ -121,7 +125,7 @@
 Контрольная сумма текущего APK:
 
 ```text
-SHA-256: 1ED9EA6555922C11EA25CBEAC6FDA279AD648187200C634F2F22826FF261EC51
+SHA-256: C44075DE2B3519CBFA9D291C398E3AF280079BFECFD8CA45B70B57A76D20C4B6
 ```
 
 > APK подписан debug-ключом, чтобы обновления поверх предыдущих версий устанавливались без удаления. Это нормально для сайдлоада; для Google Play нужна отдельная подпись и сборка AAB.

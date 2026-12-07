@@ -562,4 +562,6 @@
     <string name="log_1_10_10_body">Größere, klarere Akzentauswahl\nWeicher Übergang des Farbnamens\nHinweis, wo der Akzent gilt\nStabile Prozent- und Zählerziffern\nHaptisches Feedback bei Theme- und Akzentwahl</string>
     <string name="log_1_10_11_tagline">App-Symbol wiederhergestellt</string>
     <string name="log_1_10_11_body">Adaptives Symbol unter Android 8+ korrigiert\nSymbol ist wieder auf dem Startbildschirm und in den Einstellungen\nFehlerhafte Ressourcen-Schrumpfung der Builds behoben\nAlle Verbesserungen aus 1.10.10 enthalten</string>
+    <string name="log_1_10_12_tagline">Größeres Icon-Logo und Akzent-Navigation</string>
+    <string name="log_1_10_12_body">Das Logo im App-Symbol ist größer\nDie schwebende Navigationsblase nutzt den gewählten Akzent\nWeiche Verläufe aus Primär-, Sekundär- und Tertiärpalette\nKleine visuelle Verbesserungen</string>
 </resources>
