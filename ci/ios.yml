@@ -1,0 +1,33 @@
+# Copy this file to .github/workflows/ios.yml after granting the GitHub token
+# the workflow scope (gh auth refresh -s workflow), or add it manually in the
+# GitHub web UI. GitHub rejects workflow files from OAuth tokens without that
+# scope.
+name: iOS unsigned IPA
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "ios/**"
+      - ".github/workflows/ios.yml"
+
+jobs:
+  build:
+    runs-on: macos-14
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Build unsigned IPA
+        run: bash ios/build.sh
+
+      - name: Upload IPA
+        uses: actions/upload-artifact@v4
+        with:
+          name: WEAO-unsigned-ipa
+          path: ios/WEAO-unsigned.ipa
+          if-no-files-found: error
