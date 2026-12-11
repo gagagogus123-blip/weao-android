@@ -199,6 +199,19 @@ promo/               готовые тексты для площадок
 dist/                манифесты обновлений
 ```
 
+## iOS (beta)
+
+Нативный SwiftUI-порт находится в [`ios/`](ios/). Это MVP: список, детали, версии, темы и акценты, избранное, английский и русский интерфейс.
+
+Unsigned IPA собирается на macOS с XcodeGen:
+
+```bash
+brew install xcodegen
+bash ios/build.sh
+```
+
+Шаблон GitHub Actions — [`ci/ios.yml`](ci/ios.yml). Включите его через `.github/workflows/` или выполните `gh auth refresh -h github.com -s workflow`.
+
 ## Участие
 
 Issues и pull request'ы приветствуются. Пожалуйста, не добавляйте в проект читы, ключи, вредоносный код и способы обхода античита. Перед PR прочитайте [CONTRIBUTING.md](CONTRIBUTING.md).

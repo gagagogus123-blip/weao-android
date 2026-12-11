@@ -171,6 +171,19 @@ The APK is written to `app/build/outputs/apk/debug/app-debug.apk`. The release b
 
 CI workflow template: [`ci/android.yml`](ci/android.yml). To enable it, add the file under `.github/workflows/` in the GitHub web UI or grant the token `workflow` scope (see [`ci/README.md`](ci/README.md)).
 
+## iOS (beta)
+
+The native SwiftUI port lives in [`ios/`](ios/). This MVP includes the list, details, versions, themes and accents, favorites and English/Russian UI.
+
+Build an unsigned IPA on macOS with XcodeGen:
+
+```bash
+brew install xcodegen
+bash ios/build.sh
+```
+
+GitHub Actions template: [`ci/ios.yml`](ci/ios.yml). Enable it through `.github/workflows/` or run `gh auth refresh -h github.com -s workflow`.
+
 ## Contributing
 
 Issues and pull requests are welcome. Please do not add cheats, keys, malware or anti-cheat bypasses. Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR.
