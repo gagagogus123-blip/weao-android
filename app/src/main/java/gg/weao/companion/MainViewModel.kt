@@ -344,8 +344,8 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun refreshIfStale() {
         val now = System.currentTimeMillis()
-        if (now - (_exploits.value.lastSync ?: 0L) > STALE_AFTER_MS) refreshExploits()
-        if (now - (_versions.value.lastSync ?: 0L) > STALE_AFTER_MS) refreshVersions()
+        if (now - (_exploits.value.lastSync ?: 0L) > EXPLOITS_STALE_AFTER_MS) refreshExploits()
+        if (now - (_versions.value.lastSync ?: 0L) > VERSIONS_STALE_AFTER_MS) refreshVersions()
     }
 
     fun refreshFunPaySeller(force: Boolean = false) {
@@ -708,10 +708,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         const val SEARCH_SEPARATOR = "\u001F"
         const val MAX_RECENT_SEARCHES = 6
         const val MAX_RECENTLY_VIEWED = 8
-        const val STALE_AFTER_MS = 90_000L
+        const val EXPLOITS_STALE_AFTER_MS = 90_000L
+        const val VERSIONS_STALE_AFTER_MS = 10 * 60_000L
         const val AUTO_REFRESH_MS = 90_000L
         const val SELLER_STALE_AFTER_MS = 5 * 60_000L
         const val UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60_000L
-        const val WHATS_NEW_CODE = 44
+        const val WHATS_NEW_CODE = 45
     }
 }

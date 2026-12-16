@@ -1,7 +1,7 @@
 {
-    "changelog":  "Статусы теперь обновляются сами в фоне. Если интернет моргнёт, приложение само попробует загрузить данные ещё раз.",
-    "url":  "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.18/WEAO.apk",
-    "versionCode":  50,
-    "versionName":  "1.10.18",
-    "sha256":  "A833D9753FD0F3AE30026BE4156985375B1C2BE07B9A3C639D15B1AF869BB57C"
+    "changelog":  "Меньше лишних обновлений: приложение реже проверяет то, что обычно не меняется. Так экономит интернет и батарею.",
+    "url":  "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.19/WEAO.apk",
+    "versionCode":  51,
+    "versionName":  "1.10.19",
+    "sha256":  "804276AC9F3858FF66D396C9F1F103E0AAD5CAEA7C553AF1F5A887543B99914E"
 }

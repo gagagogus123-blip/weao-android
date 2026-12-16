@@ -125,7 +125,7 @@
 
 ## Скачать
 
-**Последняя версия: 1.10.18** · Android 8.0+ · ~3.87 МБ · бесплатно
+**Последняя версия: 1.10.19** · Android 8.0+ · ~3.87 МБ · бесплатно
 
 - [**Скачать WEAO.apk**](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk)
 - [Страница релиза](https://github.com/gagagogus123-blip/weao-android/releases/latest)
@@ -140,7 +140,7 @@
 Контрольная сумма текущего APK:
 
 ```text
-SHA-256: A833D9753FD0F3AE30026BE4156985375B1C2BE07B9A3C639D15B1AF869BB57C
+SHA-256: 804276AC9F3858FF66D396C9F1F103E0AAD5CAEA7C553AF1F5A887543B99914E
 ```
 
 > APK подписан debug-ключом, чтобы обновления поверх предыдущих версий устанавливались без удаления. Это нормально для сайдлоада; для Google Play нужна отдельная подпись и сборка AAB.

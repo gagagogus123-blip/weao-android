@@ -578,6 +578,8 @@
     <string name="text_size_large">Великий</string>
     <string name="reduce_motion_title">Зменшити анімації</string>
     <string name="reduce_motion_subtitle">Вимикає фонове сяйво, пульсації та плавні переходи для спокійнішого інтерфейсу</string>
+    <string name="log_1_10_19_tagline">Менше зайвих оновлень</string>
+    <string name="log_1_10_19_body">Версії Roblox перевіряються рідше, коли вони зазвичай не змінюються\nСтатуси експлойтів як і раніше оновлюються регулярно\nТак застосунок менше витрачає інтернет і батарею</string>
     <string name="log_1_10_18_tagline">Оновлюється саме</string>
     <string name="log_1_10_18_body">Статуси експлойтів і версій Roblox оновлюються самі у фоні\nЯкщо інтернет моргне, застосунок спробує завантажити ще раз\nРучне оновлення працює як раніше</string>
     <string name="log_1_10_17_tagline">Чистіший головний екран</string>
