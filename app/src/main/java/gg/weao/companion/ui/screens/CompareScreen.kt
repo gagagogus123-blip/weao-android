@@ -85,6 +85,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import gg.weao.companion.R
+import gg.weao.companion.ui.theme.motionAwareFloat
 import gg.weao.companion.data.Exploit
 import gg.weao.companion.data.ExploitKind
 import gg.weao.companion.data.ExploitSection
@@ -141,7 +142,7 @@ fun CompareScreen(
         )
     }
     val vsTransition = rememberInfiniteTransition(label = "compareVs")
-    val vsPulse by vsTransition.animateFloat(
+    val vsPulse by vsTransition.motionAwareFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(

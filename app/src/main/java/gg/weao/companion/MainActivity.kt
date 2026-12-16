@@ -8,6 +8,7 @@ import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleOut
@@ -42,6 +43,7 @@ class MainActivity : AppCompatActivity() {
             val theme by viewModel.theme.collectAsStateWithLifecycle()
             val accent by viewModel.accent.collectAsStateWithLifecycle()
             val textSize by viewModel.textSize.collectAsStateWithLifecycle()
+            val reduceMotion by viewModel.reduceMotion.collectAsStateWithLifecycle()
             val exploits by viewModel.exploits.collectAsStateWithLifecycle()
             var minimumElapsed by rememberSaveable { mutableStateOf(false) }
             var maximumElapsed by rememberSaveable { mutableStateOf(false) }
@@ -60,7 +62,12 @@ class MainActivity : AppCompatActivity() {
                 !maximumElapsed &&
                 (!minimumElapsed || (exploits.isLoading && exploits.exploits.isEmpty()))
 
-            WeaoTheme(theme = theme, accent = accent, textSize = textSize) {
+            WeaoTheme(
+                theme = theme,
+                accent = accent,
+                textSize = textSize,
+                reduceMotion = reduceMotion
+            ) {
                 Box(Modifier.fillMaxSize()) {
                     WeaoApp(
                         viewModel = viewModel,
@@ -71,10 +78,14 @@ class MainActivity : AppCompatActivity() {
                     AnimatedVisibility(
                         visible = showLaunch,
                         enter = EnterTransition.None,
-                        exit = fadeOut(tween(480)) + scaleOut(
-                            targetScale = 1.03f,
-                            animationSpec = tween(520)
-                        )
+                        exit = if (reduceMotion) {
+                            ExitTransition.None
+                        } else {
+                            fadeOut(tween(480)) + scaleOut(
+                                targetScale = 1.03f,
+                                animationSpec = tween(520)
+                            )
+                        }
                     ) {
                         LaunchScreen(onSkip = { skipped = true })
                     }

@@ -576,6 +576,10 @@
     <string name="text_size_small">Compacto</string>
     <string name="text_size_default">Predeterminado</string>
     <string name="text_size_large">Grande</string>
+    <string name="reduce_motion_title">Reducir movimiento</string>
+    <string name="reduce_motion_subtitle">Desactiva el brillo de fondo, los pulsos y las transiciones suaves para una interfaz más tranquila</string>
+    <string name="log_1_10_16_tagline">Una interfaz más calmada</string>
+    <string name="log_1_10_16_body">Nuevo interruptor Reducir movimiento en Más\nDetiene el brillo de fondo, los pulsos y los efectos flotantes\nHace que las transiciones de pantalla y el cambio de tema sean instantáneos\nTu elección se guarda tras reiniciar</string>
     <string name="log_1_10_15_tagline">El texto a tu medida</string>
     <string name="log_1_10_15_body">Opciones de texto compacto, predeterminado y grande\nSe aplica al instante en toda la interfaz\nSolo cambia el texto, no el diseño ni los espacios\nTu elección se conserva tras reiniciar</string>
 </resources>

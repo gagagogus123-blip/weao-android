@@ -106,6 +106,7 @@ import gg.weao.companion.ui.theme.StatusGreen
 import gg.weao.companion.ui.theme.WEAOAmber
 import gg.weao.companion.ui.theme.WEAOGreen
 import gg.weao.companion.ui.theme.WEAORed
+import gg.weao.companion.ui.theme.motionAwareFloat
 import gg.weao.companion.util.Haptics
 import gg.weao.companion.util.WeaoDates
 import kotlinx.coroutines.launch
@@ -159,7 +160,7 @@ fun SwipeDeckScreen(
         label = "deckProgress"
     )
     val ambient = rememberInfiniteTransition(label = "deckAmbient")
-    val ambientAlpha by ambient.animateFloat(
+    val ambientAlpha by ambient.motionAwareFloat(
         initialValue = 0.04f,
         targetValue = 0.09f,
         animationSpec = infiniteRepeatable(

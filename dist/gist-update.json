@@ -1,7 +1,7 @@
 {
-  "versionCode": 47,
-  "versionName": "1.10.15",
-  "url": "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.15/WEAO.apk",
-  "sha256": "74CA6BB6AF642357C93089CFEEBFFCB2F9AC784DA25F060DA5CECD6D2F1B497E",
-  "changelog": "Настройка размера текста: компактный 92%, стандартный 100% и крупный 112%. Применяется сразу ко всему интерфейсу и сохраняется после перезапуска."
+    "changelog":  "Уменьшение анимаций: новый переключатель в «Ещё» отключает фоновое свечение, пульсы и плавные переходы. Интерфейс становится спокойнее, а выбор сохраняется после перезапуска.",
+    "url":  "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.16/WEAO.apk",
+    "versionCode":  48,
+    "versionName":  "1.10.16",
+    "sha256":  "1FFE867C77FBA94BD902D83A0640D262873B10004DDF40554867951985D9543C"
 }

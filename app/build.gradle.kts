@@ -12,8 +12,8 @@ android {
         applicationId = "gg.weao.companion"
         minSdk = 26
         targetSdk = 35
-        versionCode = 47
-        versionName = "1.10.15"
+        versionCode = 48
+        versionName = "1.10.16"
     }
 
     buildTypes {

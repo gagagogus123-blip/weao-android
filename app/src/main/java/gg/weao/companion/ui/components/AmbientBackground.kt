@@ -3,7 +3,6 @@ package gg.weao.companion.ui.components
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -19,6 +18,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.dp
+import gg.weao.companion.ui.theme.motionAwareFloat
 
 /**
  * Quiet branded backdrop for the whole app: a soft vertical wash, two slow
@@ -37,7 +37,7 @@ fun AmbientBackground(modifier: Modifier = Modifier) {
     )
 
     val transition = rememberInfiniteTransition(label = "ambientBackground")
-    val drift by transition.animateFloat(
+    val drift by transition.motionAwareFloat(
         initialValue = 0f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
@@ -46,7 +46,7 @@ fun AmbientBackground(modifier: Modifier = Modifier) {
         ),
         label = "ambientDrift"
     )
-    val breathe by transition.animateFloat(
+    val breathe by transition.motionAwareFloat(
         initialValue = 0.55f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(

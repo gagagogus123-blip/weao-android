@@ -576,6 +576,10 @@
     <string name="text_size_small">Kompakt</string>
     <string name="text_size_default">Varsayılan</string>
     <string name="text_size_large">Büyük</string>
+    <string name="reduce_motion_title">Hareketi azalt</string>
+    <string name="reduce_motion_subtitle">Daha sakin bir arayüz için arka plan parıltısını, nabızları ve yumuşak geçişleri kapatır</string>
+    <string name="log_1_10_16_tagline">Daha sakin bir arayüz</string>
+    <string name="log_1_10_16_body">Daha Fazla bölümünde yeni Hareketi azalt anahtarı\nArka plan parıltısını, nabızları ve yüzen efektleri durdurur\nEkran geçişlerini ve tema değişimini anında yapar\nSeçimin yeniden başlatmadan sonra kaydedilir</string>
     <string name="log_1_10_15_tagline">Size uygun metin</string>
     <string name="log_1_10_15_body">Kompakt, varsayılan ve büyük metin seçenekleri\nTüm arayüze anında uygulanır\nYalnızca metin ölçeklenir; düzen ve boşluklar korunur\nSeçiminiz yeniden başlatmadan sonra korunur</string>
 </resources>

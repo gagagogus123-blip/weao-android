@@ -576,6 +576,10 @@
     <string name="text_size_small">Kompakt</string>
     <string name="text_size_default">Standard</string>
     <string name="text_size_large">Groß</string>
+    <string name="reduce_motion_title">Bewegung reduzieren</string>
+    <string name="reduce_motion_subtitle">Deaktiviert Hintergrundglühen, Pulse und sanfte Übergänge für eine ruhigere Oberfläche</string>
+    <string name="log_1_10_16_tagline">Eine ruhigere Oberfläche</string>
+    <string name="log_1_10_16_body">Neuer Schalter „Bewegung reduzieren“ unter Mehr\nStoppt Hintergrundglühen, Pulse und schwebende Effekte\nMacht Bildschirmübergänge und Themenwechsel sofort\nDeine Auswahl bleibt nach dem Neustart erhalten</string>
     <string name="log_1_10_15_tagline">Text in deiner Größe</string>
     <string name="log_1_10_15_body">Kompakter, Standard- und großer Text\nWird sofort in der gesamten Oberfläche angewendet\nNur der Text wird skaliert, Layout und Abstände bleiben\nDie Auswahl bleibt nach einem Neustart erhalten</string>
 </resources>

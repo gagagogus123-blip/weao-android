@@ -1,6 +1,7 @@
 package gg.weao.companion.ui.components
 
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
@@ -68,6 +69,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import gg.weao.companion.BuildConfig
 import gg.weao.companion.R
+import gg.weao.companion.ui.theme.LocalReduceMotion
+import gg.weao.companion.ui.theme.motionAwareFloat
 import kotlinx.coroutines.delay
 
 private data class VersionLog(
@@ -78,6 +81,12 @@ private data class VersionLog(
 )
 
 private val versionLogs = listOf(
+    VersionLog(
+        "1.10.16",
+        R.string.log_1_10_16_tagline,
+        R.string.log_1_10_16_body,
+        Icons.Rounded.AutoAwesome
+    ),
     VersionLog(
         "1.10.15",
         R.string.log_1_10_15_tagline,
@@ -245,6 +254,7 @@ private val versionLogs = listOf(
 fun WhatsNewSheet(onDismiss: () -> Unit) {
     val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
     var revealed by remember { mutableStateOf(false) }
+    val reduceMotion = LocalReduceMotion.current
     LaunchedEffect(Unit) { revealed = true }
 
     ModalBottomSheet(
@@ -271,7 +281,7 @@ fun WhatsNewSheet(onDismiss: () -> Unit) {
                 item(key = "header") {
                     AnimatedVisibility(
                         visible = revealed,
-                        enter = fadeIn(tween(320, easing = FastOutSlowInEasing)) +
+                        enter = if (reduceMotion) EnterTransition.None else fadeIn(tween(320, easing = FastOutSlowInEasing)) +
                             slideInVertically(
                                 initialOffsetY = { -it / 5 },
                                 animationSpec = tween(360, easing = FastOutSlowInEasing)
@@ -295,7 +305,7 @@ fun WhatsNewSheet(onDismiss: () -> Unit) {
 
             AnimatedVisibility(
                 visible = revealed,
-                enter = fadeIn(tween(260, delayMillis = 180)) +
+                enter = if (reduceMotion) EnterTransition.None else fadeIn(tween(260, delayMillis = 180)) +
                     slideInVertically(
                         initialOffsetY = { it },
                         animationSpec = tween(360, easing = FastOutSlowInEasing)
@@ -388,9 +398,10 @@ private fun VersionLogItem(
         visible = true
     }
 
+    val reduceMotion = LocalReduceMotion.current
     AnimatedVisibility(
         visible = visible,
-        enter = fadeIn(tween(280, easing = FastOutSlowInEasing)) +
+        enter = if (reduceMotion) EnterTransition.None else fadeIn(tween(280, easing = FastOutSlowInEasing)) +
             slideInVertically(
                 initialOffsetY = { it / 5 },
                 animationSpec = tween(340, easing = FastOutSlowInEasing)
@@ -444,7 +455,7 @@ private fun TimelineRail(
         ) {
             if (isCurrent) {
                 val glow = rememberInfiniteTransition(label = "versionGlow")
-                val glowAlpha by glow.animateFloat(
+                val glowAlpha by glow.motionAwareFloat(
                     initialValue = 0.2f,
                     targetValue = 0.65f,
                     animationSpec = infiniteRepeatable(

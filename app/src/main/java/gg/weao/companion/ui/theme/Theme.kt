@@ -17,6 +17,7 @@ import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
@@ -293,6 +294,8 @@ val WeaoShapes = Shapes(
     extraLarge = RoundedCornerShape(28.dp)
 )
 
+val LocalReduceMotion = staticCompositionLocalOf { false }
+
 @Composable
 fun isLightTheme(): Boolean = MaterialTheme.colorScheme.background.luminance() > 0.5f
 
@@ -301,6 +304,7 @@ fun WeaoTheme(
     theme: AppTheme,
     accent: AppAccent = AppAccent.GREEN,
     textSize: AppTextSize = AppTextSize.DEFAULT,
+    reduceMotion: Boolean = false,
     content: @Composable () -> Unit
 ) {
     val systemDark = isSystemInDarkTheme()
@@ -315,7 +319,7 @@ fun WeaoTheme(
         else -> LightColors
     }
     val colors = accentScheme(baseColors, accent, dark)
-    val animatedColors = animatedScheme(colors)
+    val animatedColors = if (reduceMotion) colors else animatedScheme(colors)
 
     val view = LocalView.current
     if (!view.isInEditMode) {
@@ -333,7 +337,10 @@ fun WeaoTheme(
         density = baseDensity.density,
         fontScale = baseDensity.fontScale * textSize.scale
     )
-    CompositionLocalProvider(LocalDensity provides textDensity) {
+    CompositionLocalProvider(
+        LocalDensity provides textDensity,
+        LocalReduceMotion provides reduceMotion
+    ) {
         MaterialTheme(
             colorScheme = animatedColors,
             typography = WeaoTypography,

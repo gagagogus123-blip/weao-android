@@ -577,6 +577,10 @@
     <string name="text_size_small">Компактный</string>
     <string name="text_size_default">Стандартный</string>
     <string name="text_size_large">Крупный</string>
+    <string name="reduce_motion_title">Уменьшить анимации</string>
+    <string name="reduce_motion_subtitle">Отключает фоновое свечение, пульс и плавные переходы для более спокойного интерфейса</string>
+    <string name="log_1_10_16_tagline">Спокойнее для глаз</string>
+    <string name="log_1_10_16_body">Новый переключатель «Уменьшить анимации» в разделе «Ещё»\nОтключает фоновое свечение, пульс и плавающие эффекты\nДелает переходы экранов и смену темы мгновенными\nВыбор сохраняется после перезапуска</string>
     <string name="log_1_10_15_tagline">Удобный размер текста</string>
     <string name="log_1_10_15_body">Компактный, стандартный и крупный текст\nПрименяется сразу ко всему интерфейсу\nМеняется только текст, а не сетка и отступы\nВыбор сохраняется после перезапуска</string>
 </resources>

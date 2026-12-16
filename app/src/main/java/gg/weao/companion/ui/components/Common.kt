@@ -114,6 +114,7 @@ import gg.weao.companion.ui.theme.WEAOAmber
 import gg.weao.companion.ui.theme.WEAOBlue
 import gg.weao.companion.ui.theme.WEAOGreen
 import gg.weao.companion.ui.theme.WEAORed
+import gg.weao.companion.ui.theme.motionAwareFloat
 import gg.weao.companion.ui.theme.isLightTheme
 import gg.weao.companion.ui.theme.StatusBlue
 import gg.weao.companion.ui.theme.StatusGreen
@@ -144,7 +145,7 @@ fun Wordmark(
 @Composable
 fun LivePill(modifier: Modifier = Modifier, offline: Boolean = false) {
     val transition = rememberInfiniteTransition(label = "live")
-    val dotAlpha by transition.animateFloat(
+    val dotAlpha by transition.motionAwareFloat(
         initialValue = 0.35f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
@@ -153,7 +154,7 @@ fun LivePill(modifier: Modifier = Modifier, offline: Boolean = false) {
         ),
         label = "liveDot"
     )
-    val halo by transition.animateFloat(
+    val halo by transition.motionAwareFloat(
         initialValue = 0.65f,
         targetValue = 1.45f,
         animationSpec = infiniteRepeatable(
@@ -1247,7 +1248,7 @@ fun EmptyState(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         val floatTransition = rememberInfiniteTransition(label = "emptyFloat")
-        val floatOffset by floatTransition.animateFloat(
+        val floatOffset by floatTransition.motionAwareFloat(
             initialValue = -3f,
             targetValue = 3f,
             animationSpec = infiniteRepeatable(
@@ -1306,7 +1307,7 @@ fun EmptyState(
 @Composable
 fun SkeletonCard(modifier: Modifier = Modifier) {
     val transition = rememberInfiniteTransition(label = "skeleton")
-    val shift by transition.animateFloat(
+    val shift by transition.motionAwareFloat(
         initialValue = -0.4f,
         targetValue = 1.8f,
         animationSpec = infiniteRepeatable(

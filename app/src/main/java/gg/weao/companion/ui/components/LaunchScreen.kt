@@ -4,6 +4,8 @@ import android.app.Activity
 import android.content.Context
 import android.content.ContextWrapper
 import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.ExitTransition
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -62,6 +64,8 @@ import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import gg.weao.companion.BuildConfig
 import gg.weao.companion.R
+import gg.weao.companion.ui.theme.LocalReduceMotion
+import gg.weao.companion.ui.theme.motionAwareFloat
 import kotlinx.coroutines.delay
 import kotlin.math.cos
 import kotlin.math.sin
@@ -94,8 +98,9 @@ fun LaunchScreen(
         }
     }
 
+    val reduceMotion = LocalReduceMotion.current
     val transition = rememberInfiniteTransition(label = "launch")
-    val rotation by transition.animateFloat(
+    val rotation by transition.motionAwareFloat(
         initialValue = 0f,
         targetValue = 360f,
         animationSpec = infiniteRepeatable(
@@ -103,7 +108,7 @@ fun LaunchScreen(
         ),
         label = "launchRotation"
     )
-    val glow by transition.animateFloat(
+    val glow by transition.motionAwareFloat(
         initialValue = 0.32f,
         targetValue = 0.64f,
         animationSpec = infiniteRepeatable(
@@ -112,7 +117,7 @@ fun LaunchScreen(
         ),
         label = "launchGlow"
     )
-    val sparkle by transition.animateFloat(
+    val sparkle by transition.motionAwareFloat(
         initialValue = 0.45f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
@@ -293,7 +298,11 @@ fun LaunchScreen(
                     AnimatedContent(
                         targetState = statusIndex,
                         transitionSpec = {
-                            fadeIn(tween(220)) togetherWith fadeOut(tween(160))
+                            if (reduceMotion) {
+                                EnterTransition.None togetherWith ExitTransition.None
+                            } else {
+                                fadeIn(tween(220)) togetherWith fadeOut(tween(160))
+                            }
                         },
                         label = "launchStatus"
                     ) { index ->

@@ -8,6 +8,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -116,6 +117,7 @@ import gg.weao.companion.ui.screens.MoreScreen
 import gg.weao.companion.ui.screens.ScriptsScreen
 import gg.weao.companion.ui.screens.SwipeDeckScreen
 import gg.weao.companion.ui.screens.VersionsScreen
+import gg.weao.companion.ui.theme.LocalReduceMotion
 
 private data class BottomTab(
     val route: String,
@@ -153,6 +155,7 @@ fun WeaoApp(
     val accent by viewModel.accent.collectAsStateWithLifecycle()
     val appLanguage by viewModel.appLanguage.collectAsStateWithLifecycle()
     val textSize by viewModel.textSize.collectAsStateWithLifecycle()
+    val reduceMotion by viewModel.reduceMotion.collectAsStateWithLifecycle()
     val uiMode by viewModel.uiMode.collectAsStateWithLifecycle()
     val simpleMode = uiMode == UiMode.SIMPLE
     val showWhatsNew by viewModel.showWhatsNew.collectAsStateWithLifecycle()
@@ -177,6 +180,13 @@ fun WeaoApp(
     val backStackEntry by navController.currentBackStackEntryAsState()
     val route = backStackEntry?.destination?.route
     val showBottomBar = route == null || route in setOf("exploits", "versions", "scripts", "more")
+
+    fun <T> calmTween(
+        durationMillis: Int = 300,
+        delayMillis: Int = 0,
+        easing: androidx.compose.animation.core.Easing = FastOutSlowInEasing
+    ): androidx.compose.animation.core.DurationBasedAnimationSpec<T> =
+        if (reduceMotion) snap(delayMillis) else tween(durationMillis, delayMillis = delayMillis, easing = easing)
 
     LaunchedEffect(initialRoute, route) {
         val target = initialRoute ?: return@LaunchedEffect
@@ -235,15 +245,15 @@ fun WeaoApp(
             composable(
                 route = "exploits",
                 enterTransition = {
-                    fadeIn(tween(220)) + scaleIn(initialScale = 0.97f, animationSpec = tween(260))
+                    fadeIn(calmTween(220)) + scaleIn(initialScale = 0.97f, animationSpec = calmTween(260))
                 },
                 exitTransition = {
-                    fadeOut(tween(160)) + scaleOut(targetScale = 0.95f, animationSpec = tween(200))
+                    fadeOut(calmTween(160)) + scaleOut(targetScale = 0.95f, animationSpec = calmTween(200))
                 },
                 popEnterTransition = {
-                    fadeIn(tween(220)) + scaleIn(initialScale = 0.95f, animationSpec = tween(280))
+                    fadeIn(calmTween(220)) + scaleIn(initialScale = 0.95f, animationSpec = calmTween(280))
                 },
-                popExitTransition = { fadeOut(tween(140)) }
+                popExitTransition = { fadeOut(calmTween(140)) }
             ) {
                 ExploitsScreen(
                     state = exploitsState,
@@ -267,15 +277,15 @@ fun WeaoApp(
             composable(
                 route = "versions",
                 enterTransition = {
-                    fadeIn(tween(220)) + scaleIn(initialScale = 0.97f, animationSpec = tween(260))
+                    fadeIn(calmTween(220)) + scaleIn(initialScale = 0.97f, animationSpec = calmTween(260))
                 },
                 exitTransition = {
-                    fadeOut(tween(160)) + scaleOut(targetScale = 0.95f, animationSpec = tween(200))
+                    fadeOut(calmTween(160)) + scaleOut(targetScale = 0.95f, animationSpec = calmTween(200))
                 },
                 popEnterTransition = {
-                    fadeIn(tween(220)) + scaleIn(initialScale = 0.95f, animationSpec = tween(280))
+                    fadeIn(calmTween(220)) + scaleIn(initialScale = 0.95f, animationSpec = calmTween(280))
                 },
-                popExitTransition = { fadeOut(tween(140)) }
+                popExitTransition = { fadeOut(calmTween(140)) }
             ) {
                 VersionsScreen(
                     state = versionsState,
@@ -286,15 +296,15 @@ fun WeaoApp(
             composable(
                 route = "scripts",
                 enterTransition = {
-                    fadeIn(tween(220)) + scaleIn(initialScale = 0.97f, animationSpec = tween(260))
+                    fadeIn(calmTween(220)) + scaleIn(initialScale = 0.97f, animationSpec = calmTween(260))
                 },
                 exitTransition = {
-                    fadeOut(tween(160)) + scaleOut(targetScale = 0.95f, animationSpec = tween(200))
+                    fadeOut(calmTween(160)) + scaleOut(targetScale = 0.95f, animationSpec = calmTween(200))
                 },
                 popEnterTransition = {
-                    fadeIn(tween(220)) + scaleIn(initialScale = 0.95f, animationSpec = tween(280))
+                    fadeIn(calmTween(220)) + scaleIn(initialScale = 0.95f, animationSpec = calmTween(280))
                 },
-                popExitTransition = { fadeOut(tween(140)) }
+                popExitTransition = { fadeOut(calmTween(140)) }
             ) {
                 ScriptsScreen(
                     scripts = savedScripts,
@@ -306,15 +316,15 @@ fun WeaoApp(
             composable(
                 route = "more",
                 enterTransition = {
-                    fadeIn(tween(220)) + scaleIn(initialScale = 0.97f, animationSpec = tween(260))
+                    fadeIn(calmTween(220)) + scaleIn(initialScale = 0.97f, animationSpec = calmTween(260))
                 },
                 exitTransition = {
-                    fadeOut(tween(160)) + scaleOut(targetScale = 0.95f, animationSpec = tween(200))
+                    fadeOut(calmTween(160)) + scaleOut(targetScale = 0.95f, animationSpec = calmTween(200))
                 },
                 popEnterTransition = {
-                    fadeIn(tween(220)) + scaleIn(initialScale = 0.95f, animationSpec = tween(280))
+                    fadeIn(calmTween(220)) + scaleIn(initialScale = 0.95f, animationSpec = calmTween(280))
                 },
-                popExitTransition = { fadeOut(tween(140)) }
+                popExitTransition = { fadeOut(calmTween(140)) }
             ) {
                 MoreScreen(
                     theme = theme,
@@ -325,6 +335,8 @@ fun WeaoApp(
                     onLanguageChange = viewModel::setAppLanguage,
                     textSize = textSize,
                     onTextSizeChange = viewModel::setTextSize,
+                    reduceMotion = reduceMotion,
+                    onReduceMotionChange = viewModel::setReduceMotion,
                     simpleMode = simpleMode,
                     onFullModeChange = { full ->
                         viewModel.setUiMode(if (full) UiMode.FULL else UiMode.SIMPLE)
@@ -352,21 +364,21 @@ fun WeaoApp(
                 enterTransition = {
                     slideInHorizontally(
                         initialOffsetX = { it },
-                        animationSpec = tween(360, easing = FastOutSlowInEasing)
-                    ) + fadeIn(tween(220))
+                        animationSpec = calmTween(360, easing = FastOutSlowInEasing)
+                    ) + fadeIn(calmTween(220))
                 },
-                exitTransition = { fadeOut(tween(140)) },
+                exitTransition = { fadeOut(calmTween(140)) },
                 popEnterTransition = {
                     slideInHorizontally(
                         initialOffsetX = { -it / 3 },
-                        animationSpec = tween(320, easing = FastOutSlowInEasing)
-                    ) + fadeIn(tween(220))
+                        animationSpec = calmTween(320, easing = FastOutSlowInEasing)
+                    ) + fadeIn(calmTween(220))
                 },
                 popExitTransition = {
                     slideOutHorizontally(
                         targetOffsetX = { it },
-                        animationSpec = tween(340, easing = FastOutSlowInEasing)
-                    ) + fadeOut(tween(240))
+                        animationSpec = calmTween(340, easing = FastOutSlowInEasing)
+                    ) + fadeOut(calmTween(240))
                 }
             ) {
                 SwipeDeckScreen(
@@ -397,21 +409,21 @@ fun WeaoApp(
                 enterTransition = {
                     slideInHorizontally(
                         initialOffsetX = { it },
-                        animationSpec = tween(360, easing = FastOutSlowInEasing)
-                    ) + fadeIn(tween(220))
+                        animationSpec = calmTween(360, easing = FastOutSlowInEasing)
+                    ) + fadeIn(calmTween(220))
                 },
-                exitTransition = { fadeOut(tween(140)) },
+                exitTransition = { fadeOut(calmTween(140)) },
                 popEnterTransition = {
                     slideInHorizontally(
                         initialOffsetX = { -it / 3 },
-                        animationSpec = tween(320, easing = FastOutSlowInEasing)
-                    ) + fadeIn(tween(220))
+                        animationSpec = calmTween(320, easing = FastOutSlowInEasing)
+                    ) + fadeIn(calmTween(220))
                 },
                 popExitTransition = {
                     slideOutHorizontally(
                         targetOffsetX = { it },
-                        animationSpec = tween(340, easing = FastOutSlowInEasing)
-                    ) + fadeOut(tween(240))
+                        animationSpec = calmTween(340, easing = FastOutSlowInEasing)
+                    ) + fadeOut(calmTween(240))
                 }
             ) { entry ->
                 CompareScreen(
@@ -436,21 +448,21 @@ fun WeaoApp(
                 enterTransition = {
                     slideInHorizontally(
                         initialOffsetX = { it },
-                        animationSpec = tween(360, easing = FastOutSlowInEasing)
-                    ) + fadeIn(tween(220))
+                        animationSpec = calmTween(360, easing = FastOutSlowInEasing)
+                    ) + fadeIn(calmTween(220))
                 },
-                exitTransition = { fadeOut(tween(140)) },
+                exitTransition = { fadeOut(calmTween(140)) },
                 popEnterTransition = {
                     slideInHorizontally(
                         initialOffsetX = { -it / 3 },
-                        animationSpec = tween(320, easing = FastOutSlowInEasing)
-                    ) + fadeIn(tween(220))
+                        animationSpec = calmTween(320, easing = FastOutSlowInEasing)
+                    ) + fadeIn(calmTween(220))
                 },
                 popExitTransition = {
                     slideOutHorizontally(
                         targetOffsetX = { it },
-                        animationSpec = tween(340, easing = FastOutSlowInEasing)
-                    ) + fadeOut(tween(240))
+                        animationSpec = calmTween(340, easing = FastOutSlowInEasing)
+                    ) + fadeOut(calmTween(240))
                 }
             ) { entry ->
                 KeyMarketsScreen(
@@ -480,21 +492,21 @@ fun WeaoApp(
                 enterTransition = {
                     slideInHorizontally(
                         initialOffsetX = { it },
-                        animationSpec = tween(360, easing = FastOutSlowInEasing)
-                    ) + fadeIn(tween(220))
+                        animationSpec = calmTween(360, easing = FastOutSlowInEasing)
+                    ) + fadeIn(calmTween(220))
                 },
-                exitTransition = { fadeOut(tween(140)) },
+                exitTransition = { fadeOut(calmTween(140)) },
                 popEnterTransition = {
                     slideInHorizontally(
                         initialOffsetX = { -it / 3 },
-                        animationSpec = tween(320, easing = FastOutSlowInEasing)
-                    ) + fadeIn(tween(220))
+                        animationSpec = calmTween(320, easing = FastOutSlowInEasing)
+                    ) + fadeIn(calmTween(220))
                 },
                 popExitTransition = {
                     slideOutHorizontally(
                         targetOffsetX = { it },
-                        animationSpec = tween(340, easing = FastOutSlowInEasing)
-                    ) + fadeOut(tween(240))
+                        animationSpec = calmTween(340, easing = FastOutSlowInEasing)
+                    ) + fadeOut(calmTween(240))
                 }
             ) { entry ->
                 FunPaySellerScreen(
@@ -511,21 +523,21 @@ fun WeaoApp(
                 enterTransition = {
                     slideInHorizontally(
                         initialOffsetX = { it },
-                        animationSpec = tween(360, easing = FastOutSlowInEasing)
-                    ) + fadeIn(tween(220))
+                        animationSpec = calmTween(360, easing = FastOutSlowInEasing)
+                    ) + fadeIn(calmTween(220))
                 },
-                exitTransition = { fadeOut(tween(140)) },
+                exitTransition = { fadeOut(calmTween(140)) },
                 popEnterTransition = {
                     slideInHorizontally(
                         initialOffsetX = { -it / 3 },
-                        animationSpec = tween(320, easing = FastOutSlowInEasing)
-                    ) + fadeIn(tween(220))
+                        animationSpec = calmTween(320, easing = FastOutSlowInEasing)
+                    ) + fadeIn(calmTween(220))
                 },
                 popExitTransition = {
                     slideOutHorizontally(
                         targetOffsetX = { it },
-                        animationSpec = tween(340, easing = FastOutSlowInEasing)
-                    ) + fadeOut(tween(240))
+                        animationSpec = calmTween(340, easing = FastOutSlowInEasing)
+                    ) + fadeOut(calmTween(240))
                 }
             ) { entry ->
                 val id = entry.arguments?.getString("id").orEmpty()
@@ -617,6 +629,7 @@ private fun WeaoBottomBar(
 ) {
     val haptic = LocalHapticFeedback.current
     val density = LocalDensity.current
+    val reduceMotion = LocalReduceMotion.current
     val tabs = remember(simpleMode) {
         if (simpleMode) bottomTabs.filterNot { it.route == "scripts" } else bottomTabs
     }
@@ -688,7 +701,7 @@ private fun WeaoBottomBar(
             val lightTheme = MaterialTheme.colorScheme.background.luminance() > 0.5f
             val pressScale by animateFloatAsState(
                 targetValue = if (pressed) 1.10f else 1f,
-                animationSpec = spring(
+                animationSpec = if (reduceMotion) snap() else spring(
                     dampingRatio = Spring.DampingRatioMediumBouncy,
                     stiffness = Spring.StiffnessMedium
                 ),
@@ -717,7 +730,7 @@ private fun WeaoBottomBar(
 
             // Underdamped spring simulation: the bubble lags, overshoots and
             // wobbles after release instead of snapping to the tab.
-            LaunchedEffect(barWidthPx, itemWidthPx, pillWidthPx) {
+            LaunchedEffect(barWidthPx, itemWidthPx, pillWidthPx, reduceMotion) {
                 var lastFrame = 0L
                 while (true) {
                     withFrameNanos { now ->
@@ -727,6 +740,12 @@ private fun WeaoBottomBar(
                             .coerceIn(0.001f, 0.032f)
                         lastFrame = now
                         val target = targetX.coerceIn(0f, maxBubbleX)
+                        if (reduceMotion) {
+                            bubbleX = target
+                            bubbleVelocity = 0f
+                            stretch = 0f
+                            return@withFrameNanos
+                        }
                         val springK = 900f
                         val damping = 17f
                         val acceleration = -springK * (bubbleX - target) -
@@ -902,12 +921,12 @@ private fun WeaoBottomBar(
                             } else {
                                 MaterialTheme.colorScheme.onSurfaceVariant
                             },
-                            animationSpec = tween(180),
+                            animationSpec = if (reduceMotion) snap() else tween(180),
                             label = "navColor_$index"
                         )
                         val iconScale by animateFloatAsState(
                             targetValue = if (active) 1.12f else 1f,
-                            animationSpec = spring(
+                            animationSpec = if (reduceMotion) snap() else spring(
                                 dampingRatio = Spring.DampingRatioMediumBouncy,
                                 stiffness = Spring.StiffnessMedium
                             ),

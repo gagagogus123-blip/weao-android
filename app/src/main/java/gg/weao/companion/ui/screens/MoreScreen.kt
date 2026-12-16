@@ -4,6 +4,7 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -104,6 +105,8 @@ fun MoreScreen(
     onLanguageChange: (AppLanguage) -> Unit,
     textSize: AppTextSize,
     onTextSizeChange: (AppTextSize) -> Unit,
+    reduceMotion: Boolean,
+    onReduceMotionChange: (Boolean) -> Unit,
     simpleMode: Boolean,
     onFullModeChange: (Boolean) -> Unit,
     onRandomExploit: () -> Unit,
@@ -311,7 +314,7 @@ fun MoreScreen(
                             } else {
                                 Color.Transparent
                             },
-                            animationSpec = tween(180),
+                            animationSpec = if (reduceMotion) snap() else tween(180),
                             label = "textSizeBackground_${option.key}"
                         )
                         Column(
@@ -351,6 +354,35 @@ fun MoreScreen(
             }
         }
 
+        item(key = "reduce_motion") {
+            InfoCard(
+                title = stringResource(R.string.reduce_motion_title),
+                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(Modifier.weight(1f).padding(end = 12.dp)) {
+                        Text(
+                            text = stringResource(R.string.reduce_motion_subtitle),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    Switch(
+                        checked = reduceMotion,
+                        onCheckedChange = { enabled ->
+                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onReduceMotionChange(enabled)
+                        }
+                    )
+                }
+            }
+        }
+
         if (!simpleMode) {
             item(key = "appearance") {
                 InfoCard(
@@ -363,7 +395,7 @@ fun MoreScreen(
                     val rowBackground by animateColorAsState(
                         targetValue = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.08f)
                         else androidx.compose.ui.graphics.Color.Transparent,
-                        animationSpec = tween(200),
+                        animationSpec = if (reduceMotion) snap() else tween(200),
                         label = "themeRowBackground"
                     )
                     Row(
@@ -406,7 +438,11 @@ fun MoreScreen(
                         AnimatedContent(
                             targetState = accent,
                             transitionSpec = {
-                                fadeIn(tween(180)) togetherWith fadeOut(tween(120))
+                                if (reduceMotion) {
+                                    androidx.compose.animation.EnterTransition.None togetherWith androidx.compose.animation.ExitTransition.None
+                                } else {
+                                    fadeIn(tween(180)) togetherWith fadeOut(tween(120))
+                                }
                             },
                             label = "accentName"
                         ) { option ->

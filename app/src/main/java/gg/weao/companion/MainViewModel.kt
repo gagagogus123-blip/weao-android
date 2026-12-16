@@ -102,6 +102,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     )
     val textSize: StateFlow<AppTextSize> = _textSize.asStateFlow()
 
+    private val _reduceMotion = MutableStateFlow(prefs.getBoolean(KEY_REDUCE_MOTION, false))
+    val reduceMotion: StateFlow<Boolean> = _reduceMotion.asStateFlow()
+
     private val _uiMode = MutableStateFlow(
         UiMode.fromKey(prefs.getString(KEY_UI_MODE, null))
     )
@@ -612,6 +615,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         prefs.edit().putString(KEY_TEXT_SIZE, textSize.key).apply()
     }
 
+    fun setReduceMotion(enabled: Boolean) {
+        _reduceMotion.value = enabled
+        prefs.edit().putBoolean(KEY_REDUCE_MOTION, enabled).apply()
+    }
+
     fun setUiMode(mode: UiMode) {
         _uiMode.value = mode
         prefs.edit().putString(KEY_UI_MODE, mode.name).apply()
@@ -650,6 +658,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         const val KEY_ACCENT = "accent"
         const val KEY_APP_LANGUAGE = "app_language"
         const val KEY_TEXT_SIZE = "text_size"
+        const val KEY_REDUCE_MOTION = "reduce_motion"
         const val KEY_UI_MODE = "ui_mode"
         const val KEY_FAVORITES = "favorites"
         const val KEY_RECENT_SEARCHES = "recent_searches"
@@ -662,6 +671,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         const val STALE_AFTER_MS = 90_000L
         const val SELLER_STALE_AFTER_MS = 5 * 60_000L
         const val UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60_000L
-        const val WHATS_NEW_CODE = 41
+        const val WHATS_NEW_CODE = 42
     }
 }

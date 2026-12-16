@@ -576,6 +576,10 @@
     <string name="text_size_small">Compact</string>
     <string name="text_size_default">Standard</string>
     <string name="text_size_large">Grand</string>
+    <string name="reduce_motion_title">Réduire les animations</string>
+    <string name="reduce_motion_subtitle">Désactive la lueur de fond, les pulsations et les transitions fluides pour une interface plus calme</string>
+    <string name="log_1_10_16_tagline">Une interface plus calme</string>
+    <string name="log_1_10_16_body">Nouveau bouton Réduire les animations dans Plus\nArrête la lueur de fond, les pulsations et les effets flottants\nRend les transitions d’écran et le changement de thème instantanés\nVotre choix est conservé après redémarrage</string>
     <string name="log_1_10_15_tagline">Le texte à votre taille</string>
     <string name="log_1_10_15_body">Texte compact, standard ou grand\nApplication immédiate dans toute l’interface\nSeul le texte change, pas la mise en page\nVotre choix est conservé après le redémarrage</string>
 </resources>

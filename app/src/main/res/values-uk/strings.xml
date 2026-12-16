@@ -576,6 +576,10 @@
     <string name="text_size_small">Компактний</string>
     <string name="text_size_default">Стандартний</string>
     <string name="text_size_large">Великий</string>
+    <string name="reduce_motion_title">Зменшити анімації</string>
+    <string name="reduce_motion_subtitle">Вимикає фонове сяйво, пульсації та плавні переходи для спокійнішого інтерфейсу</string>
+    <string name="log_1_10_16_tagline">Спокійніший інтерфейс</string>
+    <string name="log_1_10_16_body">Новий перемикач «Зменшити анімації» в розділі «Більше»\nВимикає фонове сяйво, пульсації та плавні ефекти\nРобить переходи екранів і зміну теми миттєвими\nВибір зберігається після перезапуску</string>
     <string name="log_1_10_15_tagline">Зручний розмір тексту</string>
     <string name="log_1_10_15_body">Компактний, стандартний і великий текст\nЗастосовується одразу до всього інтерфейсу\nЗмінюється лише текст, а не сітка й відступи\nВибір зберігається після перезапуску</string>
 </resources>
