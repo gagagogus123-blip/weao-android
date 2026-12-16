@@ -581,6 +581,8 @@
     <string name="text_size_large">Large</string>
     <string name="reduce_motion_title">Reduce motion</string>
     <string name="reduce_motion_subtitle">Turn off background glow, pulses and smooth transitions for a calmer interface</string>
+    <string name="log_1_10_24_tagline">Saves internet when closed</string>
+    <string name="log_1_10_24_body">When the app is minimized or closed, it stops checking for updates in the background\nWhen you open it again, it refreshes only if needed\nThis saves a bit of internet and battery</string>
     <string name="log_1_10_23_tagline">No scary errors when offline</string>
     <string name="log_1_10_23_body">If internet drops, the app keeps showing the last statuses instead of an error\nWhen connection comes back, it updates by itself\nManual refresh still works anytime</string>
     <string name="log_1_10_22_tagline">Small but handy polish</string>

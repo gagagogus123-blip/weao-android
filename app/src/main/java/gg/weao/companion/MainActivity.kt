@@ -108,6 +108,12 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        viewModel.setAppActive(true)
         viewModel.refreshIfStale()
+    }
+
+    override fun onPause() {
+        viewModel.setAppActive(false)
+        super.onPause()
     }
 }

@@ -1,7 +1,7 @@
 {
-    "changelog":  "Если интернет пропал, приложение покажет последние данные, а не ошибку. Когда связь появится, всё обновится само.",
-    "url":  "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.23/WEAO.apk",
-    "versionCode":  55,
-    "versionName":  "1.10.23",
-    "sha256":  "C9D2B81D60A855824339FCB4E337E72F24CCBA9DC92B8E827A26F7C84E028E37"
+    "changelog":  "Когда приложение свёрнуто, оно не тратит интернет зря. Когда откроете снова — обновит данные только если нужно.",
+    "url":  "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.24/WEAO.apk",
+    "versionCode":  56,
+    "versionName":  "1.10.24",
+    "sha256":  "02C67D3F222AB9621E4AB1D511A354B737B9DCA7863772FDE96A59812777616D"
 }

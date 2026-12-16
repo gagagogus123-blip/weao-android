@@ -39,6 +39,7 @@ import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
 import java.util.UUID
+import java.util.concurrent.atomic.AtomicBoolean
 
 data class ExploitsUiState(
     val exploits: List<Exploit> = emptyList(),
@@ -156,6 +157,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val exploitsMutex = Mutex()
     private val versionsMutex = Mutex()
+    private val appActive = AtomicBoolean(true)
 
     init {
         viewModelScope.launch {
@@ -175,7 +177,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch {
             while (true) {
                 delay(AUTO_REFRESH_MS)
-                refreshIfStale()
+                if (appActive.get()) {
+                    refreshIfStale()
+                }
             }
         }
     }
@@ -359,6 +363,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun refreshVersions() {
         viewModelScope.launch { refreshVersionsNow() }
+    }
+
+    fun setAppActive(active: Boolean) {
+        appActive.set(active)
     }
 
     fun refreshIfStale() {
@@ -732,6 +740,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         const val AUTO_REFRESH_MS = 90_000L
         const val SELLER_STALE_AFTER_MS = 5 * 60_000L
         const val UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60_000L
-        const val WHATS_NEW_CODE = 49
+        const val WHATS_NEW_CODE = 50
     }
 }
