@@ -84,6 +84,7 @@
     <string name="compare_more_subtitle">Pon dos exploits lado a lado</string>
 
     <string name="launch_tagline">Rastreador de estado de exploits de Roblox</string>
+    <string name="launch_preview">Pantalla de carga</string>
     <string name="launch_skip">Toca para saltar</string>
     <string name="launch_status_connecting">Conectando con WEAO…</string>
     <string name="launch_status_exploits">Sincronizando exploits…</string>
@@ -578,6 +579,8 @@
     <string name="text_size_large">Grande</string>
     <string name="reduce_motion_title">Reducir movimiento</string>
     <string name="reduce_motion_subtitle">Desactiva el brillo de fondo, los pulsos y las transiciones suaves para una interfaz más tranquila</string>
+    <string name="log_1_10_21_tagline">Pantalla de carga, cuando quieras</string>
+    <string name="log_1_10_21_body">Ahora puedes abrir la pantalla de carga cuando quieras desde Más\nLa pantalla de carga se ve aún mejor\nNovedades también sigue disponible allí</string>
     <string name="log_1_10_20_tagline">Novedades y mejor inicio</string>
     <string name="log_1_10_20_body">Ahora puedes abrir Novedades cuando quieras desde la sección Más\nLa pantalla de carga se ve más bonita y limpia\nPequeños detalles visuales mejorados</string>
     <string name="log_1_10_19_tagline">Menos actualizaciones innecesarias</string>

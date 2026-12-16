@@ -289,11 +289,19 @@ fun LaunchScreen(
             )
             Spacer(Modifier.height(6.dp))
             Text(
+                text = "COMPANION",
+                fontSize = 11.sp,
+                fontWeight = FontWeight.Medium,
+                letterSpacing = 5.sp,
+                color = subtleColor
+            )
+            Spacer(Modifier.height(8.dp))
+            Text(
                 text = "WHATEXPSARE.ONLINE",
-                fontSize = 10.sp,
+                fontSize = 9.sp,
                 fontWeight = FontWeight.SemiBold,
-                letterSpacing = 3.sp,
-                color = accent
+                letterSpacing = 2.8.sp,
+                color = accent.copy(alpha = 0.9f)
             )
             Spacer(Modifier.height(12.dp))
             Text(

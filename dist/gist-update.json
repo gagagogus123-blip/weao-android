@@ -1,7 +1,7 @@
 {
-    "changelog":  "Теперь историю обновлений можно открыть когда угодно в разделе «Ещё». Экран загрузки стал красивее и аккуратнее.",
-    "url":  "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.20/WEAO.apk",
-    "versionCode":  52,
-    "versionName":  "1.10.20",
-    "sha256":  "A79052AF7B1858D5DC7B42992D674F0E3BBEF599005732D3D2D6AD3A2167A5B5"
+    "changelog":  "Экран загрузки теперь можно открыть в любой момент из раздела «Ещё». Сам экран загрузки стал ещё чуть красивее.",
+    "url":  "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.21/WEAO.apk",
+    "versionCode":  53,
+    "versionName":  "1.10.21",
+    "sha256":  "845ABF3D865336510EF8D5B59A699BFDC300441715D14D001706B8E7936A427E"
 }

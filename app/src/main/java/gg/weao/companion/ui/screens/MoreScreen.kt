@@ -119,6 +119,7 @@ fun MoreScreen(
     onCheckUpdates: () -> Unit,
     onClearCache: () -> Unit,
     onOpenChangelog: () -> Unit,
+    onOpenLaunchPreview: () -> Unit,
     snackbarHostState: SnackbarHostState
 ) {
     val context = LocalContext.current
@@ -843,6 +844,17 @@ fun MoreScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.weight(1f)
                     )
+                    OutlinedButton(
+                        onClick = onOpenLaunchPreview,
+                        shape = MaterialTheme.shapes.small,
+                        contentPadding = PaddingValues(horizontal = 10.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.launch_preview),
+                            style = MaterialTheme.typography.labelMedium
+                        )
+                    }
+                    Spacer(Modifier.width(8.dp))
                     OutlinedButton(
                         onClick = onOpenChangelog,
                         shape = MaterialTheme.shapes.small,

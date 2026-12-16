@@ -102,6 +102,7 @@ import gg.weao.companion.data.UpdateInstaller
 import gg.weao.companion.data.bestRecommendationBySection
 import gg.weao.companion.data.recommendationScore
 import gg.weao.companion.ui.components.AmbientBackground
+import gg.weao.companion.ui.components.LaunchScreen
 import gg.weao.companion.ui.components.UpdateSheet
 import gg.weao.companion.ui.components.WhatsNewSheet
 import java.io.File
@@ -160,6 +161,7 @@ fun WeaoApp(
     val simpleMode = uiMode == UiMode.SIMPLE
     val showWhatsNew by viewModel.showWhatsNew.collectAsStateWithLifecycle()
     var showChangelog by remember { mutableStateOf(false) }
+    var showLaunchPreview by remember { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
     val bestBySection = remember(exploitsState.exploits) {
@@ -167,7 +169,7 @@ fun WeaoApp(
     }
     val view = LocalView.current
     val lightTheme = MaterialTheme.colorScheme.background.luminance() > 0.5f
-    val overlaysPresent by rememberUpdatedState(showWhatsNew || showChangelog || showUpdateSheet)
+    val overlaysPresent by rememberUpdatedState(showWhatsNew || showChangelog || showLaunchPreview || showUpdateSheet)
 
     LaunchedEffect(overlaysPresent, lightTheme) {
         val controller = view.context.findActivity()?.window?.let { window ->
@@ -358,6 +360,7 @@ fun WeaoApp(
                     },
                     onClearCache = viewModel::clearCache,
                     onOpenChangelog = { showChangelog = true },
+                    onOpenLaunchPreview = { showLaunchPreview = true },
                     snackbarHostState = snackbarHostState
                 )
             }
@@ -591,7 +594,11 @@ fun WeaoApp(
     }
     }
 
-    if (showUpdateSheet && !suppressOverlays) {
+    if (showLaunchPreview) {
+        LaunchScreen(onSkip = { showLaunchPreview = false })
+    }
+
+    if (showUpdateSheet && !suppressOverlays && !showLaunchPreview) {
         UpdateSheet(
             state = updateState,
             onDismiss = viewModel::dismissUpdateSheet,
@@ -613,10 +620,10 @@ fun WeaoApp(
     }
 
     when {
-        showWhatsNew && !suppressOverlays && !showUpdateSheet -> {
+        showWhatsNew && !suppressOverlays && !showUpdateSheet && !showLaunchPreview -> {
             WhatsNewSheet(onDismiss = viewModel::dismissWhatsNew)
         }
-        showChangelog && !suppressOverlays && !showUpdateSheet -> {
+        showChangelog && !suppressOverlays && !showUpdateSheet && !showLaunchPreview -> {
             WhatsNewSheet(onDismiss = { showChangelog = false })
         }
     }
