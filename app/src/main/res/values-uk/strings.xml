@@ -571,4 +571,11 @@
     <string name="language_system">Як у системі</string>
     <string name="log_1_10_14_tagline">Вибір мови</string>
     <string name="log_1_10_14_body">Мова застосунку тепер не залежить від Android\nЯк у системі або будь-яка з 8 мов\nНазви мов подано рідною мовою\nВибір зберігається після перезапуску</string>
+    <string name="text_size_title">Розмір тексту</string>
+    <string name="text_size_subtitle">Масштаб тексту без зміни відступів</string>
+    <string name="text_size_small">Компактний</string>
+    <string name="text_size_default">Стандартний</string>
+    <string name="text_size_large">Великий</string>
+    <string name="log_1_10_15_tagline">Зручний розмір тексту</string>
+    <string name="log_1_10_15_body">Компактний, стандартний і великий текст\nЗастосовується одразу до всього інтерфейсу\nЗмінюється лише текст, а не сітка й відступи\nВибір зберігається після перезапуску</string>
 </resources>

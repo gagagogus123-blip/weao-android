@@ -78,11 +78,13 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import gg.weao.companion.BuildConfig
 import gg.weao.companion.R
 import gg.weao.companion.UpdateUiState
 import gg.weao.companion.data.AppLanguage
+import gg.weao.companion.data.AppTextSize
 import gg.weao.companion.ui.components.BrandMark
 import gg.weao.companion.ui.components.CardDivider
 import gg.weao.companion.ui.components.InfoCard
@@ -100,6 +102,8 @@ fun MoreScreen(
     onAccentChange: (AppAccent) -> Unit,
     appLanguage: AppLanguage,
     onLanguageChange: (AppLanguage) -> Unit,
+    textSize: AppTextSize,
+    onTextSizeChange: (AppTextSize) -> Unit,
     simpleMode: Boolean,
     onFullModeChange: (Boolean) -> Unit,
     onRandomExploit: () -> Unit,
@@ -276,6 +280,73 @@ fun MoreScreen(
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(19.dp)
                     )
+                }
+            }
+        }
+
+        item(key = "text_size") {
+            InfoCard(
+                title = stringResource(R.string.text_size_title),
+                contentPadding = PaddingValues(14.dp)
+            ) {
+                Text(
+                    text = stringResource(R.string.text_size_subtitle),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(Modifier.height(10.dp))
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(12.dp))
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
+                        .padding(4.dp),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp)
+                ) {
+                    AppTextSize.entries.forEach { option ->
+                        val selected = textSize == option
+                        val optionBackground by animateColorAsState(
+                            targetValue = if (selected) {
+                                MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
+                            } else {
+                                Color.Transparent
+                            },
+                            animationSpec = tween(180),
+                            label = "textSizeBackground_${option.key}"
+                        )
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .clip(RoundedCornerShape(9.dp))
+                                .background(optionBackground)
+                                .clickable {
+                                    if (!selected) {
+                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                        onTextSizeChange(option)
+                                    }
+                                }
+                                .padding(vertical = 8.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            Text(
+                                text = stringResource(option.labelRes()),
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
+                                color = if (selected) {
+                                    MaterialTheme.colorScheme.primary
+                                } else {
+                                    MaterialTheme.colorScheme.onSurface
+                                },
+                                textAlign = TextAlign.Center
+                            )
+                            Text(
+                                text = "${(option.scale * 100).toInt()}%",
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                textAlign = TextAlign.Center
+                            )
+                        }
+                    }
                 }
             }
         }
@@ -883,4 +954,10 @@ private fun AppTheme.labelRes(): Int = when (this) {
     AppTheme.DARK -> R.string.theme_dark
     AppTheme.LIGHT -> R.string.theme_light
     AppTheme.AMOLED -> R.string.theme_amoled
+}
+
+private fun AppTextSize.labelRes(): Int = when (this) {
+    AppTextSize.SMALL -> R.string.text_size_small
+    AppTextSize.DEFAULT -> R.string.text_size_default
+    AppTextSize.LARGE -> R.string.text_size_large
 }

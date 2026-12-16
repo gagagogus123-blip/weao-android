@@ -571,4 +571,11 @@
     <string name="language_system">Langue du système</string>
     <string name="log_1_10_14_tagline">Choix de la langue</string>
     <string name="log_1_10_14_body">Choisissez la langue de l’app indépendamment d’Android\nLangue du système ou l’une des 8 langues\nLes noms natifs facilitent la reconnaissance\nVotre choix est conservé après le redémarrage</string>
+    <string name="text_size_title">Taille du texte</string>
+    <string name="text_size_subtitle">Ajustez le texte sans modifier les espacements</string>
+    <string name="text_size_small">Compact</string>
+    <string name="text_size_default">Standard</string>
+    <string name="text_size_large">Grand</string>
+    <string name="log_1_10_15_tagline">Le texte à votre taille</string>
+    <string name="log_1_10_15_body">Texte compact, standard ou grand\nApplication immédiate dans toute l’interface\nSeul le texte change, pas la mise en page\nVotre choix est conservé après le redémarrage</string>
 </resources>

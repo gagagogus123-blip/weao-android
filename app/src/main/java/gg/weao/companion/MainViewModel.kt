@@ -7,6 +7,7 @@ import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import gg.weao.companion.data.AppLanguage
+import gg.weao.companion.data.AppTextSize
 import gg.weao.companion.data.CacheStore
 import gg.weao.companion.data.ChangelogEntry
 import gg.weao.companion.data.Exploit
@@ -95,6 +96,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         AppLanguage.fromTag(prefs.getString(KEY_APP_LANGUAGE, ""))
     )
     val appLanguage: StateFlow<AppLanguage> = _appLanguage.asStateFlow()
+
+    private val _textSize = MutableStateFlow(
+        AppTextSize.fromKey(prefs.getString(KEY_TEXT_SIZE, null))
+    )
+    val textSize: StateFlow<AppTextSize> = _textSize.asStateFlow()
 
     private val _uiMode = MutableStateFlow(
         UiMode.fromKey(prefs.getString(KEY_UI_MODE, null))
@@ -601,6 +607,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         AppCompatDelegate.setApplicationLocales(locales)
     }
 
+    fun setTextSize(textSize: AppTextSize) {
+        _textSize.value = textSize
+        prefs.edit().putString(KEY_TEXT_SIZE, textSize.key).apply()
+    }
+
     fun setUiMode(mode: UiMode) {
         _uiMode.value = mode
         prefs.edit().putString(KEY_UI_MODE, mode.name).apply()
@@ -638,6 +649,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         const val KEY_THEME = "theme"
         const val KEY_ACCENT = "accent"
         const val KEY_APP_LANGUAGE = "app_language"
+        const val KEY_TEXT_SIZE = "text_size"
         const val KEY_UI_MODE = "ui_mode"
         const val KEY_FAVORITES = "favorites"
         const val KEY_RECENT_SEARCHES = "recent_searches"
@@ -650,6 +662,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         const val STALE_AFTER_MS = 90_000L
         const val SELLER_STALE_AFTER_MS = 5 * 60_000L
         const val UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60_000L
-        const val WHATS_NEW_CODE = 40
+        const val WHATS_NEW_CODE = 41
     }
 }

@@ -571,4 +571,11 @@
     <string name="language_system">Sistem varsayılanı</string>
     <string name="log_1_10_14_tagline">Dil seçici</string>
     <string name="log_1_10_14_body">Uygulama dilini Android’den bağımsız seçin\nSistem varsayılanı veya 8 dilden biri\nYerel adlar her seçeneği tanınır kılar\nSeçiminiz yeniden başlatmadan sonra korunur</string>
+    <string name="text_size_title">Metin boyutu</string>
+    <string name="text_size_subtitle">Boşlukları değiştirmeden metni ölçekleyin</string>
+    <string name="text_size_small">Kompakt</string>
+    <string name="text_size_default">Varsayılan</string>
+    <string name="text_size_large">Büyük</string>
+    <string name="log_1_10_15_tagline">Size uygun metin</string>
+    <string name="log_1_10_15_body">Kompakt, varsayılan ve büyük metin seçenekleri\nTüm arayüze anında uygulanır\nYalnızca metin ölçeklenir; düzen ve boşluklar korunur\nSeçiminiz yeniden başlatmadan sonra korunur</string>
 </resources>

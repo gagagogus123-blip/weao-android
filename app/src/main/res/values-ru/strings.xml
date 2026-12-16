@@ -572,4 +572,11 @@
     <string name="language_system">Как в системе</string>
     <string name="log_1_10_14_tagline">Выбор языка</string>
     <string name="log_1_10_14_body">Язык приложения теперь не зависит от Android\nКак в системе или любой из 8 языков\nНазвания языков показаны на родном языке\nВыбор сохраняется после перезапуска</string>
+    <string name="text_size_title">Размер текста</string>
+    <string name="text_size_subtitle">Масштаб текста без изменения отступов</string>
+    <string name="text_size_small">Компактный</string>
+    <string name="text_size_default">Стандартный</string>
+    <string name="text_size_large">Крупный</string>
+    <string name="log_1_10_15_tagline">Удобный размер текста</string>
+    <string name="log_1_10_15_body">Компактный, стандартный и крупный текст\nПрименяется сразу ко всему интерфейсу\nМеняется только текст, а не сетка и отступы\nВыбор сохраняется после перезапуска</string>
 </resources>

@@ -571,4 +571,11 @@
     <string name="language_system">Systemstandard</string>
     <string name="log_1_10_14_tagline">Sprachauswahl</string>
     <string name="log_1_10_14_body">App-Sprache unabhängig von Android wählen\nSystemstandard oder eine der 8 Sprachen\nEigennamen machen jede Option erkennbar\nDie Auswahl bleibt nach einem Neustart erhalten</string>
+    <string name="text_size_title">Textgröße</string>
+    <string name="text_size_subtitle">Text skalieren, ohne Abstände zu ändern</string>
+    <string name="text_size_small">Kompakt</string>
+    <string name="text_size_default">Standard</string>
+    <string name="text_size_large">Groß</string>
+    <string name="log_1_10_15_tagline">Text in deiner Größe</string>
+    <string name="log_1_10_15_body">Kompakter, Standard- und großer Text\nWird sofort in der gesamten Oberfläche angewendet\nNur der Text wird skaliert, Layout und Abstände bleiben\nDie Auswahl bleibt nach einem Neustart erhalten</string>
 </resources>

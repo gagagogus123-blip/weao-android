@@ -1,7 +1,7 @@
 {
-  "versionCode": 46,
-  "versionName": "1.10.14",
-  "url": "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.14/WEAO.apk",
-  "sha256": "5CE58E6758F0DA9544CB57DEC6000EAFB81474E8FAD89C4961A73321C0D7C09B",
-  "changelog": "Выбор языка приложения: системный или любой из 8 языков интерфейса. Переключение работает сразу, выбор сохраняется после перезапуска."
+  "versionCode": 47,
+  "versionName": "1.10.15",
+  "url": "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.15/WEAO.apk",
+  "sha256": "74CA6BB6AF642357C93089CFEEBFFCB2F9AC784DA25F060DA5CECD6D2F1B497E",
+  "changelog": "Настройка размера текста: компактный 92%, стандартный 100% и крупный 112%. Применяется сразу ко всему интерфейсу и сохраняется после перезапуска."
 }

@@ -2,24 +2,24 @@
   <img src="https://raw.githubusercontent.com/gagagogus123-blip/weao-android/main/docs/assets/banner.png" alt="WEAO Companion" width="100%">
 </p>
 
-# WEAO Companion 1.10.14
+# WEAO Companion 1.10.15
 
-Неофициальный нативный Android-клиент публичного трекера WEAO. В этом обновлении — выбор языка прямо в приложении.
+Неофициальный нативный Android-клиент публичного трекера WEAO. В этом обновлении — настройка размера текста для всего интерфейса.
 
 ## Что нового
 
-- **Язык приложения.** В разделе «Ещё» появился отдельный выбор языка интерфейса.
-- **Системный или один из восьми.** English, Русский, Español, Português, Deutsch, Français, Türkçe и Українська.
-- **Понятные названия.** Каждый язык показан на родном языке, поэтому нужный вариант легко найти даже до переключения.
-- **Сохранение выбора.** Новый язык применяется сразу и восстанавливается после перезапуска. Настройка доступна в простом и полном режиме.
+- **Три размера текста.** Компактный 92%, стандартный 100% и крупный 112%.
+- **Сразу везде.** Новый масштаб применяется к спискам, деталям, диалогам, настройкам и экрану загрузки.
+- **Без изменения сетки.** Увеличивается только текст; отступы и размеры элементов остаются прежними.
+- **Сохранение выбора.** Настройка восстанавливается после перезапуска и доступна в простом и полном режиме.
 
 ## Скачать
 
-- **APK:** [WEAO.apk](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk) (~3.86 МБ)
+- **APK:** [WEAO.apk](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk) (~3.87 МБ)
 - **Сайт:** [gagagogus123-blip.github.io/weao-android](https://gagagogus123-blip.github.io/weao-android/)
 - **Исходники:** [GitHub](https://github.com/gagagogus123-blip/weao-android)
 
-Android 8.0+ · SHA-256: `5CE58E6758F0DA9544CB57DEC6000EAFB81474E8FAD89C4961A73321C0D7C09B`
+Android 8.0+ · SHA-256: `74CA6BB6AF642357C93089CFEEBFFCB2F9AC784DA25F060DA5CECD6D2F1B497E`
 
 ## Установка
 

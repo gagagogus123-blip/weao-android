@@ -58,6 +58,7 @@ The app displays exploit statuses, Roblox versions, prices, detection state, rec
 - **Swipe deck** — fast card browsing and favorites in full mode.
 - **Favorites, history & notes** — stored locally on the device.
 - **8 languages.** English, Russian, Spanish, Portuguese, German, French, Turkish and Ukrainian. Every screen, the What's New history, FunPay and the keys-for-rubles section are fully translated. The More tab includes a language picker: follow the system or choose any of the eight languages independently of Android. Your choice is saved; unsupported languages fall back to English.
+- **Text size** — Compact 92%, Default 100% and Large 112%. The scale applies instantly across the UI without changing layout spacing, and your choice is saved.
 - **Lively UI** — animated recommendation bars, soft card glows, LIVE pulse, search focus, a floating header and springy tab icons.
 - **App shortcuts** — long-press the icon to jump to Exploits, Versions, Compare or Swipe deck.
 - **Smooth theme switching** — dark, light and AMOLED colors animate instead of snapping.
@@ -109,11 +110,15 @@ The app displays exploit statuses, Roblox versions, prices, detection state, rec
 | --- | --- |
 | ![Language picker](screenshots/54-language-picker.png) | ![Russian interface](screenshots/55-language-ru.png) |
 
+| Default text | Large text |
+| --- | --- |
+| ![Default text](screenshots/56-text-size-default.png) | ![Large text](screenshots/57-text-size-large.png) |
+
 More in [`screenshots/`](screenshots/) and on the [project website](https://gagagogus123-blip.github.io/weao-android/).
 
 ## Download
 
-**Latest: 1.10.14** · Android 8.0+ · ~3.86 MB · free
+**Latest: 1.10.15** · Android 8.0+ · ~3.87 MB · free
 
 - [**Download WEAO.apk**](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk)
 - [Latest release](https://github.com/gagagogus123-blip/weao-android/releases/latest)
@@ -122,7 +127,7 @@ More in [`screenshots/`](screenshots/) and on the [project website](https://gaga
 SHA-256 of the current APK:
 
 ```text
-5CE58E6758F0DA9544CB57DEC6000EAFB81474E8FAD89C4961A73321C0D7C09B
+74CA6BB6AF642357C93089CFEEBFFCB2F9AC784DA25F060DA5CECD6D2F1B497E
 ```
 
 > The APK is signed with a debug key so sideload updates install over previous versions. This is intentional for direct distribution; a Google Play release would need a separate signing key and AAB.

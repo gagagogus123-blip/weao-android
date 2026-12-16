@@ -572,4 +572,11 @@
     <string name="language_system">System default</string>
     <string name="log_1_10_14_tagline">Language picker</string>
     <string name="log_1_10_14_body">Choose the app language independently of Android\nSystem default plus all 8 supported languages\nNative names make every option easy to recognize\nYour choice is restored after a restart</string>
+    <string name="text_size_title">Text size</string>
+    <string name="text_size_subtitle">Scale text without changing layout spacing</string>
+    <string name="text_size_small">Compact</string>
+    <string name="text_size_default">Default</string>
+    <string name="text_size_large">Large</string>
+    <string name="log_1_10_15_tagline">Text that fits you</string>
+    <string name="log_1_10_15_body">Compact, default and large text options\nApplies instantly across the whole interface\nOnly text scales; layout and spacing stay intact\nYour choice is restored after a restart</string>
 </resources>

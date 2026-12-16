@@ -41,6 +41,7 @@ class MainActivity : AppCompatActivity() {
         setContent {
             val theme by viewModel.theme.collectAsStateWithLifecycle()
             val accent by viewModel.accent.collectAsStateWithLifecycle()
+            val textSize by viewModel.textSize.collectAsStateWithLifecycle()
             val exploits by viewModel.exploits.collectAsStateWithLifecycle()
             var minimumElapsed by rememberSaveable { mutableStateOf(false) }
             var maximumElapsed by rememberSaveable { mutableStateOf(false) }
@@ -59,7 +60,7 @@ class MainActivity : AppCompatActivity() {
                 !maximumElapsed &&
                 (!minimumElapsed || (exploits.isLoading && exploits.exploits.isEmpty()))
 
-            WeaoTheme(theme = theme, accent = accent) {
+            WeaoTheme(theme = theme, accent = accent, textSize = textSize) {
                 Box(Modifier.fillMaxSize()) {
                     WeaoApp(
                         viewModel = viewModel,

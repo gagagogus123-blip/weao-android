@@ -152,6 +152,7 @@ fun WeaoApp(
     val theme by viewModel.theme.collectAsStateWithLifecycle()
     val accent by viewModel.accent.collectAsStateWithLifecycle()
     val appLanguage by viewModel.appLanguage.collectAsStateWithLifecycle()
+    val textSize by viewModel.textSize.collectAsStateWithLifecycle()
     val uiMode by viewModel.uiMode.collectAsStateWithLifecycle()
     val simpleMode = uiMode == UiMode.SIMPLE
     val showWhatsNew by viewModel.showWhatsNew.collectAsStateWithLifecycle()
@@ -322,6 +323,8 @@ fun WeaoApp(
                     onAccentChange = viewModel::setAccent,
                     appLanguage = appLanguage,
                     onLanguageChange = viewModel::setAppLanguage,
+                    textSize = textSize,
+                    onTextSizeChange = viewModel::setTextSize,
                     simpleMode = simpleMode,
                     onFullModeChange = { full ->
                         viewModel.setUiMode(if (full) UiMode.FULL else UiMode.SIMPLE)

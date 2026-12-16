@@ -39,6 +39,7 @@ import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.rounded.Percent
 import androidx.compose.material.icons.rounded.Storefront
 import androidx.compose.material.icons.rounded.SystemUpdateAlt
+import androidx.compose.material.icons.rounded.TextFields
 import androidx.compose.material.icons.rounded.Tune
 import androidx.compose.material.icons.rounded.TouchApp
 import androidx.compose.material3.Button
@@ -77,6 +78,12 @@ private data class VersionLog(
 )
 
 private val versionLogs = listOf(
+    VersionLog(
+        "1.10.15",
+        R.string.log_1_10_15_tagline,
+        R.string.log_1_10_15_body,
+        Icons.Rounded.TextFields
+    ),
     VersionLog(
         "1.10.14",
         R.string.log_1_10_14_tagline,

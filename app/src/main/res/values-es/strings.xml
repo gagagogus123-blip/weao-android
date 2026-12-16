@@ -571,4 +571,11 @@
     <string name="language_system">Predeterminado del sistema</string>
     <string name="log_1_10_14_tagline">Selector de idioma</string>
     <string name="log_1_10_14_body">Elige el idioma de la app independientemente de Android\nPredeterminado del sistema o uno de los 8 idiomas\nNombres nativos para reconocer cada opción\nTu elección se conserva tras reiniciar</string>
+    <string name="text_size_title">Tamaño del texto</string>
+    <string name="text_size_subtitle">Escala el texto sin cambiar los espacios</string>
+    <string name="text_size_small">Compacto</string>
+    <string name="text_size_default">Predeterminado</string>
+    <string name="text_size_large">Grande</string>
+    <string name="log_1_10_15_tagline">El texto a tu medida</string>
+    <string name="log_1_10_15_body">Opciones de texto compacto, predeterminado y grande\nSe aplica al instante en toda la interfaz\nSolo cambia el texto, no el diseño ni los espacios\nTu elección se conserva tras reiniciar</string>
 </resources>
