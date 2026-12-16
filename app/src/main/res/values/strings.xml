@@ -579,6 +579,8 @@
     <string name="text_size_large">Large</string>
     <string name="reduce_motion_title">Reduce motion</string>
     <string name="reduce_motion_subtitle">Turn off background glow, pulses and smooth transitions for a calmer interface</string>
+    <string name="log_1_10_18_tagline">Updates by itself</string>
+    <string name="log_1_10_18_body">Exploit and Roblox version statuses refresh in the background\nIf your internet blips, the app tries again automatically\nManual refresh still works the same way</string>
     <string name="log_1_10_17_tagline">Cleaner main screen</string>
     <string name="log_1_10_17_body">Cleaner header with less visual clutter\nSearch field is flatter and calmer\nStatus line is quieter and easier to scan\nRefresh still works from logo tap and pull-to-refresh</string>
     <string name="log_1_10_16_tagline">A calmer interface</string>

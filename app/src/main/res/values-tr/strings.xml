@@ -578,6 +578,8 @@
     <string name="text_size_large">Büyük</string>
     <string name="reduce_motion_title">Hareketi azalt</string>
     <string name="reduce_motion_subtitle">Daha sakin bir arayüz için arka plan parıltısını, nabızları ve yumuşak geçişleri kapatır</string>
+    <string name="log_1_10_18_tagline">Kendiliğinden güncellenir</string>
+    <string name="log_1_10_18_body">Exploit ve Roblox sürüm durumları arka planda kendiliğinden güncellenir\nİnternet kısa süre takılırsa uygulama otomatik tekrar dener\nElle yenileme eskisi gibi çalışır</string>
     <string name="log_1_10_17_tagline">Daha temiz ana ekran</string>
     <string name="log_1_10_17_body">Daha az görsel karmaşa ile daha temiz üst bölüm\nArama alanı daha düz ve sakin\nDurum satırı daha sessiz ve okunması daha kolay\nYenileme hâlâ logo dokunuşu ve pull-to-refresh ile çalışır</string>
     <string name="log_1_10_16_tagline">Daha sakin bir arayüz</string>

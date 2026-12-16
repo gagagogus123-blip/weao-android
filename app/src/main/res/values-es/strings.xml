@@ -578,6 +578,8 @@
     <string name="text_size_large">Grande</string>
     <string name="reduce_motion_title">Reducir movimiento</string>
     <string name="reduce_motion_subtitle">Desactiva el brillo de fondo, los pulsos y las transiciones suaves para una interfaz más tranquila</string>
+    <string name="log_1_10_18_tagline">Se actualiza solo</string>
+    <string name="log_1_10_18_body">Los estados de exploits y versiones de Roblox se actualizan solos en segundo plano\nSi internet falla un momento, la app lo intenta otra vez\nActualizar a mano sigue funcionando igual</string>
     <string name="log_1_10_17_tagline">Pantalla principal más limpia</string>
     <string name="log_1_10_17_body">Encabezado más limpio con menos desorden visual\nEl campo de búsqueda es más plano y calmado\nLa línea de estado es más discreta y fácil de leer\nActualizar sigue funcionando al tocar el logo y con pull-to-refresh</string>
     <string name="log_1_10_16_tagline">Una interfaz más calmada</string>

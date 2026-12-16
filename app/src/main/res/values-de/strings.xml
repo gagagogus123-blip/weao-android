@@ -578,6 +578,8 @@
     <string name="text_size_large">Groß</string>
     <string name="reduce_motion_title">Bewegung reduzieren</string>
     <string name="reduce_motion_subtitle">Deaktiviert Hintergrundglühen, Pulse und sanfte Übergänge für eine ruhigere Oberfläche</string>
+    <string name="log_1_10_18_tagline">Aktualisiert sich selbst</string>
+    <string name="log_1_10_18_body">Status von Exploits und Roblox-Versionen aktualisieren sich im Hintergrund von selbst\nWenn das Internet kurz hakt, versucht die App es automatisch noch einmal\nManuelles Aktualisieren funktioniert weiter wie gewohnt</string>
     <string name="log_1_10_17_tagline">Saubererer Hauptbildschirm</string>
     <string name="log_1_10_17_body">Saubererer Kopfbereich mit weniger visuellem Ballast\nSuchfeld wirkt flacher und ruhiger\nStatuszeile ist dezenter und leichter zu lesen\nAktualisieren geht weiter per Logo-Tipp und Pull-to-refresh</string>
     <string name="log_1_10_16_tagline">Eine ruhigere Oberfläche</string>

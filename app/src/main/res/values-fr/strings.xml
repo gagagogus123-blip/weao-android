@@ -578,6 +578,8 @@
     <string name="text_size_large">Grand</string>
     <string name="reduce_motion_title">Réduire les animations</string>
     <string name="reduce_motion_subtitle">Désactive la lueur de fond, les pulsations et les transitions fluides pour une interface plus calme</string>
+    <string name="log_1_10_18_tagline">Se met à jour tout seul</string>
+    <string name="log_1_10_18_body">Les statuts des exploits et des versions Roblox se mettent à jour tout seuls en arrière-plan\nSi internet a un petit souci, l\'app réessaie automatiquement\nL\'actualisation manuelle fonctionne toujours comme avant</string>
     <string name="log_1_10_17_tagline">Écran principal plus épuré</string>
     <string name="log_1_10_17_body">En-tête plus épuré avec moins de bruit visuel\nLe champ de recherche est plus plat et plus calme\nLa ligne d\'état est plus discrète et plus lisible\nL\'actualisation fonctionne toujours via le logo et le pull-to-refresh</string>
     <string name="log_1_10_16_tagline">Une interface plus calme</string>

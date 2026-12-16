@@ -1,7 +1,7 @@
 {
-    "changelog":  "Минималистичнее главный экран: чище шапка, спокойнее поле поиска и строка статуса. Обновление осталось по тапу на логотип и pull-to-refresh.",
-    "url":  "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.17/WEAO.apk",
-    "versionCode":  49,
-    "versionName":  "1.10.17",
-    "sha256":  "EB51E40F1C72C2A9124CA523B3D8106A1441BF1F6DC3C219372FA15DBAC8007F"
+    "changelog":  "Статусы теперь обновляются сами в фоне. Если интернет моргнёт, приложение само попробует загрузить данные ещё раз.",
+    "url":  "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.18/WEAO.apk",
+    "versionCode":  50,
+    "versionName":  "1.10.18",
+    "sha256":  "A833D9753FD0F3AE30026BE4156985375B1C2BE07B9A3C639D15B1AF869BB57C"
 }

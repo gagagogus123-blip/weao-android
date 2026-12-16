@@ -172,6 +172,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 checkForUpdates(force = false, showSheet = false)
             }
         }
+        viewModelScope.launch {
+            while (true) {
+                delay(AUTO_REFRESH_MS)
+                refreshIfStale()
+            }
+        }
     }
 
     private suspend fun loadExploitsCache() {
@@ -211,12 +217,30 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 )
             } catch (t: Throwable) {
                 if (t is CancellationException) throw t
-                _exploits.update {
-                    it.copy(
+                val retry = try {
+                    delay(2500)
+                    api.fetchExploits()
+                } catch (retryError: Throwable) {
+                    if (retryError is CancellationException) throw retryError
+                    null
+                }
+                if (retry != null) {
+                    _exploits.value = ExploitsUiState(
+                        exploits = retry,
                         isLoading = false,
                         isRefreshing = false,
-                        error = errorMessage(t)
+                        lastSync = System.currentTimeMillis(),
+                        fromCache = false
                     )
+                } else {
+                    _exploits.update {
+                        it.copy(
+                            isLoading = false,
+                            isRefreshing = false,
+                            error = errorMessage(t),
+                            fromCache = it.exploits.isNotEmpty()
+                        )
+                    }
                 }
             }
         } finally {
@@ -266,13 +290,29 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                     kind to result
                 }
             }
-            val successful = results.mapNotNull { (kind, value) -> value?.let { kind to it } }.toMap()
+            var successful = results.mapNotNull { (kind, value) -> value?.let { kind to it } }.toMap()
+            if (successful.isEmpty()) {
+                delay(2500)
+                val retryResults = withContext(Dispatchers.IO) {
+                    VersionKind.entries.map { kind ->
+                        val result = try {
+                            api.fetchVersions(kind)
+                        } catch (t: Throwable) {
+                            if (t is CancellationException) throw t
+                            null
+                        }
+                        kind to result
+                    }
+                }
+                successful = retryResults.mapNotNull { (kind, value) -> value?.let { kind to it } }.toMap()
+            }
             if (successful.isEmpty()) {
                 _versions.update {
                     it.copy(
                         isLoading = false,
                         isRefreshing = false,
-                        error = errorMessage(IOException())
+                        error = errorMessage(IOException()),
+                        fromCache = it.current != null || it.future != null || it.past != null
                     )
                 }
                 return
@@ -669,8 +709,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         const val MAX_RECENT_SEARCHES = 6
         const val MAX_RECENTLY_VIEWED = 8
         const val STALE_AFTER_MS = 90_000L
+        const val AUTO_REFRESH_MS = 90_000L
         const val SELLER_STALE_AFTER_MS = 5 * 60_000L
         const val UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60_000L
-        const val WHATS_NEW_CODE = 43
+        const val WHATS_NEW_CODE = 44
     }
 }
