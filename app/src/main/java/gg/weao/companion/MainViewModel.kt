@@ -148,7 +148,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _autoUpdate = MutableStateFlow(prefs.getBoolean(KEY_AUTO_UPDATE, true))
     val autoUpdate: StateFlow<Boolean> = _autoUpdate.asStateFlow()
     private var updateCheckInFlight = false
-    private var lastUpdateCheck = 0L
+    private var lastUpdateCheck = prefs.getLong(KEY_LAST_UPDATE_CHECK, 0L)
 
     private val _showWhatsNew = MutableStateFlow(
         prefs.getInt(KEY_LAST_SEEN_VERSION, 0) < WHATS_NEW_CODE
@@ -474,6 +474,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 val info = UpdateChecker.fetchUpdateInfo()
                 val available = info.versionCode > BuildConfig.VERSION_CODE
                 lastUpdateCheck = System.currentTimeMillis()
+                prefs.edit().putLong(KEY_LAST_UPDATE_CHECK, lastUpdateCheck).apply()
                 if (available) {
                     _updateState.value = UpdateUiState(
                         isChecking = false,
@@ -496,6 +497,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             } catch (t: Throwable) {
                 if (t is CancellationException) throw t
                 lastUpdateCheck = System.currentTimeMillis()
+                prefs.edit().putLong(KEY_LAST_UPDATE_CHECK, lastUpdateCheck).apply()
                 _updateState.update {
                     it.copy(
                         isChecking = false,
@@ -731,6 +733,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         const val KEY_RECENT_SEARCHES = "recent_searches"
         const val KEY_RECENTLY_VIEWED = "recently_viewed"
         const val KEY_LAST_SEEN_VERSION = "last_seen_version"
+        const val KEY_LAST_UPDATE_CHECK = "last_update_check"
         const val KEY_AUTO_UPDATE = "auto_update"
         const val SEARCH_SEPARATOR = "\u001F"
         const val MAX_RECENT_SEARCHES = 6
@@ -740,6 +743,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         const val AUTO_REFRESH_MS = 90_000L
         const val SELLER_STALE_AFTER_MS = 5 * 60_000L
         const val UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60_000L
-        const val WHATS_NEW_CODE = 50
+        const val WHATS_NEW_CODE = 51
     }
 }

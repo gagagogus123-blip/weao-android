@@ -580,6 +580,8 @@
     <string name="text_size_large">Grand</string>
     <string name="reduce_motion_title">Réduire les animations</string>
     <string name="reduce_motion_subtitle">Désactive la lueur de fond, les pulsations et les transitions fluides pour une interface plus calme</string>
+    <string name="log_1_10_25_tagline">Moins de vérifications inutiles</string>
+    <string name="log_1_10_25_body">L’app se souvient de la dernière fois qu’elle a cherché une nouvelle version\nComme ça, elle ne vérifie pas trop souvent à chaque ouverture\nMoins d’utilisation d’internet en plus</string>
     <string name="log_1_10_24_tagline">Économise internet quand fermée</string>
     <string name="log_1_10_24_body">Quand l’app est réduite, elle ne vérifie pas les statuts pour rien en arrière-plan\nQuand tu la rouvres, elle se met à jour seulement si c’est nécessaire\nÇa économise un peu d’internet et de batterie</string>
     <string name="log_1_10_23_tagline">Pas d’erreur si internet coupe</string>

@@ -1,7 +1,7 @@
 {
-    "changelog":  "Когда приложение свёрнуто, оно не тратит интернет зря. Когда откроете снова — обновит данные только если нужно.",
-    "url":  "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.24/WEAO.apk",
-    "versionCode":  56,
-    "versionName":  "1.10.24",
-    "sha256":  "02C67D3F222AB9621E4AB1D511A354B737B9DCA7863772FDE96A59812777616D"
+    "changelog":  "Приложение запоминает, когда в последний раз проверяло обновление, и не проверяет слишком часто при каждом запуске.",
+    "url":  "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.25/WEAO.apk",
+    "versionCode":  57,
+    "versionName":  "1.10.25",
+    "sha256":  "5F60C92D1B2998DD9B649872A3CC885C6C89F719DF5CCB2247103261978860F2"
 }

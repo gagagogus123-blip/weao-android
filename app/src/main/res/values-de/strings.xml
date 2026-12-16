@@ -580,6 +580,8 @@
     <string name="text_size_large">Groß</string>
     <string name="reduce_motion_title">Bewegung reduzieren</string>
     <string name="reduce_motion_subtitle">Deaktiviert Hintergrundglühen, Pulse und sanfte Übergänge für eine ruhigere Oberfläche</string>
+    <string name="log_1_10_25_tagline">Weniger unnötige Prüfungen</string>
+    <string name="log_1_10_25_body">Die App merkt sich, wann sie zuletzt nach einer neuen Version gesucht hat\nSo prüft sie nicht bei jedem Start zu oft\nWeniger unnötiger Internetverbrauch</string>
     <string name="log_1_10_24_tagline">Spart Internet im Hintergrund</string>
     <string name="log_1_10_24_body">Wenn die App minimiert ist, prüft sie Status nicht unnötig im Hintergrund\nWenn du sie wieder öffnest, aktualisiert sie nur bei Bedarf\nDas spart Internet und Akku</string>
     <string name="log_1_10_23_tagline">Keine Fehlermeldung ohne Internet</string>

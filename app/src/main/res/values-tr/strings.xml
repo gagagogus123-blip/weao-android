@@ -580,6 +580,8 @@
     <string name="text_size_large">Büyük</string>
     <string name="reduce_motion_title">Hareketi azalt</string>
     <string name="reduce_motion_subtitle">Daha sakin bir arayüz için arka plan parıltısını, nabızları ve yumuşak geçişleri kapatır</string>
+    <string name="log_1_10_25_tagline">Daha az gereksiz kontrol</string>
+    <string name="log_1_10_25_body">Uygulama yeni sürümü en son ne zaman kontrol ettiğini hatırlar\nBöylece her açılışta çok sık kontrol etmez\nDaha az gereksiz internet kullanımı</string>
     <string name="log_1_10_24_tagline">Kapalıyken internet harcamaz</string>
     <string name="log_1_10_24_body">Uygulama arka plandayken durumları boşuna kontrol etmez\nTekrar açtığında sadece gerekirse günceller\nBöylece internet ve pil tasarrufu olur</string>
     <string name="log_1_10_23_tagline">İnternet gidince hata yok</string>

@@ -580,6 +580,8 @@
     <string name="text_size_large">Grande</string>
     <string name="reduce_motion_title">Reducir movimiento</string>
     <string name="reduce_motion_subtitle">Desactiva el brillo de fondo, los pulsos y las transiciones suaves para una interfaz más tranquila</string>
+    <string name="log_1_10_25_tagline">Menos comprobaciones innecesarias</string>
+    <string name="log_1_10_25_body">La app recuerda cuándo buscó una nueva versión por última vez\nAsí no lo comprueba demasiado a menudo cada vez que la abres\nMenos uso extra de internet</string>
     <string name="log_1_10_24_tagline">Ahorra internet al cerrarla</string>
     <string name="log_1_10_24_body">Cuando la app está minimizada, no comprueba estados en segundo plano sin necesidad\nCuando la abres otra vez, se actualiza solo si hace falta\nAsí ahorra internet y batería</string>
     <string name="log_1_10_23_tagline">Sin errores si se va internet</string>
