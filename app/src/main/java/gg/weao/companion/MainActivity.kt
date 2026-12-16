@@ -1,5 +1,6 @@
 package gg.weao.companion
 
+import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
@@ -29,12 +30,14 @@ import kotlinx.coroutines.delay
 class MainActivity : ComponentActivity() {
 
     private val viewModel: MainViewModel by viewModels()
+    private var pendingRoute by mutableStateOf<String?>(null)
 
     override fun onCreate(savedInstanceState: Bundle?) {
         installSplashScreen()
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         WeaoDates.updateLocale(this)
+        pendingRoute = shortcutRoute(intent)
         setContent {
             val theme by viewModel.theme.collectAsStateWithLifecycle()
             val accent by viewModel.accent.collectAsStateWithLifecycle()
@@ -58,7 +61,12 @@ class MainActivity : ComponentActivity() {
 
             WeaoTheme(theme = theme, accent = accent) {
                 Box(Modifier.fillMaxSize()) {
-                    WeaoApp(viewModel, suppressOverlays = showLaunch)
+                    WeaoApp(
+                        viewModel = viewModel,
+                        suppressOverlays = showLaunch,
+                        initialRoute = pendingRoute,
+                        onRouteConsumed = { pendingRoute = null }
+                    )
                     AnimatedVisibility(
                         visible = showLaunch,
                         enter = EnterTransition.None,
@@ -73,6 +81,18 @@ class MainActivity : ComponentActivity() {
             }
         }
     }
+
+    override fun onNewIntent(intent: Intent) {
+        super.onNewIntent(intent)
+        setIntent(intent)
+        pendingRoute = shortcutRoute(intent)
+    }
+
+    private fun shortcutRoute(intent: Intent?): String? =
+        when (intent?.getStringExtra("shortcut")) {
+            "exploits", "versions", "compare", "swipe" -> intent.getStringExtra("shortcut")
+            else -> null
+        }
 
     override fun onResume() {
         super.onResume()

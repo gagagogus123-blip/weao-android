@@ -133,7 +133,9 @@ private val bottomTabs = listOf(
 @Composable
 fun WeaoApp(
     viewModel: MainViewModel,
-    suppressOverlays: Boolean = false
+    suppressOverlays: Boolean = false,
+    initialRoute: String? = null,
+    onRouteConsumed: () -> Unit = {}
 ) {
     val exploitsState by viewModel.exploits.collectAsStateWithLifecycle()
     val versionsState by viewModel.versions.collectAsStateWithLifecycle()
@@ -173,6 +175,27 @@ fun WeaoApp(
     val backStackEntry by navController.currentBackStackEntryAsState()
     val route = backStackEntry?.destination?.route
     val showBottomBar = route == null || route in setOf("exploits", "versions", "scripts", "more")
+
+    LaunchedEffect(initialRoute, route) {
+        val target = initialRoute ?: return@LaunchedEffect
+        if (route == null) return@LaunchedEffect
+        when (target) {
+            "exploits", "versions" -> navController.navigate(target) {
+                popUpTo(navController.graph.findStartDestination().id) {
+                    saveState = true
+                }
+                launchSingleTop = true
+                restoreState = true
+            }
+            "compare" -> navController.navigate("compare") {
+                launchSingleTop = true
+            }
+            "swipe" -> navController.navigate("swipe") {
+                launchSingleTop = true
+            }
+        }
+        onRouteConsumed()
+    }
 
     Box(Modifier.fillMaxSize()) {
         AmbientBackground()

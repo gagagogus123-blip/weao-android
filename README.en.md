@@ -59,6 +59,7 @@ The app displays exploit statuses, Roblox versions, prices, detection state, rec
 - **Favorites, history & notes** — stored locally on the device.
 - **8 languages.** English, Russian, Spanish, Portuguese, German, French, Turkish and Ukrainian. Every screen, the What's New history, FunPay and the keys-for-rubles section are fully translated. The app follows the system language and falls back to English; on Android 13+ you can also change it in the app settings.
 - **Lively UI** — animated recommendation bars, soft card glows, LIVE pulse, search focus, a floating header and springy tab icons.
+- **App shortcuts** — long-press the icon to jump to Exploits, Versions, Compare or Swipe deck.
 - **Smooth theme switching** — dark, light and AMOLED colors animate instead of snapping.
 - **Compare** — VS badge, random pair and a springy response when both exploits are selected.
 - **6 color accents** — Emerald, Ocean, Lavender, Amber, Rose and Teal. The accent applies to cards, buttons, chips and navigation, with separate dark, light and AMOLED palettes. Your choice is saved.
@@ -108,7 +109,7 @@ More in [`screenshots/`](screenshots/) and on the [project website](https://gaga
 
 ## Download
 
-**Latest: 1.10.12** · Android 8.0+ · ~3.40 MB · free
+**Latest: 1.10.13** · Android 8.0+ · ~3.41 MB · free
 
 - [**Download WEAO.apk**](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk)
 - [Latest release](https://github.com/gagagogus123-blip/weao-android/releases/latest)
@@ -117,7 +118,7 @@ More in [`screenshots/`](screenshots/) and on the [project website](https://gaga
 SHA-256 of the current APK:
 
 ```text
-C44075DE2B3519CBFA9D291C398E3AF280079BFECFD8CA45B70B57A76D20C4B6
+1B95630F27CF463C627413896EA9BBC7BDE7FE7102754108850C4FE4A7EA1EC1
 ```
 
 > The APK is signed with a debug key so sideload updates install over previous versions. This is intentional for direct distribution; a Google Play release would need a separate signing key and AAB.

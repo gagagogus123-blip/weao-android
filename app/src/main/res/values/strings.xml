@@ -565,4 +565,6 @@
     <string name="log_1_10_11_body">Fixed the adaptive launcher icon on Android 8+\nThe icon is back on the home screen and in settings\nRemoved a stale resource-shrinker build issue\nAll 1.10.10 improvements are included</string>
     <string name="log_1_10_12_tagline">Larger icon logo and accent navigation</string>
     <string name="log_1_10_12_body">App icon logo is larger\nFloating navigation bubble uses the selected accent\nSmooth blends from primary, secondary and tertiary palette\nSmall visual refinements</string>
+    <string name="log_1_10_13_tagline">App shortcuts</string>
+    <string name="log_1_10_13_body">Long-press the app icon for quick actions\nExploits, Versions, Compare and Swipe deck\nJump straight to the right screen\nWorks while the app is already running</string>
 </resources>

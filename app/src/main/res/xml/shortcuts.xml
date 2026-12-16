@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_exploits"
+        android:shortcutId="exploits"
+        android:shortcutLongLabel="@string/tab_exploits"
+        android:shortcutShortLabel="@string/tab_exploits">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="gg.weao.companion.MainActivity"
+            android:targetPackage="gg.weao.companion">
+            <extra
+                android:name="shortcut"
+                android:value="exploits" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_versions"
+        android:shortcutId="versions"
+        android:shortcutLongLabel="@string/tab_versions"
+        android:shortcutShortLabel="@string/tab_versions">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="gg.weao.companion.MainActivity"
+            android:targetPackage="gg.weao.companion">
+            <extra
+                android:name="shortcut"
+                android:value="versions" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_compare"
+        android:shortcutId="compare"
+        android:shortcutLongLabel="@string/compare_title"
+        android:shortcutShortLabel="@string/compare_title">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="gg.weao.companion.MainActivity"
+            android:targetPackage="gg.weao.companion">
+            <extra
+                android:name="shortcut"
+                android:value="compare" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_swipe"
+        android:shortcutId="swipe"
+        android:shortcutLongLabel="@string/swipe_title"
+        android:shortcutShortLabel="@string/swipe_title">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetClass="gg.weao.companion.MainActivity"
+            android:targetPackage="gg.weao.companion">
+            <extra
+                android:name="shortcut"
+                android:value="swipe" />
+        </intent>
+    </shortcut>
+</shortcuts>

@@ -564,4 +564,6 @@
     <string name="log_1_10_11_body">Android 8+ uyarlanabilir simge düzeltildi\nSimge ana ekranda ve ayarlarda yeniden görünüyor\nDerleme kaynak küçültme sorunu giderildi\n1.10.10 iyileştirmelerinin tümü dahil</string>
     <string name="log_1_10_12_tagline">Daha büyük simge logosu ve vurgulu gezinme</string>
     <string name="log_1_10_12_body">Uygulama simgesindeki logo daha büyük\nYüzen gezinme balonu seçilen vurguyu kullanır\nAna, ikincil ve üçüncül paletten yumuşak geçişler\nKüçük görsel iyileştirmeler</string>
+    <string name="log_1_10_13_tagline">Uygulama kısayolları</string>
+    <string name="log_1_10_13_body">Hızlı erişim için uygulama simgesine uzun basın\nExploitler, Sürümler, Karşılaştırma ve Kaydırmalı deste\nDoğrudan ilgili ekranı açar\nUygulama açıkken de çalışır</string>
 </resources>

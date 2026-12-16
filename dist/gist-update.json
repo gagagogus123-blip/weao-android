@@ -1,7 +1,7 @@
 {
-  "versionCode": 44,
-  "versionName": "1.10.12",
-  "url": "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.12/WEAO.apk",
-  "sha256": "C44075DE2B3519CBFA9D291C398E3AF280079BFECFD8CA45B70B57A76D20C4B6",
-  "changelog": "Крупнее логотип на иконке приложения и цветная навигация: парящая кнопка окрашивается в выбранный акцент и плавно переливается оттенками палитры."
+  "versionCode": 45,
+  "versionName": "1.10.13",
+  "url": "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.13/WEAO.apk",
+  "sha256": "1B95630F27CF463C627413896EA9BBC7BDE7FE7102754108850C4FE4A7EA1EC1",
+  "changelog": "Ярлыки приложения: долгое нажатие на иконку открывает Эксплойты, Версии, Сравнение и Свайп-колоду. Работает и при уже запущенном приложении."
 }
