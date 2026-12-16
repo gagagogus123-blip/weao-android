@@ -2,8 +2,11 @@
 
 import android.app.Application
 import android.content.Context
+import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.os.LocaleListCompat
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import gg.weao.companion.data.AppLanguage
 import gg.weao.companion.data.CacheStore
 import gg.weao.companion.data.ChangelogEntry
 import gg.weao.companion.data.Exploit
@@ -87,6 +90,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _accent = MutableStateFlow(AppAccent.fromKey(prefs.getString(KEY_ACCENT, null)))
     val accent: StateFlow<AppAccent> = _accent.asStateFlow()
+
+    private val _appLanguage = MutableStateFlow(
+        AppLanguage.fromTag(prefs.getString(KEY_APP_LANGUAGE, ""))
+    )
+    val appLanguage: StateFlow<AppLanguage> = _appLanguage.asStateFlow()
 
     private val _uiMode = MutableStateFlow(
         UiMode.fromKey(prefs.getString(KEY_UI_MODE, null))
@@ -580,6 +588,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         prefs.edit().putString(KEY_ACCENT, accent.key).apply()
     }
 
+    fun setAppLanguage(language: AppLanguage) {
+        val selected = AppLanguage.fromTag(language.tag)
+        if (selected == _appLanguage.value) return
+        _appLanguage.value = selected
+        prefs.edit().putString(KEY_APP_LANGUAGE, selected.tag).apply()
+        val locales = if (selected.isSystem) {
+            LocaleListCompat.getEmptyLocaleList()
+        } else {
+            LocaleListCompat.forLanguageTags(selected.tag)
+        }
+        AppCompatDelegate.setApplicationLocales(locales)
+    }
+
     fun setUiMode(mode: UiMode) {
         _uiMode.value = mode
         prefs.edit().putString(KEY_UI_MODE, mode.name).apply()
@@ -616,6 +637,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         const val PREFS = "weao_prefs"
         const val KEY_THEME = "theme"
         const val KEY_ACCENT = "accent"
+        const val KEY_APP_LANGUAGE = "app_language"
         const val KEY_UI_MODE = "ui_mode"
         const val KEY_FAVORITES = "favorites"
         const val KEY_RECENT_SEARCHES = "recent_searches"
@@ -628,6 +650,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         const val STALE_AFTER_MS = 90_000L
         const val SELLER_STALE_AFTER_MS = 5 * 60_000L
         const val UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60_000L
-        const val WHATS_NEW_CODE = 39
+        const val WHATS_NEW_CODE = 40
     }
 }

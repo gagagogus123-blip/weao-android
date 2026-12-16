@@ -566,4 +566,9 @@
     <string name="log_1_10_12_body">Uygulama simgesindeki logo daha büyük\nYüzen gezinme balonu seçilen vurguyu kullanır\nAna, ikincil ve üçüncül paletten yumuşak geçişler\nKüçük görsel iyileştirmeler</string>
     <string name="log_1_10_13_tagline">Uygulama kısayolları</string>
     <string name="log_1_10_13_body">Hızlı erişim için uygulama simgesine uzun basın\nExploitler, Sürümler, Karşılaştırma ve Kaydırmalı deste\nDoğrudan ilgili ekranı açar\nUygulama açıkken de çalışır</string>
+    <string name="language_title">Uygulama dili</string>
+    <string name="language_subtitle">Arayüz dilini seçin</string>
+    <string name="language_system">Sistem varsayılanı</string>
+    <string name="log_1_10_14_tagline">Dil seçici</string>
+    <string name="log_1_10_14_body">Uygulama dilini Android’den bağımsız seçin\nSistem varsayılanı veya 8 dilden biri\nYerel adlar her seçeneği tanınır kılar\nSeçiminiz yeniden başlatmadan sonra korunur</string>
 </resources>

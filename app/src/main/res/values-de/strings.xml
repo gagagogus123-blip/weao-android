@@ -566,4 +566,9 @@
     <string name="log_1_10_12_body">Das Logo im App-Symbol ist größer\nDie schwebende Navigationsblase nutzt den gewählten Akzent\nWeiche Verläufe aus Primär-, Sekundär- und Tertiärpalette\nKleine visuelle Verbesserungen</string>
     <string name="log_1_10_13_tagline">App-Verknüpfungen</string>
     <string name="log_1_10_13_body">App-Symbol lange drücken für Schnellzugriff\nExploits, Versionen, Vergleichen und Swipe-Deck\nÖffnet direkt den passenden Bereich\nFunktioniert auch bei laufender App</string>
+    <string name="language_title">App-Sprache</string>
+    <string name="language_subtitle">Sprache der Oberfläche wählen</string>
+    <string name="language_system">Systemstandard</string>
+    <string name="log_1_10_14_tagline">Sprachauswahl</string>
+    <string name="log_1_10_14_body">App-Sprache unabhängig von Android wählen\nSystemstandard oder eine der 8 Sprachen\nEigennamen machen jede Option erkennbar\nDie Auswahl bleibt nach einem Neustart erhalten</string>
 </resources>

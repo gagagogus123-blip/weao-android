@@ -12,8 +12,8 @@ android {
         applicationId = "gg.weao.companion"
         minSdk = 26
         targetSdk = 35
-        versionCode = 45
-        versionName = "1.10.13"
+        versionCode = 46
+        versionName = "1.10.14"
     }
 
     buildTypes {
@@ -62,6 +62,7 @@ dependencies {
     implementation("androidx.compose.material:material-icons-extended")
 
     implementation("androidx.core:core-ktx:1.15.0")
+    implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.core:core-splashscreen:1.0.1")
     implementation("androidx.activity:activity-compose:1.9.3")
     implementation("androidx.lifecycle:lifecycle-runtime-compose:2.8.7")

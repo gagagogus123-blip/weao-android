@@ -78,6 +78,12 @@ private data class VersionLog(
 
 private val versionLogs = listOf(
     VersionLog(
+        "1.10.14",
+        R.string.log_1_10_14_tagline,
+        R.string.log_1_10_14_body,
+        Icons.Rounded.Language
+    ),
+    VersionLog(
         "1.10.13",
         R.string.log_1_10_13_tagline,
         R.string.log_1_10_13_body,

@@ -566,4 +566,9 @@
     <string name="log_1_10_12_body">O logo do ícone do app é maior\nA bolha de navegação usa o acento escolhido\nMisturas suaves da paleta principal, secundária e terciária\nPequenos ajustes visuais</string>
     <string name="log_1_10_13_tagline">Atalhos do app</string>
     <string name="log_1_10_13_body">Pressione e segure o ícone para acesso rápido\nExploits, Versões, Comparar e Deck de swipe\nAbre direto a seção certa\nFunciona com o app já aberto</string>
+    <string name="language_title">Idioma do app</string>
+    <string name="language_subtitle">Escolha o idioma da interface</string>
+    <string name="language_system">Padrão do sistema</string>
+    <string name="log_1_10_14_tagline">Seletor de idioma</string>
+    <string name="log_1_10_14_body">Escolha o idioma do app independentemente do Android\nPadrão do sistema ou um dos 8 idiomas\nNomes nativos facilitam o reconhecimento\nSua escolha é mantida após reiniciar</string>
 </resources>

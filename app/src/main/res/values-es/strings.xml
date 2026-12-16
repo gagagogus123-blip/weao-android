@@ -566,4 +566,9 @@
     <string name="log_1_10_12_body">El logo del icono es más grande\nLa burbuja de navegación usa el acento elegido\nMezclas suaves de la paleta principal, secundaria y terciaria\nPequeños ajustes visuales</string>
     <string name="log_1_10_13_tagline">Accesos directos de la app</string>
     <string name="log_1_10_13_body">Mantén pulsado el icono para acceder rápido\nExploits, Versiones, Comparar y Mazo de swipe\nAbre directamente la sección necesaria\nFunciona con la app ya abierta</string>
+    <string name="language_title">Idioma de la app</string>
+    <string name="language_subtitle">Elige el idioma de la interfaz</string>
+    <string name="language_system">Predeterminado del sistema</string>
+    <string name="log_1_10_14_tagline">Selector de idioma</string>
+    <string name="log_1_10_14_body">Elige el idioma de la app independientemente de Android\nPredeterminado del sistema o uno de los 8 idiomas\nNombres nativos para reconocer cada opción\nTu elección se conserva tras reiniciar</string>
 </resources>

@@ -566,4 +566,9 @@
     <string name="log_1_10_12_body">Le logo de l’icône est plus grand\nLa bulle de navigation utilise l’accent choisi\nDégradés doux de la palette principale, secondaire et tertiaire\nPetits ajustements visuels</string>
     <string name="log_1_10_13_tagline">Raccourcis de l’app</string>
     <string name="log_1_10_13_body">Appui long sur l’icône pour un accès rapide\nExploits, Versions, Comparer et Deck de swipe\nOuvre directement le bon écran\nFonctionne aussi si l’app est déjà ouverte</string>
+    <string name="language_title">Langue de l’app</string>
+    <string name="language_subtitle">Choisissez la langue de l’interface</string>
+    <string name="language_system">Langue du système</string>
+    <string name="log_1_10_14_tagline">Choix de la langue</string>
+    <string name="log_1_10_14_body">Choisissez la langue de l’app indépendamment d’Android\nLangue du système ou l’une des 8 langues\nLes noms natifs facilitent la reconnaissance\nVotre choix est conservé après le redémarrage</string>
 </resources>

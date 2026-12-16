@@ -567,4 +567,9 @@
     <string name="log_1_10_12_body">App icon logo is larger\nFloating navigation bubble uses the selected accent\nSmooth blends from primary, secondary and tertiary palette\nSmall visual refinements</string>
     <string name="log_1_10_13_tagline">App shortcuts</string>
     <string name="log_1_10_13_body">Long-press the app icon for quick actions\nExploits, Versions, Compare and Swipe deck\nJump straight to the right screen\nWorks while the app is already running</string>
+    <string name="language_title">App language</string>
+    <string name="language_subtitle">Choose the interface language</string>
+    <string name="language_system">System default</string>
+    <string name="log_1_10_14_tagline">Language picker</string>
+    <string name="log_1_10_14_body">Choose the app language independently of Android\nSystem default plus all 8 supported languages\nNative names make every option easy to recognize\nYour choice is restored after a restart</string>
 </resources>

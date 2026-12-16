@@ -1,7 +1,7 @@
 {
-  "versionCode": 45,
-  "versionName": "1.10.13",
+  "versionCode": 46,
+  "versionName": "1.10.14",
   "url": "https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk",
-  "sha256": "1B95630F27CF463C627413896EA9BBC7BDE7FE7102754108850C4FE4A7EA1EC1",
-  "changelog": "Ярлыки приложения: долгое нажатие на иконку открывает Эксплойты, Версии, Сравнение и Свайп-колоду. Работает и при уже запущенном приложении."
+  "sha256": "5CE58E6758F0DA9544CB57DEC6000EAFB81474E8FAD89C4961A73321C0D7C09B",
+  "changelog": "Выбор языка приложения: системный или любой из 8 языков интерфейса. Переключение работает сразу, выбор сохраняется после перезапуска."
 }
