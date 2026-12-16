@@ -578,6 +578,8 @@
     <string name="text_size_large">Groß</string>
     <string name="reduce_motion_title">Bewegung reduzieren</string>
     <string name="reduce_motion_subtitle">Deaktiviert Hintergrundglühen, Pulse und sanfte Übergänge für eine ruhigere Oberfläche</string>
+    <string name="log_1_10_20_tagline">Neuigkeiten und schönerer Start</string>
+    <string name="log_1_10_20_body">Du kannst Neuigkeiten jetzt jederzeit unter Mehr öffnen\nDer Ladebildschirm sieht schöner und sauberer aus\nKleine visuelle Verbesserungen</string>
     <string name="log_1_10_19_tagline">Weniger unnötige Aktualisierungen</string>
     <string name="log_1_10_19_body">Roblox-Versionen werden seltener geprüft, wenn sie sich normalerweise nicht ändern\nExploit-Status werden weiterhin regelmäßig aktualisiert\nSo verbraucht die App weniger Internet und Akku</string>
     <string name="log_1_10_18_tagline">Aktualisiert sich selbst</string>

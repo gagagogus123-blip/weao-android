@@ -118,6 +118,7 @@ fun MoreScreen(
     onToggleAutoUpdate: (Boolean) -> Unit,
     onCheckUpdates: () -> Unit,
     onClearCache: () -> Unit,
+    onOpenChangelog: () -> Unit,
     snackbarHostState: SnackbarHostState
 ) {
     val context = LocalContext.current
@@ -842,7 +843,20 @@ fun MoreScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.weight(1f)
                     )
-                    if (!simpleMode) {
+                    OutlinedButton(
+                        onClick = onOpenChangelog,
+                        shape = MaterialTheme.shapes.small,
+                        contentPadding = PaddingValues(horizontal = 10.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.whats_new_title),
+                            style = MaterialTheme.typography.labelMedium
+                        )
+                    }
+                }
+                if (!simpleMode) {
+                    Spacer(Modifier.height(8.dp))
+                    Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
                         OutlinedButton(
                             onClick = {
                                 onClearCache()

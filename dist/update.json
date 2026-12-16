@@ -1,7 +1,7 @@
 {
-    "changelog":  "Меньше лишних обновлений: приложение реже проверяет то, что обычно не меняется. Так экономит интернет и батарею.",
-    "url":  "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.19/WEAO.apk",
-    "versionCode":  51,
-    "versionName":  "1.10.19",
-    "sha256":  "804276AC9F3858FF66D396C9F1F103E0AAD5CAEA7C553AF1F5A887543B99914E"
+    "changelog":  "Теперь историю обновлений можно открыть когда угодно в разделе «Ещё». Экран загрузки стал красивее и аккуратнее.",
+    "url":  "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.20/WEAO.apk",
+    "versionCode":  52,
+    "versionName":  "1.10.20",
+    "sha256":  "A79052AF7B1858D5DC7B42992D674F0E3BBEF599005732D3D2D6AD3A2167A5B5"
 }

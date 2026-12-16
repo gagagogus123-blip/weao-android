@@ -578,6 +578,8 @@
     <string name="text_size_large">Büyük</string>
     <string name="reduce_motion_title">Hareketi azalt</string>
     <string name="reduce_motion_subtitle">Daha sakin bir arayüz için arka plan parıltısını, nabızları ve yumuşak geçişleri kapatır</string>
+    <string name="log_1_10_20_tagline">Yenilikler ve daha güzel açılış</string>
+    <string name="log_1_10_20_body">Yenilikler bölümünü artık Daha Fazla ekranından istediğin zaman açabilirsin\nYükleme ekranı daha güzel ve temiz görünüyor\nKüçük görsel iyileştirmeler</string>
     <string name="log_1_10_19_tagline">Daha az gereksiz güncelleme</string>
     <string name="log_1_10_19_body">Roblox sürümleri genelde değişmediğinde daha seyrek kontrol edilir\nExploit durumları düzenli olarak güncellenmeye devam eder\nBöylece uygulama daha az internet ve pil harcar</string>
     <string name="log_1_10_18_tagline">Kendiliğinden güncellenir</string>

@@ -159,6 +159,7 @@ fun WeaoApp(
     val uiMode by viewModel.uiMode.collectAsStateWithLifecycle()
     val simpleMode = uiMode == UiMode.SIMPLE
     val showWhatsNew by viewModel.showWhatsNew.collectAsStateWithLifecycle()
+    var showChangelog by remember { mutableStateOf(false) }
     val snackbarHostState = remember { SnackbarHostState() }
     val context = LocalContext.current
     val bestBySection = remember(exploitsState.exploits) {
@@ -166,7 +167,7 @@ fun WeaoApp(
     }
     val view = LocalView.current
     val lightTheme = MaterialTheme.colorScheme.background.luminance() > 0.5f
-    val overlaysPresent by rememberUpdatedState(showWhatsNew || showUpdateSheet)
+    val overlaysPresent by rememberUpdatedState(showWhatsNew || showChangelog || showUpdateSheet)
 
     LaunchedEffect(overlaysPresent, lightTheme) {
         val controller = view.context.findActivity()?.window?.let { window ->
@@ -356,6 +357,7 @@ fun WeaoApp(
                         viewModel.checkForUpdates(force = true, showSheet = true)
                     },
                     onClearCache = viewModel::clearCache,
+                    onOpenChangelog = { showChangelog = true },
                     snackbarHostState = snackbarHostState
                 )
             }
@@ -610,8 +612,13 @@ fun WeaoApp(
         )
     }
 
-    if (showWhatsNew && !suppressOverlays && !showUpdateSheet) {
-        WhatsNewSheet(onDismiss = viewModel::dismissWhatsNew)
+    when {
+        showWhatsNew && !suppressOverlays && !showUpdateSheet -> {
+            WhatsNewSheet(onDismiss = viewModel::dismissWhatsNew)
+        }
+        showChangelog && !suppressOverlays && !showUpdateSheet -> {
+            WhatsNewSheet(onDismiss = { showChangelog = false })
+        }
     }
 }
 

@@ -578,6 +578,8 @@
     <string name="text_size_large">Grand</string>
     <string name="reduce_motion_title">Réduire les animations</string>
     <string name="reduce_motion_subtitle">Désactive la lueur de fond, les pulsations et les transitions fluides pour une interface plus calme</string>
+    <string name="log_1_10_20_tagline">Nouveautés et plus bel écran de démarrage</string>
+    <string name="log_1_10_20_body">Tu peux ouvrir les nouveautés quand tu veux depuis Plus\nL’écran de chargement est plus joli et plus propre\nQuelques petites améliorations visuelles</string>
     <string name="log_1_10_19_tagline">Moins de mises à jour inutiles</string>
     <string name="log_1_10_19_body">Les versions de Roblox sont vérifiées moins souvent quand elles ne changent pas d’habitude\nLes statuts des exploits continuent de se mettre à jour régulièrement\nCela fait économiser un peu d’internet et de batterie</string>
     <string name="log_1_10_18_tagline">Se met à jour tout seul</string>
