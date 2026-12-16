@@ -85,6 +85,7 @@
 
     <string name="launch_tagline">Rastreador de status de exploits do Roblox</string>
     <string name="launch_preview">Tela de carregamento</string>
+    <string name="launch_close">Toque para fechar</string>
     <string name="launch_skip">Toque para pular</string>
     <string name="launch_status_connecting">Conectando ao WEAO…</string>
     <string name="launch_status_exploits">Sincronizando exploits…</string>
@@ -579,6 +580,10 @@
     <string name="text_size_large">Grande</string>
     <string name="reduce_motion_title">Reduzir movimento</string>
     <string name="reduce_motion_subtitle">Desativa brilho de fundo, pulsos e transições suaves para uma interface mais calma</string>
+    <string name="log_1_10_23_tagline">Sem erro quando a internet cai</string>
+    <string name="log_1_10_23_body">Se a internet cair, o app mostra os últimos dados em vez de um erro\nQuando a conexão voltar, atualiza sozinho\nVocê pode atualizar manualmente quando quiser</string>
+    <string name="log_1_10_22_tagline">Pequenos ajustes úteis</string>
+    <string name="log_1_10_22_body">Os botões em Mais ficaram mais fáceis de tocar em telas pequenas\nAo abrir a prévia da tela de carregamento, agora fica claro como fechar\nAlguns pequenos ajustes visuais</string>
     <string name="log_1_10_21_tagline">Tela de carregamento, quando quiser</string>
     <string name="log_1_10_21_body">Agora você pode abrir a tela de carregamento quando quiser em Mais\nA tela de carregamento ficou ainda mais bonita\nNovidades também continua disponível lá</string>
     <string name="log_1_10_20_tagline">Novidades e início mais bonito</string>

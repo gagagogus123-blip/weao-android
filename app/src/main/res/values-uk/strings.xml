@@ -85,6 +85,7 @@
 
     <string name="launch_tagline">Трекер статусів експлойтів Roblox</string>
     <string name="launch_preview">Екран завантаження</string>
+    <string name="launch_close">Натисніть, щоб закрити</string>
     <string name="launch_skip">Натисни, щоб пропустити</string>
     <string name="launch_status_connecting">Підключаємося до WEAO…</string>
     <string name="launch_status_exploits">Синхронізуємо експлойти…</string>
@@ -579,6 +580,10 @@
     <string name="text_size_large">Великий</string>
     <string name="reduce_motion_title">Зменшити анімації</string>
     <string name="reduce_motion_subtitle">Вимикає фонове сяйво, пульсації та плавні переходи для спокійнішого інтерфейсу</string>
+    <string name="log_1_10_23_tagline">Без помилок, якщо зник інтернет</string>
+    <string name="log_1_10_23_body">Якщо інтернет зник, застосунок покаже останні дані, а не помилку\nКоли зв’язок повернеться, все оновиться саме\nОновити вручну можна будь-коли</string>
+    <string name="log_1_10_22_tagline">Маленькі, але корисні правки</string>
+    <string name="log_1_10_22_body">Кнопки в розділі «Більше» стало зручніше натискати на маленьких екранах\nКоли відкриваєш екран завантаження, тепер зрозуміло, як його закрити\nТрохи дрібних поліпшень вигляду</string>
     <string name="log_1_10_21_tagline">Екран завантаження — коли захочеш</string>
     <string name="log_1_10_21_body">Екран завантаження тепер можна відкрити будь-коли в розділі «Більше»\nСам екран завантаження став ще трохи гарнішим\nІсторія оновлень також доступна там</string>
     <string name="log_1_10_20_tagline">Ченджлог і гарний старт</string>

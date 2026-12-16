@@ -76,7 +76,8 @@ import kotlin.math.sin
 @Composable
 fun LaunchScreen(
     onSkip: () -> Unit,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    preview: Boolean = false
 ) {
     val light = MaterialTheme.colorScheme.background.luminance() > 0.5f
     val appDark = MaterialTheme.colorScheme.background.luminance() <= 0.5f
@@ -377,7 +378,7 @@ fun LaunchScreen(
             )
             Spacer(Modifier.height(4.dp))
             Text(
-                text = stringResource(R.string.launch_skip),
+                text = stringResource(if (preview) R.string.launch_close else R.string.launch_skip),
                 style = MaterialTheme.typography.labelSmall,
                 color = subtleColor.copy(alpha = 0.55f)
             )

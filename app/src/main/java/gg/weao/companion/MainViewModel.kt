@@ -233,13 +233,22 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                         fromCache = false
                     )
                 } else {
-                    _exploits.update {
-                        it.copy(
-                            isLoading = false,
-                            isRefreshing = false,
-                            error = errorMessage(t),
-                            fromCache = it.exploits.isNotEmpty()
-                        )
+                    _exploits.update { current ->
+                        if (current.exploits.isNotEmpty()) {
+                            current.copy(
+                                isLoading = false,
+                                isRefreshing = false,
+                                error = null,
+                                fromCache = true
+                            )
+                        } else {
+                            current.copy(
+                                isLoading = false,
+                                isRefreshing = false,
+                                error = errorMessage(t),
+                                fromCache = false
+                            )
+                        }
                     }
                 }
             }
@@ -307,13 +316,23 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 successful = retryResults.mapNotNull { (kind, value) -> value?.let { kind to it } }.toMap()
             }
             if (successful.isEmpty()) {
-                _versions.update {
-                    it.copy(
-                        isLoading = false,
-                        isRefreshing = false,
-                        error = errorMessage(IOException()),
-                        fromCache = it.current != null || it.future != null || it.past != null
-                    )
+                _versions.update { current ->
+                    val hasData = current.current != null || current.future != null || current.past != null
+                    if (hasData) {
+                        current.copy(
+                            isLoading = false,
+                            isRefreshing = false,
+                            error = null,
+                            fromCache = true
+                        )
+                    } else {
+                        current.copy(
+                            isLoading = false,
+                            isRefreshing = false,
+                            error = errorMessage(IOException()),
+                            fromCache = false
+                        )
+                    }
                 }
                 return
             }
@@ -713,6 +732,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         const val AUTO_REFRESH_MS = 90_000L
         const val SELLER_STALE_AFTER_MS = 5 * 60_000L
         const val UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60_000L
-        const val WHATS_NEW_CODE = 47
+        const val WHATS_NEW_CODE = 49
     }
 }

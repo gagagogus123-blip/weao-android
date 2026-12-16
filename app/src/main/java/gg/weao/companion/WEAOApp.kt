@@ -595,7 +595,7 @@ fun WeaoApp(
     }
 
     if (showLaunchPreview) {
-        LaunchScreen(onSkip = { showLaunchPreview = false })
+        LaunchScreen(onSkip = { showLaunchPreview = false }, preview = true)
     }
 
     if (showUpdateSheet && !suppressOverlays && !showLaunchPreview) {

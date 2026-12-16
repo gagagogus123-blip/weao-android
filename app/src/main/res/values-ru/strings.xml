@@ -149,6 +149,7 @@
     <string name="compare_more_subtitle">Поставить два эксплойта рядом</string>
     <string name="launch_tagline">Трекер статусов эксплойтов Roblox</string>
     <string name="launch_preview">Экран загрузки</string>
+    <string name="launch_close">Нажмите, чтобы закрыть</string>
     <string name="launch_skip">Нажми, чтобы пропустить</string>
     <string name="launch_status_connecting">Подключаемся к WEAO…</string>
     <string name="launch_status_exploits">Синхронизируем эксплойты…</string>
@@ -580,6 +581,10 @@
     <string name="text_size_large">Крупный</string>
     <string name="reduce_motion_title">Уменьшить анимации</string>
     <string name="reduce_motion_subtitle">Отключает фоновое свечение, пульс и плавные переходы для более спокойного интерфейса</string>
+    <string name="log_1_10_23_tagline">Без ошибок, если интернет пропал</string>
+    <string name="log_1_10_23_body">Если интернет пропал, приложение покажет последние данные, а не ошибку\nКогда связь вернётся, всё обновится само\nОбновить вручную можно в любой момент</string>
+    <string name="log_1_10_22_tagline">Маленькие, но полезные правки</string>
+    <string name="log_1_10_22_body">Кнопки в разделе «Ещё» стало удобнее нажимать на маленьких экранах\nКогда открываешь экран загрузки, теперь понятно, как его закрыть\nНемного мелких улучшений внешнего вида</string>
     <string name="log_1_10_21_tagline">Экран загрузки — когда хочешь</string>
     <string name="log_1_10_21_body">Экран загрузки теперь можно открыть в любой момент из раздела «Ещё»\nСам экран загрузки стал ещё немного красивее\nИстория обновлений тоже доступна там же</string>
     <string name="log_1_10_20_tagline">Ченджлог и красивый старт</string>

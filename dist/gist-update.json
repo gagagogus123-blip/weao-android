@@ -1,7 +1,7 @@
 {
-    "changelog":  "Экран загрузки теперь можно открыть в любой момент из раздела «Ещё». Сам экран загрузки стал ещё чуть красивее.",
-    "url":  "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.21/WEAO.apk",
-    "versionCode":  53,
-    "versionName":  "1.10.21",
-    "sha256":  "845ABF3D865336510EF8D5B59A699BFDC300441715D14D001706B8E7936A427E"
+    "changelog":  "Если интернет пропал, приложение покажет последние данные, а не ошибку. Когда связь появится, всё обновится само.",
+    "url":  "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.23/WEAO.apk",
+    "versionCode":  55,
+    "versionName":  "1.10.23",
+    "sha256":  "C9D2B81D60A855824339FCB4E337E72F24CCBA9DC92B8E827A26F7C84E028E37"
 }

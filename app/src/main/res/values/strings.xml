@@ -149,6 +149,7 @@
     <string name="compare_more_subtitle">Put two exploits side by side</string>
     <string name="launch_tagline">Roblox exploit status tracker</string>
     <string name="launch_preview">Loading screen</string>
+    <string name="launch_close">Tap to close</string>
     <string name="launch_skip">Tap to skip</string>
     <string name="launch_status_connecting">Connecting to WEAO…</string>
     <string name="launch_status_exploits">Syncing exploits…</string>
@@ -580,6 +581,10 @@
     <string name="text_size_large">Large</string>
     <string name="reduce_motion_title">Reduce motion</string>
     <string name="reduce_motion_subtitle">Turn off background glow, pulses and smooth transitions for a calmer interface</string>
+    <string name="log_1_10_23_tagline">No scary errors when offline</string>
+    <string name="log_1_10_23_body">If internet drops, the app keeps showing the last statuses instead of an error\nWhen connection comes back, it updates by itself\nManual refresh still works anytime</string>
+    <string name="log_1_10_22_tagline">Small but handy polish</string>
+    <string name="log_1_10_22_body">Buttons in More are easier to tap on small screens\nWhen you open the loading screen preview, it now says how to close it\nA few small visual tweaks</string>
     <string name="log_1_10_21_tagline">Loading screen, anytime</string>
     <string name="log_1_10_21_body">You can open the loading screen anytime from More\nThe loading screen got extra visual polish\nWhat’s new is still available there too</string>
     <string name="log_1_10_20_tagline">Changelog and nicer loading</string>
