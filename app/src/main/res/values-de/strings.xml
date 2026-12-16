@@ -578,6 +578,8 @@
     <string name="text_size_large">Groß</string>
     <string name="reduce_motion_title">Bewegung reduzieren</string>
     <string name="reduce_motion_subtitle">Deaktiviert Hintergrundglühen, Pulse und sanfte Übergänge für eine ruhigere Oberfläche</string>
+    <string name="log_1_10_17_tagline">Saubererer Hauptbildschirm</string>
+    <string name="log_1_10_17_body">Saubererer Kopfbereich mit weniger visuellem Ballast\nSuchfeld wirkt flacher und ruhiger\nStatuszeile ist dezenter und leichter zu lesen\nAktualisieren geht weiter per Logo-Tipp und Pull-to-refresh</string>
     <string name="log_1_10_16_tagline">Eine ruhigere Oberfläche</string>
     <string name="log_1_10_16_body">Neuer Schalter „Bewegung reduzieren“ unter Mehr\nStoppt Hintergrundglühen, Pulse und schwebende Effekte\nMacht Bildschirmübergänge und Themenwechsel sofort\nDeine Auswahl bleibt nach dem Neustart erhalten</string>
     <string name="log_1_10_15_tagline">Text in deiner Größe</string>
