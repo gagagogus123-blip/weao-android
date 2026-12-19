@@ -46,8 +46,6 @@ import androidx.compose.material.icons.rounded.Gavel
 import androidx.compose.material.icons.rounded.Language
 import androidx.compose.material.icons.automirrored.rounded.MenuBook
 import androidx.compose.material.icons.rounded.PrivacyTip
-import androidx.compose.material.icons.rounded.Public
-import androidx.compose.material.icons.rounded.ShoppingBag
 import androidx.compose.material.icons.rounded.Speed
 import androidx.compose.material.icons.rounded.Storefront
 import androidx.compose.material.icons.rounded.SystemUpdateAlt
@@ -61,6 +59,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import gg.weao.companion.ui.components.glass
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -73,7 +72,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -97,6 +95,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun MoreScreen(
+    dockPadding: androidx.compose.ui.unit.Dp,
     theme: AppTheme,
     onThemeChange: (AppTheme) -> Unit,
     accent: AppAccent,
@@ -163,7 +162,7 @@ fun MoreScreen(
         modifier = Modifier
             .fillMaxSize()
             .statusBarsPadding(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 28.dp),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = dockPadding + 14.dp),
         verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
         item(key = "header") {
@@ -171,12 +170,10 @@ fun MoreScreen(
                 modifier = Modifier.padding(top = 4.dp, bottom = 2.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                BrandMark(size = 44.dp)
-                Spacer(Modifier.width(12.dp))
-                Column {
+                Column(Modifier.weight(1f)) {
                     Text(
                         text = stringResource(R.string.more_title),
-                        style = MaterialTheme.typography.titleLarge,
+                        style = MaterialTheme.typography.headlineMedium,
                         fontWeight = FontWeight.SemiBold,
                         color = MaterialTheme.colorScheme.onBackground
                     )
@@ -186,6 +183,7 @@ fun MoreScreen(
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
                 }
+                Box(Modifier.size(50.dp).glass(), contentAlignment = Alignment.Center) { BrandMark(size = 38.dp) }
             }
         }
 
@@ -194,7 +192,7 @@ fun MoreScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(19.dp))
                         .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.06f))
                         .clickable { onFullModeChange(simpleMode) }
                         .padding(12.dp),
@@ -304,7 +302,7 @@ fun MoreScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(19.dp))
                         .background(MaterialTheme.colorScheme.surfaceVariant)
                         .padding(4.dp),
                     horizontalArrangement = Arrangement.spacedBy(4.dp)
@@ -539,7 +537,7 @@ fun MoreScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(19.dp))
                         .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.08f))
                         .clickable(onClick = onRandomExploit)
                         .padding(14.dp),
@@ -584,7 +582,7 @@ fun MoreScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(19.dp))
                         .clickable(onClick = onOpenSwipeDeck)
                         .padding(14.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -628,7 +626,7 @@ fun MoreScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(19.dp))
                         .clickable(onClick = onOpenCompare)
                         .padding(14.dp),
                     verticalAlignment = Alignment.CenterVertically
@@ -672,7 +670,7 @@ fun MoreScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(12.dp))
+                        .clip(RoundedCornerShape(19.dp))
                         .clickable(onClick = onOpenKeyMarkets)
                         .padding(14.dp),
                     verticalAlignment = Alignment.CenterVertically

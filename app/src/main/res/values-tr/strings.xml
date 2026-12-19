@@ -520,6 +520,8 @@
     <string name="text_size_large">Büyük</string>
     <string name="reduce_motion_title">Hareketi azalt</string>
     <string name="reduce_motion_subtitle">Daha sakin bir arayüz için arka plan parıltısını, nabızları ve yumuşak geçişleri kapatır</string>
+    <string name="log_1_10_28_tagline">Yeni tasarım</string>
+    <string name="log_1_10_28_body">Uygulamanın tasarımı iOS Liquid Glass tarzında tamamen yenilendi.</string>
     <string name="log_1_10_27_tagline">Hatalar giderildi</string>
     <string name="log_1_10_27_body">Uyumluluk ve sayaçlar iyileştirildi.</string>
     <string name="log_1_10_26_tagline">Hatalar giderildi</string>

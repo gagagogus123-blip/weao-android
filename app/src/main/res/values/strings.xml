@@ -521,6 +521,8 @@
     <string name="text_size_large">Large</string>
     <string name="reduce_motion_title">Reduce motion</string>
     <string name="reduce_motion_subtitle">Turn off background glow, pulses and smooth transitions for a calmer interface</string>
+    <string name="log_1_10_28_tagline">A new look</string>
+    <string name="log_1_10_28_body">The entire app has been redesigned in the style of iOS Liquid Glass.</string>
     <string name="log_1_10_27_tagline">Bug fixes</string>
     <string name="log_1_10_27_body">Improved compatibility and counter labels.</string>
     <string name="log_1_10_26_tagline">Bug fixes</string>

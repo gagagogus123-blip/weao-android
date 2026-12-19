@@ -3,6 +3,10 @@
 Все значимые изменения проекта. Полная история релизов и APK — в
 [GitHub Releases](https://github.com/gagagogus123-blip/weao-android/releases).
 
+## 1.10.28 — 2026
+
+- Полностью обновлён дизайн приложения в стиле iOS Liquid Glass.
+
 ## 1.10.27 — 2026
 
 - Исправлены баги.

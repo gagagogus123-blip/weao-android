@@ -521,6 +521,8 @@
     <string name="text_size_large">Крупный</string>
     <string name="reduce_motion_title">Уменьшить анимации</string>
     <string name="reduce_motion_subtitle">Отключает фоновое свечение, пульс и плавные переходы для более спокойного интерфейса</string>
+    <string name="log_1_10_28_tagline">Новый дизайн</string>
+    <string name="log_1_10_28_body">Полностью обновлён дизайн приложения в стиле iOS Liquid Glass.</string>
     <string name="log_1_10_27_tagline">Исправлены баги</string>
     <string name="log_1_10_27_body">Улучшили совместимость и поправили подписи счётчиков.</string>
     <string name="log_1_10_26_tagline">Исправлены баги</string>

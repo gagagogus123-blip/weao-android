@@ -1,12 +1,26 @@
 package gg.weao.companion
 
 import android.app.Activity
+import android.os.Build
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.widthIn
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.draw.blur
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.layer.GraphicsLayer
+import androidx.compose.ui.graphics.layer.drawLayer
+import androidx.compose.ui.graphics.rememberGraphicsLayer
+import androidx.compose.ui.graphics.drawscope.translate
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.selected
 import android.content.Context
 import android.content.ContextWrapper
 import android.net.Uri
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
@@ -24,7 +38,6 @@ import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.waitForUpOrCancellation
-import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
@@ -39,7 +52,6 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Code
@@ -47,9 +59,6 @@ import androidx.compose.material.icons.rounded.MoreHoriz
 import androidx.compose.material.icons.rounded.SystemUpdateAlt
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Snackbar
 import androidx.compose.material3.SnackbarHost
@@ -64,7 +73,6 @@ import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -106,7 +114,6 @@ import gg.weao.companion.ui.components.LaunchScreen
 import gg.weao.companion.ui.components.UpdateSheet
 import gg.weao.companion.ui.components.WhatsNewSheet
 import java.io.File
-import kotlin.math.abs
 import kotlin.math.roundToInt
 import gg.weao.companion.ui.screens.CompareScreen
 import gg.weao.companion.ui.screens.ExploitDetailScreen
@@ -212,6 +219,10 @@ fun WeaoApp(
         onRouteConsumed()
     }
 
+    // Some emulator renderers crash when replaying a blurred RenderNode during navigation.
+    val canBlur = Build.VERSION.SDK_INT >= 31 && view.isHardwareAccelerated &&
+        Build.HARDWARE != "ranchu" && Build.HARDWARE != "goldfish"
+    val backdrop = if (canBlur && !reduceMotion) rememberGraphicsLayer() else null
     Box(Modifier.fillMaxSize()) {
         AmbientBackground()
         Scaffold(
@@ -231,6 +242,7 @@ fun WeaoApp(
         bottomBar = {
             if (showBottomBar) {
                 WeaoBottomBar(
+                    backdrop = backdrop,
                     currentRoute = route ?: "exploits",
                     navController = navController,
                     simpleMode = simpleMode
@@ -238,12 +250,16 @@ fun WeaoApp(
             }
         }
     ) { innerPadding ->
+        val capture = if (backdrop != null && showBottomBar) Modifier.drawWithContent {
+            backdrop.record { this@drawWithContent.drawContent() }
+            drawLayer(backdrop)
+        } else Modifier
         NavHost(
             navController = navController,
             startDestination = "exploits",
             modifier = Modifier
                 .fillMaxSize()
-                .padding(innerPadding)
+                .then(capture)
         ) {
             composable(
                 route = "exploits",
@@ -259,6 +275,7 @@ fun WeaoApp(
                 popExitTransition = { fadeOut(calmTween(140)) }
             ) {
                 ExploitsScreen(
+                    dockPadding = innerPadding.calculateBottomPadding(),
                     state = exploitsState,
                     filters = filters,
                     favorites = favorites,
@@ -291,6 +308,7 @@ fun WeaoApp(
                 popExitTransition = { fadeOut(calmTween(140)) }
             ) {
                 VersionsScreen(
+                    dockPadding = innerPadding.calculateBottomPadding(),
                     state = versionsState,
                     onRefresh = viewModel::refreshVersions,
                     snackbarHostState = snackbarHostState
@@ -310,6 +328,7 @@ fun WeaoApp(
                 popExitTransition = { fadeOut(calmTween(140)) }
             ) {
                 ScriptsScreen(
+                    dockPadding = innerPadding.calculateBottomPadding(),
                     scripts = savedScripts,
                     onSave = viewModel::saveScript,
                     onDelete = viewModel::deleteScript,
@@ -330,6 +349,7 @@ fun WeaoApp(
                 popExitTransition = { fadeOut(calmTween(140)) }
             ) {
                 MoreScreen(
+                    dockPadding = innerPadding.calculateBottomPadding(),
                     theme = theme,
                     onThemeChange = viewModel::setTheme,
                     accent = accent,
@@ -637,6 +657,7 @@ private tailrec fun Context.findActivity(): Activity? = when (this) {
 
 @Composable
 private fun WeaoBottomBar(
+    backdrop: GraphicsLayer?,
     currentRoute: String,
     navController: NavHostController,
     simpleMode: Boolean
@@ -652,15 +673,8 @@ private fun WeaoBottomBar(
         .coerceAtLeast(0)
     var dragTarget by remember { mutableIntStateOf(selectedIndex) }
     var dragging by remember { mutableStateOf(false) }
-    var bubbleX by remember { mutableFloatStateOf(Float.NaN) }
-    var bubbleVelocity by remember { mutableFloatStateOf(0f) }
-    var targetX by remember { mutableFloatStateOf(Float.NaN) }
-    var stretch by remember { mutableFloatStateOf(0f) }
+    var dragX by remember { mutableFloatStateOf(0f) }
     var pressed by remember { mutableStateOf(false) }
-
-    LaunchedEffect(selectedIndex) {
-        if (!dragging) dragTarget = selectedIndex
-    }
 
     fun navigateTo(tab: BottomTab) {
         if (tab.route == currentRoute) return
@@ -674,310 +688,137 @@ private fun WeaoBottomBar(
         }
     }
 
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.92f))
-            .navigationBarsPadding()
+    val light = MaterialTheme.colorScheme.background.luminance() > 0.5f
+    val colors = MaterialTheme.colorScheme
+    val accent = colors.primary
+    val ink = colors.onSurface
+    val base = if (light) Color(0xFFF9FCFF) else Color(0xFF101A2D)
+    val motion = if (reduceMotion) snap<Float>() else spring(
+        dampingRatio = 0.79f, stiffness = 520f
+    )
+    Box(
+        Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 9.dp),
+        contentAlignment = Alignment.Center
     ) {
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(1.dp)
-                .background(
-                    Brush.horizontalGradient(
-                        listOf(
-                            Color.Transparent,
-                            MaterialTheme.colorScheme.primary.copy(alpha = 0.25f),
-                            Color.Transparent
-                        )
-                    )
-                )
-        )
         BoxWithConstraints(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(72.dp)
-                .padding(horizontal = 8.dp)
+            Modifier.widthIn(max = if (simpleMode) 354.dp else 440.dp)
+                .fillMaxWidth().height(68.dp)
+                .shadow(15.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.23f),
+                    spotColor = Color.Black.copy(alpha = 0.28f))
+                .clip(CircleShape)
         ) {
-            val barWidthPx = with(density) { maxWidth.toPx() }
-            val itemWidthPx = barWidthPx / tabs.size
-            val pillWidthPx = with(density) { 46.dp.toPx() }
-            val pillHeight = 46.dp
-            val maxBubbleX = (barWidthPx - pillWidthPx).coerceAtLeast(0f)
-            // A compact rounded square around the icon. The label lives below it.
-            val pillShape = RoundedCornerShape(15.dp)
-            val centerFor: (Int) -> Float = { index ->
-                (index * itemWidthPx + itemWidthPx / 2f - pillWidthPx / 2f)
-                    .coerceIn(0f, maxBubbleX)
+            // The navigation content is transparent between rows. Underpaint the
+            // blurred copy so unfiltered text cannot leak through those gaps.
+            Box(Modifier.fillMaxSize().background(base))
+            if (backdrop != null) {
+                var origin by remember { mutableStateOf(Offset.Zero) }
+                Box(Modifier.fillMaxSize()
+                    .onGloballyPositioned { origin = it.positionInRoot() }
+                    .blur(14.dp)
+                    .drawBehind {
+                        translate(-origin.x, -origin.y) { drawLayer(backdrop) }
+                    })
             }
-            val visualIndex = if (dragging) dragTarget else selectedIndex
-            val lightTheme = MaterialTheme.colorScheme.background.luminance() > 0.5f
-            val pressScale by animateFloatAsState(
-                targetValue = if (pressed) 1.10f else 1f,
-                animationSpec = if (reduceMotion) snap() else spring(
-                    dampingRatio = Spring.DampingRatioMediumBouncy,
-                    stiffness = Spring.StiffnessMedium
-                ),
-                label = "navPressScale"
+            Box(Modifier.fillMaxSize()
+                .background(if (backdrop == null) Brush.horizontalGradient(listOf(
+                    accent.copy(alpha = 0.105f), Color.Transparent, colors.secondary.copy(alpha = 0.085f)
+                )) else Brush.verticalGradient(listOf(base.copy(alpha = 0.46f), base.copy(alpha = 0.54f))))
+                .background(Brush.verticalGradient(listOf(
+                    Color.White.copy(alpha = if (light) 0.34f else 0.11f), Color.Transparent)))
+                .border(1.dp, Brush.linearGradient(listOf(
+                    Color.White.copy(alpha = if (light) 1f else 0.53f),
+                    colors.outline.copy(alpha = 0.14f),
+                    Color.White.copy(alpha = if (light) 0.96f else 0.34f)
+                )), CircleShape))
+            val tabWidth = (maxWidth - 12.dp) / tabs.size
+            val step = with(density) { tabWidth.toPx() }
+            val maxX = step * tabs.lastIndex
+            val activeIndex = if (dragging) dragTarget else selectedIndex
+            val x by animateFloatAsState(
+                targetValue = if (dragging) dragX else selectedIndex * step,
+                animationSpec = if (dragging) snap() else motion,
+                label = "tabLensPosition"
             )
-            val bubbleColors = listOf(
-                MaterialTheme.colorScheme.primary,
-                MaterialTheme.colorScheme.secondary,
-                MaterialTheme.colorScheme.tertiary,
-                MaterialTheme.colorScheme.primary
+            val lift by animateFloatAsState(
+                targetValue = if (pressed || dragging) 1f else 0f,
+                animationSpec = motion, label = "tabLensPress"
             )
-            val soapTintAlpha = if (lightTheme) 0.11f else 0.07f
-            val rimAlpha = if (lightTheme) 0.72f else 0.88f
-            val baseAlpha = if (lightTheme) 0.60f else 0.36f
-
-            LaunchedEffect(barWidthPx, itemWidthPx, selectedIndex) {
-                if (barWidthPx <= 0f) return@LaunchedEffect
-                if (bubbleX.isNaN()) {
-                    bubbleX = centerFor(selectedIndex)
-                    bubbleVelocity = 0f
-                }
-                if (!dragging) {
-                    targetX = centerFor(selectedIndex)
-                }
-            }
-
-            // Underdamped spring simulation: the bubble lags, overshoots and
-            // wobbles after release instead of snapping to the tab.
-            LaunchedEffect(barWidthPx, itemWidthPx, pillWidthPx, reduceMotion) {
-                var lastFrame = 0L
-                while (true) {
-                    withFrameNanos { now ->
-                        if (bubbleX.isNaN() || targetX.isNaN()) return@withFrameNanos
-                        if (lastFrame == 0L) lastFrame = now
-                        val dt = ((now - lastFrame) / 1_000_000_000f)
-                            .coerceIn(0.001f, 0.032f)
-                        lastFrame = now
-                        val target = targetX.coerceIn(0f, maxBubbleX)
-                        if (reduceMotion) {
-                            bubbleX = target
-                            bubbleVelocity = 0f
-                            stretch = 0f
-                            return@withFrameNanos
-                        }
-                        val springK = 900f
-                        val damping = 17f
-                        val acceleration = -springK * (bubbleX - target) -
-                            damping * bubbleVelocity
-                        bubbleVelocity += acceleration * dt
-                        val nextX = bubbleX + bubbleVelocity * dt
-                        when {
-                            nextX < 0f -> {
-                                bubbleX = 0f
-                                bubbleVelocity = -bubbleVelocity * 0.28f
-                            }
-                            nextX > maxBubbleX -> {
-                                bubbleX = maxBubbleX
-                                bubbleVelocity = -bubbleVelocity * 0.28f
-                            }
-                            else -> bubbleX = nextX
-                        }
-                        if (abs(bubbleX - target) < 0.35f &&
-                            abs(bubbleVelocity) < 1.5f
-                        ) {
-                            bubbleX = target
-                            bubbleVelocity = 0f
-                        }
-                        // Easier to stretch than before, but still bounded so
-                        // the square never turns into a flat pancake.
-                        stretch = (bubbleVelocity / 6500f)
-                            .coerceIn(-0.16f, 0.16f)
+            Box(Modifier.fillMaxSize().padding(6.dp)
+                .pointerInput(Unit) {
+                    awaitEachGesture {
+                        awaitFirstDown(requireUnconsumed = false)
+                        pressed = true
+                        try { waitForUpOrCancellation() } finally { pressed = false }
                     }
                 }
-            }
-
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .pointerInput(Unit) {
-                        awaitEachGesture {
-                            awaitFirstDown(requireUnconsumed = false)
-                            pressed = true
-                            waitForUpOrCancellation()
-                            pressed = false
-                        }
-                    }
-                    .pointerInput(barWidthPx, itemWidthPx, pillWidthPx, selectedIndex) {
-                        detectHorizontalDragGestures(
-                            onDragStart = { offset ->
-                                dragging = true
-                                dragTarget = selectedIndex
-                                targetX = (offset.x - pillWidthPx / 2f)
-                                    .coerceIn(0f, maxBubbleX)
-                            },
-                            onHorizontalDrag = { change, dragAmount ->
-                                change.consume()
-                                val base = if (targetX.isNaN()) {
-                                    centerFor(selectedIndex)
-                                } else {
-                                    targetX
-                                }
-                                targetX = (base + dragAmount).coerceIn(0f, maxBubbleX)
-                                val nextIndex = ((targetX + pillWidthPx / 2f) / itemWidthPx)
-                                    .toInt()
-                                    .coerceIn(0, tabs.lastIndex)
-                                if (nextIndex != dragTarget) {
-                                    dragTarget = nextIndex
-                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                }
-                            },
-                            onDragEnd = {
-                                val target = dragTarget
-                                dragging = false
-                                targetX = centerFor(target)
-                                if (target != selectedIndex) {
-                                    navigateTo(tabs[target])
-                                }
-                            },
-                            onDragCancel = {
-                                dragging = false
-                                dragTarget = selectedIndex
-                                targetX = centerFor(selectedIndex)
+                .pointerInput(step, selectedIndex, tabs.size) {
+                    detectHorizontalDragGestures(
+                        onDragStart = {
+                            dragging = true
+                            dragTarget = selectedIndex
+                            dragX = (it.x - step / 2f).coerceIn(0f, maxX)
+                        },
+                        onHorizontalDrag = { change, _ ->
+                            change.consume()
+                            dragX = (change.position.x - step / 2f).coerceIn(0f, maxX)
+                            val next = (dragX / step).roundToInt().coerceIn(tabs.indices)
+                            if (next != dragTarget) {
+                                dragTarget = next
+                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                             }
-                        )
-                    }
+                        },
+                        onDragCancel = { dragging = false },
+                        onDragEnd = {
+                            dragging = false
+                            navigateTo(tabs[dragTarget])
+                        }
+                    )
+                }
             ) {
-                val drawX = if (bubbleX.isNaN()) centerFor(selectedIndex) else bubbleX
-                Box(
-                    modifier = Modifier
-                        .offset {
-                            IntOffset(
-                                x = drawX.roundToInt(),
-                                y = with(density) { 4.dp.roundToPx() }
-                            )
-                        }
-                        .size(width = 46.dp, height = pillHeight)
-                        .graphicsLayer {
-                            scaleX = (1f + stretch) * pressScale
-                            scaleY = (1f - stretch * 0.58f) * pressScale
-                            rotationZ = stretch * 9f
-                        }
-                        .shadow(
-                            elevation = if (pressed) 10.dp else 6.dp,
-                            shape = pillShape,
-                            ambientColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f),
-                            spotColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
-                        )
-                        .clip(pillShape)
-                        .background(
-                            MaterialTheme.colorScheme.surfaceVariant.copy(alpha = baseAlpha)
-                        )
-                        .drawBehind {
-                            // Very light prismatic wash; the color lives mostly on the rim.
-                            drawRect(
-                                brush = Brush.linearGradient(
-                                    colors = bubbleColors.map {
-                                        it.copy(alpha = soapTintAlpha)
-                                    },
-                                    start = Offset.Zero,
-                                    end = Offset(size.width, size.height)
-                                )
-                            )
-                            val mainHighlight = Offset(
-                                size.width * 0.30f,
-                                size.height * 0.22f
-                            )
-                            drawCircle(
-                                brush = Brush.radialGradient(
-                                    colors = listOf(
-                                        Color.White.copy(alpha = 0.58f),
-                                        Color.White.copy(alpha = 0.12f),
-                                        Color.Transparent
-                                    ),
-                                    center = mainHighlight,
-                                    radius = size.width * 0.34f
-                                ),
-                                radius = size.width * 0.34f,
-                                center = mainHighlight
-                            )
-                            val smallHighlight = Offset(
-                                size.width * 0.76f,
-                                size.height * 0.78f
-                            )
-                            drawCircle(
-                                brush = Brush.radialGradient(
-                                    colors = listOf(
-                                        Color.White.copy(alpha = 0.22f),
-                                        Color.Transparent
-                                    ),
-                                    center = smallHighlight,
-                                    radius = size.width * 0.22f
-                                ),
-                                radius = size.width * 0.22f,
-                                center = smallHighlight
-                            )
-                        }
-                        .border(
-                            width = 1.6.dp,
-                            brush = Brush.sweepGradient(
-                                colors = bubbleColors.map {
-                                    it.copy(
-                                        alpha = (rimAlpha * (1f + abs(stretch) * 0.8f))
-                                            .coerceAtMost(1f)
-                                    )
-                                }
-                            ),
-                            shape = pillShape
-                        )
-                )
-
-                Row(modifier = Modifier.fillMaxSize()) {
+                Box(Modifier.offset { IntOffset(x.roundToInt(), 0) }
+                    .size(tabWidth, 56.dp)
+                    .graphicsLayer {
+                        scaleX = 1f + 0.035f * lift
+                        scaleY = 1f + 0.10f * lift
+                    }
+                    .clip(CircleShape)
+                    .background(Brush.linearGradient(listOf(
+                        accent.copy(alpha = if (light) 0.18f else 0.36f),
+                        accent.copy(alpha = if (light) 0.10f else 0.15f)
+                    )))
+                    .border(1.dp, Brush.linearGradient(listOf(
+                        Color.White.copy(alpha = 0.55f), accent.copy(alpha = 0.07f),
+                        accent.copy(alpha = 0.43f)
+                    )), CircleShape))
+                Row(Modifier.fillMaxSize()) {
                     tabs.forEachIndexed { index, tab ->
-                        val active = index == visualIndex
-                        val contentColor by animateColorAsState(
-                            targetValue = if (active) {
-                                MaterialTheme.colorScheme.primary
-                            } else {
-                                MaterialTheme.colorScheme.onSurfaceVariant
-                            },
-                            animationSpec = if (reduceMotion) snap() else tween(180),
-                            label = "navColor_$index"
+                        val active = index == activeIndex
+                        val color by animateColorAsState(
+                            if (active) {
+                                if (light) accent else androidx.compose.ui.graphics.lerp(accent, Color.White, 0.39f)
+                            } else ink.copy(alpha = 0.78f),
+                            animationSpec = if (reduceMotion) snap() else tween(175), label = "tabInk"
                         )
-                        val iconScale by animateFloatAsState(
-                            targetValue = if (active) 1.12f else 1f,
-                            animationSpec = if (reduceMotion) snap() else spring(
-                                dampingRatio = Spring.DampingRatioMediumBouncy,
-                                stiffness = Spring.StiffnessMedium
-                            ),
-                            label = "navIconScale_$index"
-                        )
-                        val interaction = remember(tab.route) { MutableInteractionSource() }
+                        val scale by animateFloatAsState(if (active) 1.09f else 1f,
+                            animationSpec = motion, label = "tabIcon")
                         Column(
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxHeight()
-                                .clickable(
-                                    interactionSource = interaction,
-                                    indication = null
-                                ) { navigateTo(tab) },
+                            modifier = Modifier.weight(1f).fillMaxHeight()
+                                .semantics { selected = index == selectedIndex }
+                                .clickable(interactionSource = null, indication = null, role = Role.Tab) {
+                                    navigateTo(tab)
+                                },
+                            verticalArrangement = Arrangement.Center,
                             horizontalAlignment = Alignment.CenterHorizontally
                         ) {
-                            // The label sits below the bubble, not inside it.
-                            Spacer(Modifier.height(14.dp))
-                            Icon(
-                                imageVector = tab.icon,
-                                contentDescription = null,
-                                tint = if (active) MaterialTheme.colorScheme.onSurface else contentColor,
-                                modifier = Modifier
-                                    .size(22.dp)
-                                    .graphicsLayer {
-                                        scaleX = iconScale
-                                        scaleY = iconScale
-                                    }
-                            )
-                            Spacer(Modifier.height(18.dp))
-                            Text(
-                                text = stringResource(tab.labelRes),
-                                fontSize = 10.sp,
-                                fontWeight = if (active) FontWeight.SemiBold else FontWeight.Medium,
-                                color = contentColor,
-                                maxLines = 1
-                            )
+                            Icon(tab.icon, contentDescription = null, tint = color,
+                                modifier = Modifier.size(23.dp).graphicsLayer {
+                                    scaleX = scale
+                                    scaleY = scale
+                                })
+                            Spacer(Modifier.height(2.dp))
+                            Text(stringResource(tab.labelRes), fontSize = 10.sp, lineHeight = 12.sp,
+                                fontWeight = if (active) FontWeight.Bold else FontWeight.Medium,
+                                color = color, maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                         }
                     }
                 }

@@ -1,7 +1,7 @@
 {
-    "changelog": "Исправлены баги.",
-    "url": "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.27/WEAO.apk",
-    "versionCode": 59,
-    "versionName": "1.10.27",
-    "sha256": "075B995F678B714C0BA2C27A7DC3788C7E83455F60E313BD3BBF5DA1481C5403"
+    "changelog": "Полностью обновлён дизайн приложения в стиле iOS Liquid Glass.",
+    "url": "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.28/WEAO.apk",
+    "versionCode": 60,
+    "versionName": "1.10.28",
+    "sha256": "488EA3A88E9D01BBEF669CC5F388ACCA57A06B8F823E7C5D0A0B0A63A2D8A6C6"
 }

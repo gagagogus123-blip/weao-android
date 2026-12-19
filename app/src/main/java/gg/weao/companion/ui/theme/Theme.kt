@@ -35,10 +35,10 @@ import androidx.core.view.WindowCompat
 import gg.weao.companion.R
 import gg.weao.companion.data.AppTextSize
 
-val WEAOGreen = Color(0xFF22C55E)
+val WEAOGreen = Color(0xFF37D88A)
 val WEAOAmber = Color(0xFFF59E0B)
-val WEAORed = Color(0xFFEF4444)
-val WEAOBlue = Color(0xFF3B82F6)
+val WEAORed = Color(0xFFFF646D)
+val WEAOBlue = Color(0xFF64A9FF)
 val WEAOPurple = Color(0xFFA78BFA)
 
 val StatusGreen = Color(0xFF15803D)
@@ -75,20 +75,20 @@ enum class AppAccent(
     val tertiary: Color
 ) {
     GREEN("green", R.string.accent_green, WEAOGreen, WEAOBlue, WEAOAmber),
-    BLUE("blue", R.string.accent_blue, Color(0xFF3B82F6), Color(0xFF06B6D4), Color(0xFFA78BFA)),
+    BLUE("blue", R.string.accent_blue, Color(0xFF64A9FF), Color(0xFF06B6D4), Color(0xFFA78BFA)),
     VIOLET("violet", R.string.accent_violet, Color(0xFFA78BFA), Color(0xFF60A5FA), Color(0xFFF472B6)),
     AMBER("amber", R.string.accent_amber, Color(0xFFF59E0B), Color(0xFFFB923C), WEAOGreen),
     ROSE("rose", R.string.accent_rose, Color(0xFFF472B6), Color(0xFFC084FC), WEAOAmber),
     TEAL("teal", R.string.accent_teal, Color(0xFF2DD4BF), Color(0xFF38BDF8), WEAOAmber);
 
     companion object {
-        fun fromKey(key: String?): AppAccent = entries.firstOrNull { it.key == key } ?: GREEN
+        fun fromKey(key: String?): AppAccent = entries.firstOrNull { it.key == key } ?: BLUE
     }
 }
 
 private fun accentScheme(base: ColorScheme, accent: AppAccent, dark: Boolean): ColorScheme {
     fun tone(color: Color): Color =
-        if (dark) color else lerp(color, Color.Black, 0.35f)
+        if (dark) color else if (color == AppAccent.BLUE.color) Color(0xFF005BD3) else lerp(color, Color.Black, 0.38f)
 
     fun container(color: Color): Color =
         if (dark) lerp(color, Color.Black, 0.68f)
@@ -134,29 +134,29 @@ private val DarkColors = darkColorScheme(
     onTertiary = Color(0xFF1C1200),
     tertiaryContainer = Color(0xFF451A03),
     onTertiaryContainer = Color(0xFFFDE68A),
-    background = Color(0xFF1A1A1A),
+    background = Color(0xFF070D1D),
     onBackground = Color.White,
-    surface = Color(0xFF212425),
+    surface = Color(0xFF192338),
     onSurface = Color.White,
-    surfaceVariant = Color(0xFF2A2D2E),
-    onSurfaceVariant = Color(0xFFA6A6AD),
+    surfaceVariant = Color(0xFF2C3B55),
+    onSurfaceVariant = Color(0xFFC2CDE1),
     surfaceTint = WEAOGreen,
     inverseSurface = Color(0xFFE6E6E6),
-    inverseOnSurface = Color(0xFF1A1A1A),
+    inverseOnSurface = Color(0xFF070D1D),
     error = WEAORed,
     onError = Color.White,
     errorContainer = Color(0xFF450A0A),
     onErrorContainer = Color(0xFFFECACA),
-    outline = Color(0xFF45484A),
-    outlineVariant = Color(0xFF2C2F31),
+    outline = Color(0xFF586886),
+    outlineVariant = Color(0xFF34425C),
     scrim = Color.Black,
-    surfaceBright = Color(0xFF3A3D3E),
-    surfaceDim = Color(0xFF141414),
-    surfaceContainerLowest = Color(0xFF141414),
-    surfaceContainerLow = Color(0xFF1B1D1E),
-    surfaceContainer = Color(0xFF212425),
-    surfaceContainerHigh = Color(0xFF282B2C),
-    surfaceContainerHighest = Color(0xFF303334)
+    surfaceBright = Color(0xFF384766),
+    surfaceDim = Color(0xFF0A1120),
+    surfaceContainerLowest = Color(0xFF0A1120),
+    surfaceContainerLow = Color(0xFF111B30),
+    surfaceContainer = Color(0xFF192338),
+    surfaceContainerHigh = Color(0xFF26344C),
+    surfaceContainerHighest = Color(0xFF30405E)
 )
 
 private val AmoledColors = DarkColors.copy(
@@ -186,12 +186,12 @@ private val LightColors = lightColorScheme(
     onTertiary = Color.White,
     tertiaryContainer = Color(0xFFFEF3C7),
     onTertiaryContainer = Color(0xFF451A03),
-    background = Color(0xFFF6F7F9),
-    onBackground = Color(0xFF121417),
+    background = Color(0xFFEDF3FF),
+    onBackground = Color(0xFF0D1932),
     surface = Color.White,
-    onSurface = Color(0xFF121417),
-    surfaceVariant = Color(0xFFEEF0F3),
-    onSurfaceVariant = Color(0xFF5B6068),
+    onSurface = Color(0xFF0D1932),
+    surfaceVariant = Color(0xFFE6EEFC),
+    onSurfaceVariant = Color(0xFF465A75),
     surfaceTint = Color(0xFF15803D),
     inverseSurface = Color(0xFF2B2F33),
     inverseOnSurface = Color(0xFFF3F4F6),
@@ -200,7 +200,7 @@ private val LightColors = lightColorScheme(
     errorContainer = Color(0xFFFEE2E2),
     onErrorContainer = Color(0xFF7F1D1D),
     outline = Color(0xFFC7CBD1),
-    outlineVariant = Color(0xFFE2E5E9),
+    outlineVariant = Color(0xFFD2DEED),
     scrim = Color.Black,
     surfaceBright = Color.White,
     surfaceDim = Color(0xFFE8EAED),
@@ -208,7 +208,7 @@ private val LightColors = lightColorScheme(
     surfaceContainerLow = Color(0xFFFAFBFC),
     surfaceContainer = Color(0xFFFFFFFF),
     surfaceContainerHigh = Color(0xFFF1F3F5),
-    surfaceContainerHighest = Color(0xFFEAEDF0)
+    surfaceContainerHighest = Color(0xFFDFE9F8)
 )
 
 val WeaoTypography = Typography(
@@ -281,17 +281,17 @@ val WeaoTypography = Typography(
     labelSmall = TextStyle(
         fontFamily = MontserratFamily,
         fontWeight = FontWeight.Medium,
-        fontSize = 10.sp,
-        lineHeight = 14.sp
+        fontSize = 11.sp,
+        lineHeight = 15.sp
     )
 )
 
 val WeaoShapes = Shapes(
-    extraSmall = RoundedCornerShape(6.dp),
-    small = RoundedCornerShape(10.dp),
-    medium = RoundedCornerShape(14.dp),
-    large = RoundedCornerShape(20.dp),
-    extraLarge = RoundedCornerShape(28.dp)
+    extraSmall = RoundedCornerShape(10.dp),
+    small = RoundedCornerShape(17.dp),
+    medium = RoundedCornerShape(22.dp),
+    large = RoundedCornerShape(27.dp),
+    extraLarge = RoundedCornerShape(34.dp)
 )
 
 val LocalReduceMotion = staticCompositionLocalOf { false }
@@ -302,7 +302,7 @@ fun isLightTheme(): Boolean = MaterialTheme.colorScheme.background.luminance() >
 @Composable
 fun WeaoTheme(
     theme: AppTheme,
-    accent: AppAccent = AppAccent.GREEN,
+    accent: AppAccent = AppAccent.BLUE,
     textSize: AppTextSize = AppTextSize.DEFAULT,
     reduceMotion: Boolean = false,
     content: @Composable () -> Unit

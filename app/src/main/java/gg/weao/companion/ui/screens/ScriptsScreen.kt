@@ -1,9 +1,7 @@
 package gg.weao.companion.ui.screens
 
 import android.content.ClipboardManager
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -55,6 +53,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import gg.weao.companion.ui.components.glass
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -83,6 +82,7 @@ import kotlinx.coroutines.launch
 
 @Composable
 fun ScriptsScreen(
+    dockPadding: androidx.compose.ui.unit.Dp,
     scripts: List<SavedScript>,
     onSave: (String?, String, String, String?) -> Unit,
     onDelete: (String) -> Unit,
@@ -121,6 +121,7 @@ fun ScriptsScreen(
         contentWindowInsets = androidx.compose.foundation.layout.WindowInsets(0, 0, 0, 0),
         floatingActionButton = {
             ExtendedFloatingActionButton(
+                modifier = Modifier.padding(bottom = dockPadding),
                 onClick = { openNew() },
                 icon = {
                     Icon(
@@ -140,7 +141,7 @@ fun ScriptsScreen(
                 .fillMaxSize()
                 .padding(padding)
                 .statusBarsPadding(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = 100.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 8.dp, bottom = dockPadding + 96.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             item(key = "header") {
@@ -166,7 +167,7 @@ fun ScriptsScreen(
                     Column(Modifier.weight(1f)) {
                         Text(
                             text = stringResource(R.string.scripts_title),
-                            style = MaterialTheme.typography.titleLarge,
+                            style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onBackground
                         )
@@ -197,7 +198,7 @@ fun ScriptsScreen(
                     onValueChange = { query = it },
                     modifier = Modifier.fillMaxWidth(),
                     singleLine = true,
-                    shape = RoundedCornerShape(14.dp),
+                    shape = CircleShape,
                     placeholder = { Text(stringResource(R.string.scripts_search_hint)) },
                     leadingIcon = {
                         Icon(
@@ -334,11 +335,10 @@ private fun ScriptCard(
     Surface(
         modifier = modifier
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.large)
+            .glass(MaterialTheme.shapes.large, elevation = 4.dp)
             .clickable(onClick = onOpen),
         shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        color = Color.Transparent
     ) {
         Column(Modifier.padding(14.dp)) {
             Row(verticalAlignment = Alignment.Top) {
@@ -534,7 +534,7 @@ private fun ScriptEditorSheet(
                 modifier = Modifier.fillMaxWidth(),
                 singleLine = true,
                 label = { Text(stringResource(R.string.scripts_field_title)) },
-                shape = RoundedCornerShape(12.dp)
+                shape = RoundedCornerShape(19.dp)
             )
             OutlinedTextField(
                 value = code,
@@ -548,7 +548,7 @@ private fun ScriptEditorSheet(
                     fontSize = 12.sp,
                     lineHeight = 18.sp
                 ),
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(19.dp),
                 minLines = 8,
                 maxLines = 16
             )
@@ -557,7 +557,7 @@ private fun ScriptEditorSheet(
                 onValueChange = { note = it },
                 modifier = Modifier.fillMaxWidth(),
                 label = { Text(stringResource(R.string.scripts_field_note)) },
-                shape = RoundedCornerShape(12.dp),
+                shape = RoundedCornerShape(19.dp),
                 minLines = 2,
                 maxLines = 5
             )

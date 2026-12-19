@@ -12,7 +12,6 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -48,11 +47,11 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
+import gg.weao.companion.ui.components.glass
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -81,7 +80,6 @@ import gg.weao.companion.VersionsUiState
 import gg.weao.companion.data.RobloxPlatform
 import gg.weao.companion.data.RobloxVersionEntry
 import gg.weao.companion.data.RobloxVersions
-import gg.weao.companion.ui.components.BrandMark
 import gg.weao.companion.ui.components.CachedBanner
 import gg.weao.companion.ui.components.EmptyState
 import gg.weao.companion.ui.components.ErrorBanner
@@ -104,6 +102,7 @@ private enum class VersionTab(val labelRes: Int, val noteRes: Int) {
 
 @Composable
 fun VersionsScreen(
+    dockPadding: androidx.compose.ui.unit.Dp,
     state: VersionsUiState,
     onRefresh: () -> Unit,
     snackbarHostState: SnackbarHostState
@@ -139,7 +138,7 @@ fun VersionsScreen(
     ) {
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = 28.dp),
+            contentPadding = PaddingValues(start = 16.dp, end = 16.dp, bottom = dockPadding + 14.dp),
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             item(key = "header") {
@@ -147,12 +146,10 @@ fun VersionsScreen(
                     modifier = Modifier.padding(top = 8.dp, bottom = 6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    BrandMark(size = 40.dp)
-                    Spacer(Modifier.width(11.dp))
                     Column(Modifier.weight(1f)) {
                         Text(
                             text = stringResource(R.string.versions_title),
-                            style = MaterialTheme.typography.titleLarge,
+                            style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.SemiBold,
                             color = MaterialTheme.colorScheme.onBackground
                         )
@@ -164,7 +161,7 @@ fun VersionsScreen(
                             overflow = TextOverflow.Ellipsis
                         )
                     }
-                    IconButton(onClick = onRefresh, enabled = !state.isRefreshing) {
+                    IconButton(onClick = onRefresh, enabled = !state.isRefreshing, modifier = Modifier.glass()) {
                         if (state.isRefreshing) {
                             CircularProgressIndicator(
                                 modifier = Modifier.size(18.dp),
@@ -335,14 +332,7 @@ private fun VersionTabs(
     onSelect: (Int) -> Unit
 ) {
     val haptic = LocalHapticFeedback.current
-    Surface(
-        shape = MaterialTheme.shapes.small,
-        color = MaterialTheme.colorScheme.surface,
-        border = androidx.compose.foundation.BorderStroke(
-            1.dp,
-            MaterialTheme.colorScheme.outlineVariant
-        )
-    ) {
+    Box(Modifier.glass(elevation = 4.dp)) {
         BoxWithConstraints(
             modifier = Modifier
                 .padding(4.dp)
@@ -362,8 +352,8 @@ private fun VersionTabs(
                     .offset { IntOffset(indicatorOffset.roundToPx(), 0) }
                     .width(tabWidth)
                     .height(38.dp)
-                    .clip(RoundedCornerShape(8.dp))
-                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.14f))
+                    .clip(RoundedCornerShape(50))
+                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.19f))
             )
             Row(modifier = Modifier.fillMaxWidth()) {
                 tabs.forEachIndexed { index, tab ->
@@ -378,7 +368,7 @@ private fun VersionTabs(
                         modifier = Modifier
                             .weight(1f)
                             .height(38.dp)
-                            .clip(RoundedCornerShape(8.dp))
+                            .clip(RoundedCornerShape(50))
                             .clickable {
                                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                                 onSelect(index)
@@ -428,14 +418,7 @@ private fun VersionCard(
     }
     val accent = platform.accent()
 
-    Surface(
-        shape = MaterialTheme.shapes.large,
-        color = MaterialTheme.colorScheme.surface,
-        border = androidx.compose.foundation.BorderStroke(
-            1.dp,
-            accent.copy(alpha = 0.22f)
-        )
-    ) {
+    Box(Modifier.glass(MaterialTheme.shapes.large, elevation = 4.dp)) {
         Column(modifier = Modifier.padding(16.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Box(

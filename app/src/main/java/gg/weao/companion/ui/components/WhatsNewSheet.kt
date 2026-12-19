@@ -4,7 +4,6 @@ import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.EnterTransition
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -29,7 +28,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.CompareArrows
 import androidx.compose.material.icons.rounded.AutoAwesome
@@ -82,6 +80,12 @@ private data class VersionLog(
 )
 
 private val versionLogs = listOf(
+    VersionLog(
+        "1.10.28",
+        R.string.log_1_10_28_tagline,
+        R.string.log_1_10_28_body,
+        Icons.Rounded.AutoAwesome
+    ),
     VersionLog(
         "1.10.27",
         R.string.log_1_10_27_tagline,
@@ -598,21 +602,10 @@ private fun VersionCard(
     else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.82f)
     val bodyColor = if (isCurrent) MaterialTheme.colorScheme.onSurface
     else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.72f)
-    val shape = RoundedCornerShape(16.dp)
-
     Column(
         modifier = modifier
-            .clip(shape)
-            .background(
-                if (isCurrent) primary.copy(alpha = 0.06f)
-                else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.24f)
-            )
-            .border(
-                1.dp,
-                if (isCurrent) primary.copy(alpha = 0.2f)
-                else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.22f),
-                shape
-            )
+            .glass(MaterialTheme.shapes.medium, tint = if (isCurrent) primary.copy(alpha = 0.14f)
+                else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.28f))
             .padding(14.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -730,7 +723,7 @@ private fun PinnedContinueBar(onDismiss: () -> Unit) {
                     modifier = Modifier
                         .fillMaxWidth()
                         .height(48.dp),
-                    shape = MaterialTheme.shapes.small
+                    shape = androidx.compose.foundation.shape.CircleShape
                 ) {
                     Text(stringResource(R.string.whats_new_continue))
                 }

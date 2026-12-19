@@ -9,7 +9,6 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.infiniteRepeatable
@@ -21,7 +20,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -36,7 +34,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -74,6 +71,8 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
@@ -163,8 +162,8 @@ fun LivePill(modifier: Modifier = Modifier, offline: Boolean = false) {
         ),
         label = "liveHalo"
     )
-    val accent = if (offline) WEAOAmber else WEAOGreen
-    val dotColor = if (offline) WEAOAmber else WEAOGreen
+    val accent = if (offline) MaterialTheme.colorScheme.onSurfaceVariant else if (isLightTheme()) StatusGreen else WEAOGreen
+    val dotColor = accent
     Row(
         modifier = modifier
             .clip(CircleShape)
@@ -231,7 +230,7 @@ fun BadgeTint(
         modifier = modifier
             .clip(CircleShape)
             .background(color.copy(alpha = 0.14f))
-            .padding(horizontal = 7.dp, vertical = 3.dp)
+            .padding(horizontal = 9.dp, vertical = 4.dp)
     ) {
         Text(
             text = text,
@@ -253,7 +252,7 @@ fun BadgeSolid(
         modifier = modifier
             .clip(CircleShape)
             .background(background)
-            .padding(horizontal = 7.dp, vertical = 3.dp)
+            .padding(horizontal = 9.dp, vertical = 4.dp)
     ) {
         Text(
             text = text,
@@ -274,9 +273,11 @@ fun FavoriteButton(
 ) {
     val haptic = LocalHapticFeedback.current
     val scale = remember { Animatable(1f) }
+    val reduced = gg.weao.companion.ui.theme.LocalReduceMotion.current
     var initialized by remember { mutableStateOf(false) }
-    LaunchedEffect(isFavorite) {
-        if (!initialized) {
+    LaunchedEffect(isFavorite, reduced) {
+        if (reduced) scale.snapTo(1f)
+        if (!initialized || reduced) {
             initialized = true
             return@LaunchedEffect
         }
@@ -307,7 +308,7 @@ fun FavoriteButton(
                 if (isFavorite) R.string.remove_from_favorites else R.string.add_to_favorites
             ),
             tint = if (isFavorite) WEAOAmber
-            else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.55f),
+            else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.90f),
             modifier = Modifier
                 .size(iconSize)
                 .graphicsLayer {
@@ -327,34 +328,21 @@ fun QuickChip(
     icon: ImageVector? = null
 ) {
     val haptic = LocalHapticFeedback.current
-    val background by animateColorAsState(
-        targetValue = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)
-        else MaterialTheme.colorScheme.surface,
-        animationSpec = tween(180),
-        label = "quickChipBackground"
-    )
-    val borderColor by animateColorAsState(
-        targetValue = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)
-        else MaterialTheme.colorScheme.outlineVariant,
-        animationSpec = tween(180),
-        label = "quickChipBorder"
-    )
+    val colors = MaterialTheme.colorScheme
     val contentColor by animateColorAsState(
-        targetValue = if (selected) MaterialTheme.colorScheme.primary
-        else MaterialTheme.colorScheme.onSurfaceVariant,
-        animationSpec = tween(180),
-        label = "quickChipContent"
+        if (selected) colors.onPrimary else colors.onSurface, tween(180), label = "chipText"
+    )
+    val fill by animateColorAsState(
+        if (selected) colors.primary else Color.Transparent, tween(180), label = "chipFill"
     )
     Row(
         modifier = modifier
-            .clip(CircleShape)
-            .background(background)
-            .border(1.dp, borderColor, CircleShape)
+            .glass(tint = fill, elevation = if (selected) 4.dp else 0.dp)
             .clickable {
                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                 onClick()
             }
-            .padding(horizontal = 11.dp, vertical = 7.dp),
+            .padding(horizontal = 14.dp, vertical = 10.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         if (icon != null) {
@@ -383,7 +371,7 @@ fun LogoThumb(
     modifier: Modifier = Modifier,
     @DrawableRes localRes: Int? = null
 ) {
-    val shape = RoundedCornerShape(size * 0.24f)
+    val shape = RoundedCornerShape(size * 0.31f)
     val logoShape = RoundedCornerShape(size * 0.19f)
     val light = isLightTheme()
     Box(
@@ -495,9 +483,8 @@ fun CompactExploitCard(
     modifier: Modifier = Modifier
 ) {
     val accent = if (exploit.updateStatus) WEAOGreen else WEAORed
-    val shape = RoundedCornerShape(14.dp)
+    val shape = RoundedCornerShape(22.dp)
     val relative = WeaoDates.relativeLower(exploit.updatedAt)
-    val light = isLightTheme()
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
     val scale by animateFloatAsState(
@@ -516,36 +503,19 @@ fun CompactExploitCard(
                 scaleX = scale
                 scaleY = scale
             }
-            .clip(shape)
-            .background(MaterialTheme.colorScheme.surface)
-            .background(
-                Brush.verticalGradient(
-                    listOf(
-                        if (light) Color.Black.copy(alpha = 0.02f)
-                        else Color.White.copy(alpha = 0.025f),
-                        Color.Transparent
-                    )
-                )
-            )
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, shape)
+            .glass(shape)
             .clickable(
                 interactionSource = interaction,
                 indication = LocalIndication.current,
                 onClick = onClick
             )
     ) {
-        Box(
-            Modifier
-                .width(3.dp)
-                .fillMaxHeight()
-                .background(accent)
-        )
-        Column(Modifier.padding(11.dp)) {
+        Column(Modifier.padding(12.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 LogoThumb(
                     url = exploit.logo,
                     title = exploit.title,
-                    size = 27.dp,
+                    size = 32.dp,
                     localRes = localExploitLogo(exploit)
                 )
                 Spacer(Modifier.width(7.dp))
@@ -569,17 +539,21 @@ fun CompactExploitCard(
                 }
             }
             Spacer(Modifier.height(7.dp))
-            Text(
-                text = if (relative != null) {
-                    stringResource(R.string.last_updated_short, relative)
-                } else {
-                    stringResource(R.string.version_unknown)
-                },
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-            )
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Box(Modifier.size(6.dp).clip(CircleShape).background(accent))
+                Spacer(Modifier.width(5.dp))
+                Text(
+                    text = if (relative != null) {
+                        stringResource(R.string.last_updated_short, relative)
+                    } else {
+                        stringResource(R.string.version_unknown)
+                    },
+                    style = MaterialTheme.typography.labelSmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis
+                )
+            }
         }
     }
 }
@@ -609,14 +583,13 @@ fun SectionHeader(
     Row(
         modifier = modifier
             .fillMaxWidth()
-            .padding(top = 20.dp, bottom = 6.dp),
+            .padding(top = 4.dp, bottom = 2.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(
             modifier = Modifier
-                .size(30.dp)
-                .clip(RoundedCornerShape(9.dp))
-                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
+                .size(34.dp)
+                .glass(tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.10f)),
             contentAlignment = Alignment.Center
         ) {
             Icon(
@@ -630,8 +603,8 @@ fun SectionHeader(
         Text(
             text = stringResource(section.titleRes()),
             style = MaterialTheme.typography.titleSmall,
-            fontWeight = FontWeight.SemiBold,
-            fontSize = 13.sp,
+            fontWeight = FontWeight.Bold,
+            fontSize = 15.sp,
             color = MaterialTheme.colorScheme.onBackground,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -641,8 +614,7 @@ fun SectionHeader(
         Box(
             modifier = Modifier
                 .animateContentSize()
-                .clip(CircleShape)
-                .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.10f))
+                .glass()
                 .padding(horizontal = 9.dp, vertical = 3.dp)
         ) {
             AnimatedContent(
@@ -657,7 +629,7 @@ fun SectionHeader(
                     text = value.toString(),
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.primary,
-                    fontWeight = FontWeight.SemiBold
+                    fontWeight = FontWeight.Bold
                 )
             }
         }
@@ -674,170 +646,97 @@ fun ExploitCard(
     onToggleFavorite: () -> Unit,
     onClick: () -> Unit,
 ) {
-    val accent = if (exploit.updateStatus) WEAOGreen else WEAORed
-    val rawScore = recommendationScore(exploit)
-    val displayScore = categoryRecommendationScore(
-        rawScore = rawScore,
-        bestRawScore = bestScore
-    )
-    val isIdeal = isIdealRecommendation(exploit)
-    val shape = MaterialTheme.shapes.medium
+    val colors = MaterialTheme.colorScheme
     val light = isLightTheme()
+    val green = if (light) StatusGreen else Color(0xFF5BE3A2)
+    val red = if (light) StatusRed else Color(0xFFFF8D97)
+    val rawScore = recommendationScore(exploit)
+    val score = categoryRecommendationScore(rawScore, bestScore).coerceIn(0, 100)
+    val scoreTint = recommendationColor(rawScore)
     val relativeUpdate = WeaoDates.relativeLower(exploit.updatedAt)
     val interaction = remember { MutableInteractionSource() }
     val pressed by interaction.collectIsPressedAsState()
-    val cardScale by animateFloatAsState(
-        targetValue = if (pressed) 0.985f else 1f,
-        animationSpec = spring(stiffness = Spring.StiffnessMediumLow),
-        label = "cardScale"
+    val reduced = gg.weao.companion.ui.theme.LocalReduceMotion.current
+    val scale by animateFloatAsState(
+        if (pressed && !reduced) 0.974f else 1f,
+        animationSpec = spring(dampingRatio = 0.74f, stiffness = 510f), label = "cardPress"
     )
-    val favoriteBorder by animateColorAsState(
-        targetValue = if (isFavorite) WEAOAmber.copy(alpha = 0.45f)
-        else MaterialTheme.colorScheme.outlineVariant,
-        animationSpec = tween(220),
-        label = "favoriteBorder"
+    val tint by animateColorAsState(
+        if (isFavorite) WEAOAmber.copy(alpha = 0.095f) else Color.Transparent,
+        tween(200), label = "starredGlass"
     )
-    val favoriteTint by animateColorAsState(
-        targetValue = if (isFavorite) WEAOAmber.copy(alpha = 0.045f) else Color.Transparent,
-        animationSpec = tween(220),
-        label = "favoriteTint"
-    )
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .graphicsLayer {
-                scaleX = cardScale
-                scaleY = cardScale
-            }
-            .height(IntrinsicSize.Min)
-            .clip(shape)
-            .background(MaterialTheme.colorScheme.surface)
-            .background(favoriteTint)
-            .background(
-                Brush.verticalGradient(
-                    listOf(
-                        if (light) Color.Black.copy(alpha = 0.018f)
-                        else Color.White.copy(alpha = 0.025f),
-                        Color.Transparent
-                    )
-                )
-            )
-            .border(1.dp, favoriteBorder, shape)
-            .clickable(
-                interactionSource = interaction,
-                indication = LocalIndication.current,
-                onClick = onClick
-            )
+    Column(
+        modifier.fillMaxWidth()
+            .graphicsLayer { scaleX = scale; scaleY = scale }
+            .glass(MaterialTheme.shapes.large, tint, 4.dp)
+            .clickable(interactionSource = interaction, indication = LocalIndication.current, onClick = onClick)
+            .padding(horizontal = 16.dp, vertical = 14.dp)
     ) {
-        Box(
-            Modifier
-                .width(3.dp)
-                .fillMaxHeight()
-                .background(accent)
-        )
-        Row(
-            modifier = Modifier
-                .weight(1f)
-                .padding(12.dp),
-            verticalAlignment = Alignment.Top
-        ) {
-            LogoThumb(
-                url = exploit.logo,
-                title = exploit.title,
-                size = 42.dp,
-                localRes = localExploitLogo(exploit)
-            )
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            LogoThumb(url = exploit.logo, title = exploit.title, size = 52.dp,
+                localRes = localExploitLogo(exploit))
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = exploit.title,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.SemiBold,
-                        color = MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f)
-                    )
-                    FavoriteButton(
-                        isFavorite = isFavorite,
-                        onToggle = onToggleFavorite,
-                        modifier = Modifier.size(30.dp),
-                        iconSize = 17.dp
-                    )
-                    Spacer(Modifier.width(3.dp))
-                    StatusPill(exploit.updateStatus)
-                }
-                Spacer(Modifier.height(2.dp))
-                Text(
-                    text = exploit.version,
-                    fontFamily = FontFamily.Monospace,
-                    fontSize = 11.sp,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
-                Spacer(Modifier.height(8.dp))
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(6.dp),
-                    verticalArrangement = Arrangement.spacedBy(6.dp)
-                ) {
-                    if (!simpleMode && exploit.uncStatus) {
-                        BadgeTint(stringResource(R.string.badge_unc), MaterialTheme.colorScheme.primary)
-                    }
-                    if (!simpleMode) {
-                        exploit.suncPercentage?.let { score ->
-                            BadgeTint(stringResource(R.string.badge_sunc, score), scoreColor(score))
-                        }
-                    }
-                    if (exploit.free) {
-                        BadgeSolid(stringResource(R.string.badge_free), StatusGreen)
-                    } else {
-                        BadgeSolid(exploit.cost ?: stringResource(R.string.filter_paid), StatusBlue)
-                    }
-                    if (exploit.keysystem) {
-                        BadgeTint(stringResource(R.string.badge_key), MaterialTheme.colorScheme.tertiary)
-                    }
-                }
-                Spacer(Modifier.height(9.dp))
-                RecommendationBar(
-                    score = displayScore,
-                    rawScore = rawScore,
-                    isIdeal = isIdeal
-                )
-                Spacer(Modifier.height(7.dp))
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text(
-                        text = if (relativeUpdate != null) {
-                            stringResource(R.string.last_updated_short, relativeUpdate)
-                        } else {
-                            stringResource(R.string.version_unknown)
-                        },
-                        style = MaterialTheme.typography.labelSmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                        modifier = Modifier.weight(1f)
-                    )
-                    Spacer(Modifier.width(6.dp))
-                    Box(
-                        Modifier
-                            .size(5.dp)
-                            .clip(CircleShape)
-                            .background(if (exploit.detected) WEAORed else WEAOGreen)
-                    )
-                    Spacer(Modifier.width(4.dp))
-                    Text(
-                        text = stringResource(
-                            if (exploit.detected) R.string.badge_detected else R.string.badge_undetected
-                        ),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = if (exploit.detected) MaterialTheme.colorScheme.error
-                        else MaterialTheme.colorScheme.primary,
-                        maxLines = 1
-                    )
-                }
+                Text(exploit.title, style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold, fontSize = 18.sp, letterSpacing = (-0.4).sp,
+                    color = colors.onSurface, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(exploit.version, style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
+            FavoriteButton(isFavorite, onToggleFavorite,
+                modifier = Modifier.size(40.dp).clip(CircleShape)
+                    .background(colors.onSurface.copy(alpha = 0.065f)), iconSize = 21.dp)
+            Spacer(Modifier.width(12.dp))
+            val scoreLabel = stringResource(when {
+                score == 100 && isIdealRecommendation(exploit) -> R.string.recommendation_ideal_short
+                score == 100 -> R.string.recommendation_best_short
+                else -> R.string.recommendation_short
+            })
+            Box(Modifier.size(49.dp)
+                .semantics(mergeDescendants = true) { contentDescription = scoreLabel }
+                .drawBehind {
+                    val stroke = androidx.compose.ui.graphics.drawscope.Stroke(
+                        width = 3.3.dp.toPx(), cap = androidx.compose.ui.graphics.StrokeCap.Round)
+                    drawCircle(scoreTint.copy(alpha = 0.14f), style = stroke)
+                    drawArc(brush = Brush.sweepGradient(listOf(
+                        scoreTint, lerp(scoreTint, colors.primary, 0.44f), scoreTint
+                    )), startAngle = -90f, sweepAngle = score * 3.6f, useCenter = false, style = stroke)
+                }, contentAlignment = Alignment.Center) {
+                Text("$score%", fontWeight = FontWeight.Bold, color = colors.onSurface,
+                    fontSize = 12.sp, letterSpacing = (-0.35).sp, maxLines = 1)
+            }
+        }
+        Spacer(Modifier.height(12.dp))
+        FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(5.dp)) {
+            BadgeTint(stringResource(if (exploit.updateStatus) R.string.badge_updated
+                else R.string.badge_outdated), if (exploit.updateStatus) green else red)
+            if (exploit.free) {
+                BadgeTint(stringResource(R.string.badge_free), colors.primary)
+            } else {
+                BadgeTint(exploit.cost ?: stringResource(R.string.filter_paid), colors.primary)
+            }
+            if (exploit.keysystem) {
+                BadgeTint(stringResource(R.string.badge_key), if (light) Color(0xFF914D00) else Color(0xFFFFCC71))
+            }
+            if (!simpleMode && exploit.uncStatus) {
+                BadgeTint(stringResource(R.string.badge_unc), colors.primary)
+            }
+            if (!simpleMode) exploit.suncPercentage?.let {
+                BadgeTint(stringResource(R.string.badge_sunc, it), scoreColor(it))
+            }
+        }
+        Spacer(Modifier.height(10.dp))
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(if (relativeUpdate == null) stringResource(R.string.version_unknown)
+                else stringResource(R.string.last_updated_short, relativeUpdate),
+                modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis,
+                style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
+            val stateColor = if (exploit.detected) red else green
+            Box(Modifier.size(6.dp).clip(CircleShape).background(stateColor))
+            Spacer(Modifier.width(5.dp))
+            Text(stringResource(if (exploit.detected) R.string.badge_detected else R.string.badge_undetected),
+                style = MaterialTheme.typography.labelSmall, color = stateColor, maxLines = 1)
         }
     }
 }
@@ -1025,16 +924,11 @@ fun InfoCard(
                 modifier = Modifier.padding(start = 4.dp, bottom = 8.dp)
             )
         }
-        Surface(
-            shape = MaterialTheme.shapes.large,
-            color = MaterialTheme.colorScheme.surface,
-            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-        ) {
-            Column(
-                modifier = Modifier.padding(contentPadding),
-                content = content
-            )
-        }
+        Column(
+            modifier = Modifier.fillMaxWidth().glass(MaterialTheme.shapes.large, elevation = 4.dp)
+                .padding(contentPadding),
+            content = content
+        )
     }
 }
 
@@ -1176,13 +1070,8 @@ fun ClientModsNotice(
     onDismiss: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val accent = WEAOAmber
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium,
-        color = accent.copy(alpha = 0.1f),
-        border = BorderStroke(1.dp, accent.copy(alpha = 0.25f))
-    ) {
+    val accent = if (isLightTheme()) Color(0xFF864500) else Color(0xFFFFCA72)
+    Box(modifier.fillMaxWidth().glass(MaterialTheme.shapes.medium, WEAOAmber.copy(alpha = 0.085f))) {
         Row(
             modifier = Modifier.padding(start = 12.dp, top = 10.dp, bottom = 10.dp, end = 2.dp),
             verticalAlignment = Alignment.Top

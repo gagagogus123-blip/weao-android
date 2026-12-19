@@ -520,6 +520,8 @@
     <string name="text_size_large">Grande</string>
     <string name="reduce_motion_title">Reduzir movimento</string>
     <string name="reduce_motion_subtitle">Desativa brilho de fundo, pulsos e transições suaves para uma interface mais calma</string>
+    <string name="log_1_10_28_tagline">Novo visual</string>
+    <string name="log_1_10_28_body">O design do aplicativo foi totalmente renovado no estilo Liquid Glass do iOS.</string>
     <string name="log_1_10_27_tagline">Erros corrigidos</string>
     <string name="log_1_10_27_body">Melhorias na compatibilidade e nos contadores.</string>
     <string name="log_1_10_26_tagline">Erros corrigidos</string>

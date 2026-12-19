@@ -203,7 +203,7 @@ fun UpdateSheet(
                             Button(
                                 onClick = onInstall,
                                 modifier = Modifier.weight(1f),
-                                shape = MaterialTheme.shapes.small
+                                shape = androidx.compose.foundation.shape.CircleShape
                             ) {
                                 Text(stringResource(R.string.update_install))
                             }
@@ -211,7 +211,7 @@ fun UpdateSheet(
                             Button(
                                 onClick = if (state.error) onRetry else onDownload,
                                 modifier = Modifier.weight(1f),
-                                shape = MaterialTheme.shapes.small
+                                shape = androidx.compose.foundation.shape.CircleShape
                             ) {
                                 Text(
                                     stringResource(
@@ -224,7 +224,7 @@ fun UpdateSheet(
                         Spacer(Modifier.width(8.dp))
                         OutlinedButton(
                             onClick = onDismiss,
-                            shape = MaterialTheme.shapes.small
+                            shape = androidx.compose.foundation.shape.CircleShape
                         ) {
                             Text(stringResource(R.string.update_later))
                         }
@@ -246,14 +246,14 @@ fun UpdateSheet(
                         Button(
                             onClick = onRetry,
                             modifier = Modifier.weight(1f),
-                            shape = MaterialTheme.shapes.small
+                            shape = androidx.compose.foundation.shape.CircleShape
                         ) {
                             Text(stringResource(R.string.update_retry))
                         }
                         Spacer(Modifier.width(8.dp))
                         OutlinedButton(
                             onClick = onDismiss,
-                            shape = MaterialTheme.shapes.small
+                            shape = androidx.compose.foundation.shape.CircleShape
                         ) {
                             Text(stringResource(R.string.update_later))
                         }

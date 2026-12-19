@@ -21,7 +21,6 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -84,11 +83,11 @@ fun LaunchScreen(
     val view = LocalView.current
     val accent = MaterialTheme.colorScheme.primary
     val secondary = MaterialTheme.colorScheme.secondary
-    val background = if (light) Color(0xFFF6FAF6) else Color(0xFF070B09)
-    val backgroundTop = if (light) Color(0xFFEAF4EC) else Color(0xFF101A15)
+    val background = if (light) Color(0xFFEDF3FF) else Color(0xFF070D1D)
+    val backgroundTop = if (light) Color(0xFFDCEBFF) else Color(0xFF172E56)
     val titleColor = if (light) Color(0xFF101711) else Color(0xFFF4F8F5)
     val subtleColor = if (light) Color(0xFF5B665D) else Color.White.copy(alpha = 0.62f)
-    val discColor = if (light) Color(0xFFF7FBF8) else Color(0xFF101714)
+    val discColor = if (light) Color(0xFFF7FBF8) else Color(0xFF192338)
     val discBorder = if (light) Color.Black.copy(alpha = 0.07f) else Color.White.copy(alpha = 0.10f)
 
     DisposableEffect(light, appDark) {
@@ -177,22 +176,12 @@ fun LaunchScreen(
                 center = center
             )
 
-            // Soft stars / dust for depth.
-            val dots = listOf(
-                Offset(size.width * 0.18f, size.height * 0.18f),
-                Offset(size.width * 0.82f, size.height * 0.24f),
-                Offset(size.width * 0.14f, size.height * 0.66f),
-                Offset(size.width * 0.86f, size.height * 0.72f),
-                Offset(size.width * 0.72f, size.height * 0.14f)
-            )
-            dots.forEachIndexed { i, p ->
-                val a = if (light) 0.10f else 0.16f
-                drawCircle(
-                    color = accent.copy(alpha = a * (0.55f + ((i % 2) * 0.25f) + sparkle * 0.2f)),
-                    radius = (2.2f + (i % 3) * 0.8f).dp.toPx(),
-                    center = p
-                )
-            }
+            lens(Offset(size.width * 0.12f, size.height * 0.22f), size.width * 0.26f,
+                accent, secondary, light)
+            lens(Offset(size.width * 0.90f, size.height * 0.74f), size.width * 0.33f,
+                secondary, accent, light)
+            lens(Offset(size.width * 0.79f, size.height * (0.18f + 0.02f * sparkle)),
+                size.width * 0.085f, secondary, accent, light)
         }
 
         Column(
@@ -262,7 +251,7 @@ fun LaunchScreen(
                             Brush.verticalGradient(
                                 listOf(
                                     discColor,
-                                    if (light) Color(0xFFEEF5F0) else Color(0xFF0D1411)
+                                    if (light) Color(0xFFEEF5F0) else Color(0xFF0B182D)
                                 )
                             )
                         )
