@@ -12,8 +12,8 @@ android {
         applicationId = "gg.weao.companion"
         minSdk = 26
         targetSdk = 35
-        versionCode = 57
-        versionName = "1.10.25"
+        versionCode = 58
+        versionName = "1.10.26"
     }
 
     buildTypes {
@@ -73,6 +73,9 @@ dependencies {
     implementation("io.coil-kt:coil-compose:2.7.0")
     implementation("com.squareup.okhttp3:okhttp:4.12.0")
     implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.9.0")
+
+    testImplementation("junit:junit:4.13.2")
+    testImplementation("org.json:json:20240303")
 
     debugImplementation("androidx.compose.ui:ui-tooling")
 }

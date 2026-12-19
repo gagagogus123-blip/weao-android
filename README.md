@@ -125,7 +125,7 @@
 
 ## Скачать
 
-**Последняя версия: 1.10.25** · Android 8.0+ · ~3.87 МБ · бесплатно
+**Последняя версия: 1.10.26** · Android 8.0+ · ~3,90 МБ · бесплатно
 
 - [**Скачать WEAO.apk**](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk)
 - [Страница релиза](https://github.com/gagagogus123-blip/weao-android/releases/latest)
@@ -140,7 +140,7 @@
 Контрольная сумма текущего APK:
 
 ```text
-SHA-256: 5F60C92D1B2998DD9B649872A3CC885C6C89F719DF5CCB2247103261978860F2
+SHA-256: 9A30BE4EA72A1FDB1835D2393AF0BEB26DECDEB4DB4E289AA460F6B198D2AA81
 ```
 
 > APK подписан debug-ключом, чтобы обновления поверх предыдущих версий устанавливались без удаления. Это нормально для сайдлоада; для Google Play нужна отдельная подпись и сборка AAB.
@@ -161,7 +161,7 @@ adb install -r WEAO.apk
 
 ## Обновления
 
-Приложение проверяет [GitHub Releases](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/update.json) при запуске и предлагает новую версию. Дополнительный канал — [gist с манифестом](https://gist.githubusercontent.com/gagagogus123-blip/87190254a75d3ec3f49621f3b73f5ca1/raw/gist-update.json).
+При включённом автообновлении приложение сначала проверяет [манифест в Gist](https://gist.githubusercontent.com/gagagogus123-blip/87190254a75d3ec3f49621f3b73f5ca1/raw/gist-update.json). Если он недоступен, приложение обращается к [GitHub Releases](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/update.json). После успешной проверки следующая автоматическая проверка возможна через шесть часов. Вручную проверить обновления можно в любой момент.
 
 Автообновление работает только в сайдлоад-сборке. В Google Play такая схема запрещена, поэтому Play-версия не публикуется. Это осознанный выбор: приложение распространяется напрямую.
 

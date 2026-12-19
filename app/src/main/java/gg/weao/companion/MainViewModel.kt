@@ -41,6 +41,11 @@ import java.io.IOException
 import java.util.UUID
 import java.util.concurrent.atomic.AtomicBoolean
 
+private const val UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60_000L
+
+internal fun shouldCheckForUpdates(now: Long, lastCheck: Long, force: Boolean): Boolean =
+    force || lastCheck <= 0L || now < lastCheck || now - lastCheck >= UPDATE_CHECK_INTERVAL_MS
+
 data class ExploitsUiState(
     val exploits: List<Exploit> = emptyList(),
     val isLoading: Boolean = false,
@@ -139,7 +144,25 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _exploitNotes = MutableStateFlow(ExploitNotesStore.load(prefs))
     val exploitNotes: StateFlow<Map<String, String>> = _exploitNotes.asStateFlow()
 
-    private val _updateState = MutableStateFlow(UpdateUiState())
+    private var lastUpdateCheck = prefs.getLong(KEY_LAST_UPDATE_CHECK, 0L)
+    private val _updateState = MutableStateFlow(restoreUpdateState())
+
+    private fun restoreUpdateState(): UpdateUiState {
+        if (shouldCheckForUpdates(System.currentTimeMillis(), lastUpdateCheck, false)) {
+            return UpdateUiState()
+        }
+        val pending = prefs.getString(KEY_PENDING_UPDATE, null)?.let { raw ->
+            runCatching { UpdateChecker.parseManifest(raw) }.getOrNull()
+                ?.takeIf { it.versionCode > BuildConfig.VERSION_CODE }
+        }
+        return UpdateUiState(
+            available = pending != null,
+            info = pending,
+            checkCompleted = true,
+            lastChecked = lastUpdateCheck
+        )
+    }
+
     val updateState: StateFlow<UpdateUiState> = _updateState.asStateFlow()
 
     private val _showUpdateSheet = MutableStateFlow(false)
@@ -148,10 +171,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private val _autoUpdate = MutableStateFlow(prefs.getBoolean(KEY_AUTO_UPDATE, true))
     val autoUpdate: StateFlow<Boolean> = _autoUpdate.asStateFlow()
     private var updateCheckInFlight = false
-    private var lastUpdateCheck = prefs.getLong(KEY_LAST_UPDATE_CHECK, 0L)
 
     private val _showWhatsNew = MutableStateFlow(
-        prefs.getInt(KEY_LAST_SEEN_VERSION, 0) < WHATS_NEW_CODE
+        prefs.getInt(KEY_LAST_SEEN_VERSION, 0) < BuildConfig.VERSION_CODE
     )
     val showWhatsNew: StateFlow<Boolean> = _showWhatsNew.asStateFlow()
 
@@ -447,10 +469,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun checkForUpdates(force: Boolean = false, showSheet: Boolean = true) {
         val now = System.currentTimeMillis()
-        if (!force &&
-            _updateState.value.checkCompleted &&
-            now - lastUpdateCheck < UPDATE_CHECK_INTERVAL_MS
-        ) {
+        if (!shouldCheckForUpdates(now, lastUpdateCheck, force)) {
             if (_updateState.value.available && showSheet) {
                 _showUpdateSheet.value = true
             }
@@ -474,7 +493,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 val info = UpdateChecker.fetchUpdateInfo()
                 val available = info.versionCode > BuildConfig.VERSION_CODE
                 lastUpdateCheck = System.currentTimeMillis()
-                prefs.edit().putLong(KEY_LAST_UPDATE_CHECK, lastUpdateCheck).apply()
+                prefs.edit()
+                    .putLong(KEY_LAST_UPDATE_CHECK, lastUpdateCheck)
+                    .putString(KEY_PENDING_UPDATE, if (available) info.toJson() else null)
+                    .apply()
                 if (available) {
                     _updateState.value = UpdateUiState(
                         isChecking = false,
@@ -496,14 +518,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 }
             } catch (t: Throwable) {
                 if (t is CancellationException) throw t
-                lastUpdateCheck = System.currentTimeMillis()
-                prefs.edit().putLong(KEY_LAST_UPDATE_CHECK, lastUpdateCheck).apply()
                 _updateState.update {
                     it.copy(
                         isChecking = false,
                         error = true,
-                        checkCompleted = true,
-                        lastChecked = lastUpdateCheck
+                        checkCompleted = true
                     )
                 }
                 if (showSheet) _showUpdateSheet.value = true
@@ -637,7 +656,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     fun dismissWhatsNew() {
-        prefs.edit().putInt(KEY_LAST_SEEN_VERSION, WHATS_NEW_CODE).apply()
+        prefs.edit().putInt(KEY_LAST_SEEN_VERSION, BuildConfig.VERSION_CODE).apply()
         _showWhatsNew.value = false
     }
 
@@ -742,7 +761,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         const val VERSIONS_STALE_AFTER_MS = 10 * 60_000L
         const val AUTO_REFRESH_MS = 90_000L
         const val SELLER_STALE_AFTER_MS = 5 * 60_000L
-        const val UPDATE_CHECK_INTERVAL_MS = 6 * 60 * 60_000L
-        const val WHATS_NEW_CODE = 51
+        const val KEY_PENDING_UPDATE = "pending_update"
     }
 }

@@ -18,7 +18,15 @@ data class UpdateInfo(
     val url: String,
     val sha256: String?,
     val changelog: String?
-)
+) {
+    internal fun toJson(): String = JSONObject()
+        .put("versionCode", versionCode)
+        .put("versionName", versionName)
+        .put("url", url)
+        .put("sha256", sha256)
+        .put("changelog", changelog)
+        .toString()
+}
 
 object UpdateChecker {
 
@@ -62,21 +70,25 @@ object UpdateChecker {
             if (!response.isSuccessful) throw IOException("HTTP ${response.code}")
             val body = response.body?.string().orEmpty()
             if (body.isBlank()) throw IOException("Empty manifest")
-            val json = JSONObject(body)
-            val versionCode = json.optInt("versionCode", 0)
-            val versionName = json.optString("versionName").trim()
-            val url = json.optString("url").trim()
-            if (versionCode <= 0 || versionName.isBlank() || !url.startsWith("https://")) {
-                throw IOException("Invalid manifest")
-            }
-            return UpdateInfo(
-                versionCode = versionCode,
-                versionName = versionName,
-                url = url,
-                sha256 = json.optString("sha256").trim().takeIf { it.isNotBlank() },
-                changelog = json.optString("changelog").trim().takeIf { it.isNotBlank() }
-            )
+            return parseManifest(body)
         }
+    }
+
+    internal fun parseManifest(body: String): UpdateInfo {
+        val json = JSONObject(body)
+        val versionCode = json.optInt("versionCode", 0)
+        val versionName = json.optString("versionName").trim()
+        val url = json.optString("url").trim()
+        if (versionCode <= 0 || versionName.isBlank() || !url.startsWith("https://")) {
+            throw IOException("Invalid manifest")
+        }
+        return UpdateInfo(
+            versionCode = versionCode,
+            versionName = versionName,
+            url = url,
+            sha256 = json.optString("sha256").trim().takeIf { it.isNotBlank() },
+            changelog = json.optString("changelog").trim().takeIf { it.isNotBlank() }
+        )
     }
 
     suspend fun downloadUpdate(

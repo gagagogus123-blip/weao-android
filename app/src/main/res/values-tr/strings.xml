@@ -57,7 +57,7 @@
     <string name="compare_none">Yok</string>
     <string name="recommendation_short">Seçim</string>
     <string name="recommendation_title">Öneri</string>
-    <string name="recommendation_explain">%100, kategorisindeki en iyi seçimdir. Yüzde yakınlığı; renk ise güncellik, algılama, ücretsiz erişim, anahtar sistemi ve özellikler açısından mutlak kaliteyi gösterir.</string>
+    <string name="recommendation_explain" formatted="false">%100, kategorisindeki en iyi seçimdir. Yüzde yakınlığı; renk ise güncellik, algılama, ücretsiz erişim, anahtar sistemi ve özellikler açısından mutlak kaliteyi gösterir.</string>
     <string name="recommendation_excellent">Mükemmel seçim</string>
     <string name="recommendation_good">İyi seçim</string>
     <string name="recommendation_average">Ortalama seçim</string>
@@ -344,7 +344,7 @@
     <string name="factor_certified">Sertifikalı</string>
     <string name="factor_not_certified">Sertifikasız</string>
     <string name="compare_with_competitor_value">%1$s · %2$d%%</string>
-    <string name="compare_recommendation_note">Yüzdeler kategori içinde hesaplanır: %100, platformu ve türü için en iyi seçimdir. Renk mutlak kaliteyi gösterir.</string>
+    <string name="compare_recommendation_note" formatted="false">Yüzdeler kategori içinde hesaplanır: %100, platformu ve türü için en iyi seçimdir. Renk mutlak kaliteyi gösterir.</string>
     <string name="share">Paylaş</string>
     <string name="badge_unc">UNC</string>
     <string name="feature_unc">UNC</string>
@@ -511,7 +511,7 @@
     <string name="log_1_8_7_tagline">Ücretsiz seçenekler üstte</string>
     <string name="log_1_8_7_body" formatted="false">Real, Velocity, Madium, Athena ve Volcano ücretli seçeneklerin üstünde\nPuanda ücretsiz erişim %13, anahtarsızlık %6\nMacSploit kalite idealı olmaya devam ediyor\n“Önerilen” sıralaması değere daha fazla önem veriyor</string>
     <string name="log_1_8_6_tagline">Kategoriye göre yüzdeler</string>
-    <string name="log_1_8_6_body">Genel ideal MacSploit\nPlatformunun ve türünün lideri için %100\n“İdeal” yalnızca güncel ve algılanmayan seçenekler için\nRenk mutlak kaliteyi gösterir</string>
+    <string name="log_1_8_6_body" formatted="false">Genel ideal MacSploit\nPlatformunun ve türünün lideri için %100\n“İdeal” yalnızca güncel ve algılanmayan seçenekler için\nRenk mutlak kaliteyi gösterir</string>
     <string name="log_1_8_5_tagline">Seçim yüzdesi</string>
     <string name="log_1_8_5_body">Her executor altında “Seçim: N%” çubuğu\nUNC/sUNC, güncellik, algılama, fiyat ve anahtar\nPuana göre “Önerilen” sıralaması\nAyrıntı ve karşılaştırmada öneri kartı</string>
     <string name="log_1_8_4_tagline">Karşılaştırma ve sabun balonu</string>
@@ -580,6 +580,8 @@
     <string name="text_size_large">Büyük</string>
     <string name="reduce_motion_title">Hareketi azalt</string>
     <string name="reduce_motion_subtitle">Daha sakin bir arayüz için arka plan parıltısını, nabızları ve yumuşak geçişleri kapatır</string>
+    <string name="log_1_10_26_tagline">Hatalar giderildi</string>
+    <string name="log_1_10_26_body">Yeniden başlatma sonrası güncelleme denetimi düzeltildi. Sunucu geçersiz yanıt verirse veriler çevrimdışı kullanılabilir.</string>
     <string name="log_1_10_25_tagline">Daha az gereksiz kontrol</string>
     <string name="log_1_10_25_body">Uygulama yeni sürümü en son ne zaman kontrol ettiğini hatırlar\nBöylece her açılışta çok sık kontrol etmez\nDaha az gereksiz internet kullanımı</string>
     <string name="log_1_10_24_tagline">Kapalıyken internet harcamaz</string>

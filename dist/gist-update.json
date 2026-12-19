@@ -1,7 +1,7 @@
 {
-    "changelog":  "Приложение запоминает, когда в последний раз проверяло обновление, и не проверяет слишком часто при каждом запуске.",
-    "url":  "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.25/WEAO.apk",
-    "versionCode":  57,
-    "versionName":  "1.10.25",
-    "sha256":  "5F60C92D1B2998DD9B649872A3CC885C6C89F719DF5CCB2247103261978860F2"
+    "changelog": "Исправлены баги.",
+    "url": "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.26/WEAO.apk",
+    "versionCode": 58,
+    "versionName": "1.10.26",
+    "sha256": "9A30BE4EA72A1FDB1835D2393AF0BEB26DECDEB4DB4E289AA460F6B198D2AA81"
 }

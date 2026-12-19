@@ -110,7 +110,7 @@
     <string name="recommendation_ideal">Идеал выбора</string>
     <string name="recommendation_best">Лучший в категории</string>
     <string name="recommendation_title">Рекомендация</string>
-    <string name="recommendation_explain">100% — лучший вариант в своей категории. Процент показывает близость к лидеру, а цвет — абсолютное качество: свежесть, обнаружение, бесплатность, ключ и функции.</string>
+    <string name="recommendation_explain" formatted="false">100% — лучший вариант в своей категории. Процент показывает близость к лидеру, а цвет — абсолютное качество: свежесть, обнаружение, бесплатность, ключ и функции.</string>
     <string name="recommendation_excellent">Отличный выбор</string>
     <string name="recommendation_good">Хороший выбор</string>
     <string name="recommendation_average">Средний вариант</string>
@@ -144,7 +144,7 @@
     <string name="note_delete">Удалить</string>
     <string name="note_saved">Заметка сохранена</string>
     <string name="note_deleted">Заметка удалена</string>
-    <string name="compare_recommendation_note">Проценты считаются внутри категории: 100% — лучший вариант своей платформы и типа. Цвет отражает абсолютное качество.</string>
+    <string name="compare_recommendation_note" formatted="false">Проценты считаются внутри категории: 100% — лучший вариант своей платформы и типа. Цвет отражает абсолютное качество.</string>
     <string name="compare_more">Сравнить эксплойты</string>
     <string name="compare_more_subtitle">Поставить два эксплойта рядом</string>
     <string name="launch_tagline">Трекер статусов эксплойтов Roblox</string>
@@ -512,7 +512,7 @@
     <string name="log_1_8_7_tagline">Бесплатные — в топ</string>
     <string name="log_1_8_7_body" formatted="false">Real, Velocity, Madium, Athena и Volcano выше платных\nБесплатность 13% и отсутствие ключа 6% в оценке\nMacSploit остаётся идеалом качества\nСортировка «Рекомендуемые» стала выгоднее</string>
     <string name="log_1_8_6_tagline">Проценты внутри категорий</string>
-    <string name="log_1_8_6_body">Идеал среди всех платформ — MacSploit\n100% у лидера своей платформы и типа\n«Идеал» только для обновлённого и необнаруженного\nЦвет показывает абсолютное качество</string>
+    <string name="log_1_8_6_body" formatted="false">Идеал среди всех платформ — MacSploit\n100% у лидера своей платформы и типа\n«Идеал» только для обновлённого и необнаруженного\nЦвет показывает абсолютное качество</string>
     <string name="log_1_8_5_tagline">Процент выбора</string>
     <string name="log_1_8_5_body">Полоса «Выбор: N%» под каждым инжектором\nУчёт UNC/sUNC, свежести, обнаружения, цены и ключа\nСортировка «Рекомендуемые» по оценке\nКарточка рекомендации в деталях и сравнении</string>
     <string name="log_1_8_4_tagline">Сравнение и мыльный пузырь</string>
@@ -581,6 +581,8 @@
     <string name="text_size_large">Крупный</string>
     <string name="reduce_motion_title">Уменьшить анимации</string>
     <string name="reduce_motion_subtitle">Отключает фоновое свечение, пульс и плавные переходы для более спокойного интерфейса</string>
+    <string name="log_1_10_26_tagline">Исправлены баги</string>
+    <string name="log_1_10_26_body">Исправили проверку обновлений после перезапуска. При некорректном ответе сервера данные остаются доступны офлайн.</string>
     <string name="log_1_10_25_tagline">Меньше лишних проверок</string>
     <string name="log_1_10_25_body">Приложение запоминает, когда в последний раз проверяло обновление\nПоэтому оно не проверяет слишком часто при каждом запуске\nТак меньше лишних запросов в интернет</string>
     <string name="log_1_10_24_tagline">Не тратит интернет, когда закрыто</string>

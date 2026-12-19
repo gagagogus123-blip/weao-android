@@ -66,7 +66,7 @@ The app displays exploit statuses, Roblox versions, prices, detection state, rec
 - **Compare** — VS badge, random pair and a springy response when both exploits are selected.
 - **6 color accents** — Emerald, Ocean, Lavender, Amber, Rose and Teal. The accent applies to cards, buttons, chips and navigation, with separate dark, light and AMOLED palettes. Your choice is saved.
 - **Themes & modes** — system, dark, light, AMOLED; simple and full UI.
-- **In-app updates** — checks GitHub Releases and installs over the previous sideload build.
+- **In-app updates** — checks the Gist manifest first and falls back to GitHub Releases. Automatic checks wait six hours after a successful check. Manual checks are always available.
 - **No WebView** — native Compose UI with smooth transitions and a custom bottom bar.
 
 ## Screenshots
@@ -123,7 +123,7 @@ More in [`screenshots/`](screenshots/) and on the [project website](https://gaga
 
 ## Download
 
-**Latest: 1.10.25** · Android 8.0+ · ~3.87 MB · free
+**Latest: 1.10.26** · Android 8.0+ · ~3.90 MB · free
 
 - [**Download WEAO.apk**](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk)
 - [Latest release](https://github.com/gagagogus123-blip/weao-android/releases/latest)
@@ -132,7 +132,7 @@ More in [`screenshots/`](screenshots/) and on the [project website](https://gaga
 SHA-256 of the current APK:
 
 ```text
-5F60C92D1B2998DD9B649872A3CC885C6C89F719DF5CCB2247103261978860F2
+9A30BE4EA72A1FDB1835D2393AF0BEB26DECDEB4DB4E289AA460F6B198D2AA81
 ```
 
 > The APK is signed with a debug key so sideload updates install over previous versions. This is intentional for direct distribution; a Google Play release would need a separate signing key and AAB.

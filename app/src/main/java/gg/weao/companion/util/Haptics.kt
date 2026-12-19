@@ -33,16 +33,11 @@ object Haptics {
             context.getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
         } ?: return
         if (!vibrator.hasVibrator()) return
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            val effect = if (amplitudes != null && vibrator.hasAmplitudeControl()) {
-                VibrationEffect.createWaveform(pattern, amplitudes, -1)
-            } else {
-                VibrationEffect.createWaveform(pattern, -1)
-            }
-            vibrator.vibrate(effect)
+        val effect = if (amplitudes != null && vibrator.hasAmplitudeControl()) {
+            VibrationEffect.createWaveform(pattern, amplitudes, -1)
         } else {
-            @Suppress("DEPRECATION")
-            vibrator.vibrate(pattern, -1)
+            VibrationEffect.createWaveform(pattern, -1)
         }
+        vibrator.vibrate(effect)
     }
 }

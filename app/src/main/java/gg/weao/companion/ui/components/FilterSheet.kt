@@ -27,7 +27,7 @@ import androidx.compose.material.icons.rounded.Devices
 import androidx.compose.material.icons.rounded.LocalOffer
 import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material.icons.rounded.Shield
-import androidx.compose.material.icons.rounded.Sort
+import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material.icons.rounded.Star
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
@@ -257,7 +257,7 @@ fun FilterSheet(
                 }
 
                 FilterSection(
-                    icon = Icons.Rounded.Sort,
+                    icon = Icons.AutoMirrored.Rounded.Sort,
                     title = stringResource(R.string.filter_sort)
                 ) {
                     SortMode.entries.forEach { sort ->

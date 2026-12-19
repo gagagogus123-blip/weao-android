@@ -5,7 +5,7 @@ import androidx.compose.animation.core.InfiniteTransition
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.State
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.remember
 
 /**
@@ -21,7 +21,7 @@ fun InfiniteTransition.motionAwareFloat(
     label: String
 ): State<Float> {
     if (LocalReduceMotion.current) {
-        return remember { mutableStateOf(initialValue) }
+        return remember(initialValue) { mutableFloatStateOf(initialValue) }
     }
     return animateFloat(initialValue, targetValue, animationSpec, label)
 }

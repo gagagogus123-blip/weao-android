@@ -57,7 +57,7 @@
     <string name="compare_none">Aucun</string>
     <string name="recommendation_short">Choix</string>
     <string name="recommendation_title">Recommandation</string>
-    <string name="recommendation_explain">100 % est le meilleur choix de sa catégorie. Le pourcentage indique la proximité ; la couleur reflète la qualité absolue : fraîcheur, détection, accès gratuit, système de clés et fonctionnalités.</string>
+    <string name="recommendation_explain" formatted="false">100 % est le meilleur choix de sa catégorie. Le pourcentage indique la proximité ; la couleur reflète la qualité absolue : fraîcheur, détection, accès gratuit, système de clés et fonctionnalités.</string>
     <string name="recommendation_excellent">Excellent choix</string>
     <string name="recommendation_good">Bon choix</string>
     <string name="recommendation_average">Choix moyen</string>
@@ -344,7 +344,7 @@
     <string name="factor_certified">Certifié</string>
     <string name="factor_not_certified">Non certifié</string>
     <string name="compare_with_competitor_value">%1$s · %2$d%%</string>
-    <string name="compare_recommendation_note">Les pourcentages sont calculés dans une catégorie : 100 % est le meilleur choix pour sa plateforme et son type. La couleur reflète la qualité absolue.</string>
+    <string name="compare_recommendation_note" formatted="false">Les pourcentages sont calculés dans une catégorie : 100 % est le meilleur choix pour sa plateforme et son type. La couleur reflète la qualité absolue.</string>
     <string name="share">Partager</string>
     <string name="badge_unc">UNC</string>
     <string name="feature_unc">UNC</string>
@@ -511,7 +511,7 @@
     <string name="log_1_8_7_tagline">Options gratuites en haut</string>
     <string name="log_1_8_7_body" formatted="false">Real, Velocity, Madium, Athena et Volcano au-dessus des options payantes\nAccès gratuit 13 % et sans clé 6 % dans le score\nMacSploit reste l’idéal de qualité\nLe tri « Recommandé » privilégie davantage la valeur</string>
     <string name="log_1_8_6_tagline">Pourcentages relatifs à la catégorie</string>
-    <string name="log_1_8_6_body">L’idéal global est MacSploit\n100 % pour le leader de sa plateforme et de son type\n« Idéal » uniquement pour les options à jour et non détectées\nLa couleur montre la qualité absolue</string>
+    <string name="log_1_8_6_body" formatted="false">L’idéal global est MacSploit\n100 % pour le leader de sa plateforme et de son type\n« Idéal » uniquement pour les options à jour et non détectées\nLa couleur montre la qualité absolue</string>
     <string name="log_1_8_5_tagline">Pourcentage de choix</string>
     <string name="log_1_8_5_body">Barre « Choix : N % » sous chaque executor\nUNC/sUNC, fraîcheur, détection, prix et clé\nTri « Recommandé » par score\nCarte de recommandation dans les détails et la comparaison</string>
     <string name="log_1_8_4_tagline">Comparaison et bulle de savon</string>
@@ -580,6 +580,8 @@
     <string name="text_size_large">Grand</string>
     <string name="reduce_motion_title">Réduire les animations</string>
     <string name="reduce_motion_subtitle">Désactive la lueur de fond, les pulsations et les transitions fluides pour une interface plus calme</string>
+    <string name="log_1_10_26_tagline">Bugs corrigés</string>
+    <string name="log_1_10_26_body">La vérification des mises à jour après le redémarrage a été corrigée. Les données restent disponibles hors ligne si la réponse du serveur est invalide.</string>
     <string name="log_1_10_25_tagline">Moins de vérifications inutiles</string>
     <string name="log_1_10_25_body">L’app se souvient de la dernière fois qu’elle a cherché une nouvelle version\nComme ça, elle ne vérifie pas trop souvent à chaque ouverture\nMoins d’utilisation d’internet en plus</string>
     <string name="log_1_10_24_tagline">Économise internet quand fermée</string>

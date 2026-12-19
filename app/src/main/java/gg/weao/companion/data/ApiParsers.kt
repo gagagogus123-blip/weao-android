@@ -9,7 +9,10 @@ object ApiParsers {
         val array = JSONArray(raw)
         val result = ArrayList<Exploit>(array.length())
         for (index in 0 until array.length()) {
-            val item = array.optJSONObject(index) ?: continue
+            val item = array.getJSONObject(index)
+            require(!item.text("_id").isNullOrBlank() && !item.text("title").isNullOrBlank()) {
+                "Missing catalog item ID or title"
+            }
             val exploit = parseExploit(item)
             if (!exploit.hidden) result += exploit
         }
@@ -87,6 +90,7 @@ object ApiParsers {
                 timestamp = timestamp
             )
         }
+        require(entries.isNotEmpty()) { "No platform versions in response" }
         return RobloxVersions(entries)
     }
 

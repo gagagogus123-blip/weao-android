@@ -57,7 +57,7 @@
     <string name="compare_none">Немає</string>
     <string name="recommendation_short">Вибір</string>
     <string name="recommendation_title">Рекомендація</string>
-    <string name="recommendation_explain">100% — найкращий варіант у своїй категорії. Відсоток показує близькість, а колір — абсолютну якість: свіжість, виявлення, безкоштовність, систему ключів і можливості.</string>
+    <string name="recommendation_explain" formatted="false">100% — найкращий варіант у своїй категорії. Відсоток показує близькість, а колір — абсолютну якість: свіжість, виявлення, безкоштовність, систему ключів і можливості.</string>
     <string name="recommendation_excellent">Чудовий вибір</string>
     <string name="recommendation_good">Хороший вибір</string>
     <string name="recommendation_average">Середній вибір</string>
@@ -344,7 +344,7 @@
     <string name="factor_certified">Сертифіковано</string>
     <string name="factor_not_certified">Не сертифіковано</string>
     <string name="compare_with_competitor_value">%1$s · %2$d%%</string>
-    <string name="compare_recommendation_note">Відсотки рахуються в межах категорії: 100% — найкращий вибір для платформи й типу. Колір показує абсолютну якість.</string>
+    <string name="compare_recommendation_note" formatted="false">Відсотки рахуються в межах категорії: 100% — найкращий вибір для платформи й типу. Колір показує абсолютну якість.</string>
     <string name="share">Поділитися</string>
     <string name="badge_unc">UNC</string>
     <string name="feature_unc">UNC</string>
@@ -511,7 +511,7 @@
     <string name="log_1_8_7_tagline">Безкоштовні варіанти зверху</string>
     <string name="log_1_8_7_body" formatted="false">Real, Velocity, Madium, Athena і Volcano над платними\nБезкоштовний доступ 13% і без ключа 6% в оцінці\nMacSploit лишається ідеалом якості\nСортування «Рекомендовані» більше орієнтоване на цінність</string>
     <string name="log_1_8_6_tagline">Відсотки відносно категорії</string>
-    <string name="log_1_8_6_body">Загальний ідеал — MacSploit\n100% для лідера своєї платформи й типу\n«Ідеал» лише для оновлених і невиявлених\nКолір показує абсолютну якість</string>
+    <string name="log_1_8_6_body" formatted="false">Загальний ідеал — MacSploit\n100% для лідера своєї платформи й типу\n«Ідеал» лише для оновлених і невиявлених\nКолір показує абсолютну якість</string>
     <string name="log_1_8_5_tagline">Відсоток вибору</string>
     <string name="log_1_8_5_body">Смуга «Вибір: N%» під кожним executor\nUNC/sUNC, свіжість, виявлення, ціна й ключ\nСортування «Рекомендовані» за оцінкою\nКартка рекомендації в деталях і порівнянні</string>
     <string name="log_1_8_4_tagline">Порівняння й мильна бульбашка</string>
@@ -580,6 +580,8 @@
     <string name="text_size_large">Великий</string>
     <string name="reduce_motion_title">Зменшити анімації</string>
     <string name="reduce_motion_subtitle">Вимикає фонове сяйво, пульсації та плавні переходи для спокійнішого інтерфейсу</string>
+    <string name="log_1_10_26_tagline">Виправлено помилки</string>
+    <string name="log_1_10_26_body">Виправлено перевірку оновлень після перезапуску. У разі некоректної відповіді сервера дані залишаються доступними офлайн.</string>
     <string name="log_1_10_25_tagline">Менше зайвих перевірок</string>
     <string name="log_1_10_25_body">Застосунок запам’ятовує, коли востаннє перевіряв оновлення\nТому він не перевіряє занадто часто при кожному запуску\nТак менше зайвих запитів в інтернет</string>
     <string name="log_1_10_24_tagline">Не витрачає інтернет, коли закрите</string>

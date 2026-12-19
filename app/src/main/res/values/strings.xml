@@ -110,7 +110,7 @@
     <string name="recommendation_ideal">Ideal pick</string>
     <string name="recommendation_best">Best in category</string>
     <string name="recommendation_title">Recommendation</string>
-    <string name="recommendation_explain">100% is the best pick in its category. The percentage shows how close it is; the color shows absolute quality: freshness, detection, free access, key system and features.</string>
+    <string name="recommendation_explain" formatted="false">100% is the best pick in its category. The percentage shows how close it is; the color shows absolute quality: freshness, detection, free access, key system and features.</string>
     <string name="recommendation_excellent">Excellent pick</string>
     <string name="recommendation_good">Good pick</string>
     <string name="recommendation_average">Average choice</string>
@@ -144,7 +144,7 @@
     <string name="note_delete">Delete</string>
     <string name="note_saved">Note saved</string>
     <string name="note_deleted">Note deleted</string>
-    <string name="compare_recommendation_note">Percentages are computed within a category: 100% is the best pick for its platform and type. Color reflects absolute quality.</string>
+    <string name="compare_recommendation_note" formatted="false">Percentages are computed within a category: 100% is the best pick for its platform and type. Color reflects absolute quality.</string>
     <string name="compare_more">Compare exploits</string>
     <string name="compare_more_subtitle">Put two exploits side by side</string>
     <string name="launch_tagline">Roblox exploit status tracker</string>
@@ -512,7 +512,7 @@
     <string name="log_1_8_7_tagline">Free picks on top</string>
     <string name="log_1_8_7_body" formatted="false">Real, Velocity, Madium, Athena and Volcano above paid picks\nFree access 13% and no key 6% in the score\nMacSploit remains the quality ideal\n“Recommended” sorting got more value-oriented</string>
     <string name="log_1_8_6_tagline">Category-relative percentages</string>
-    <string name="log_1_8_6_body">The overall ideal is MacSploit\n100% for the leader of its platform and type\n“Ideal” only for updated and undetected picks\nColor shows absolute quality</string>
+    <string name="log_1_8_6_body" formatted="false">The overall ideal is MacSploit\n100% for the leader of its platform and type\n“Ideal” only for updated and undetected picks\nColor shows absolute quality</string>
     <string name="log_1_8_5_tagline">Pick percentage</string>
     <string name="log_1_8_5_body">“Pick: N%” bar under every executor\nUNC/sUNC, freshness, detection, price and key\n“Recommended” sorting by score\nRecommendation card in details and comparison</string>
     <string name="log_1_8_4_tagline">Comparison and soap bubble</string>
@@ -581,6 +581,8 @@
     <string name="text_size_large">Large</string>
     <string name="reduce_motion_title">Reduce motion</string>
     <string name="reduce_motion_subtitle">Turn off background glow, pulses and smooth transitions for a calmer interface</string>
+    <string name="log_1_10_26_tagline">Bug fixes</string>
+    <string name="log_1_10_26_body">Fixed update checks after restarting the app. Offline data is preserved if the server returns an invalid response.</string>
     <string name="log_1_10_25_tagline">Fewer unnecessary checks</string>
     <string name="log_1_10_25_body">The app remembers when it last checked for a new version\nSo it does not check too often every time you open it\nLess extra internet use</string>
     <string name="log_1_10_24_tagline">Saves internet when closed</string>

@@ -40,8 +40,7 @@ class WeaoApi(private val context: Context) {
 
     suspend fun fetchExploits(): List<Exploit> = withContext(Dispatchers.IO) {
         val raw = get("/api/status/exploits")
-        CacheStore.write(context, "exploits", raw)
-        ApiParsers.exploits(raw)
+        CacheStore.parseAndCache(context, "exploits", raw, ApiParsers::exploits)
     }
 
     suspend fun cachedExploits(): Cached<List<Exploit>>? = withContext(Dispatchers.IO) {
@@ -51,8 +50,7 @@ class WeaoApi(private val context: Context) {
 
     suspend fun fetchVersions(kind: VersionKind): RobloxVersions = withContext(Dispatchers.IO) {
         val raw = get("/api/versions/${kind.path}")
-        CacheStore.write(context, "versions_${kind.path}", raw)
-        ApiParsers.versions(raw)
+        CacheStore.parseAndCache(context, "versions_${kind.path}", raw, ApiParsers::versions)
     }
 
     suspend fun cachedVersions(kind: VersionKind): Cached<RobloxVersions>? = withContext(Dispatchers.IO) {
