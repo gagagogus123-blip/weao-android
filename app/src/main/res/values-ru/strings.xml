@@ -1,50 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">WEAO</string>
-    <string name="app_tagline">Трекер статусов эксплойтов Roblox</string>
 
     <string name="whats_new_title">Что нового</string>
-    <string name="whats_new_subtitle">Быстрее, плавнее и персонализированнее.</string>
     <string name="whats_new_badge">НОВОЕ</string>
     <string name="whats_new_continue">Продолжить</string>
-    <string name="whats_new_favorites_title">Избранное и быстрые фильтры</string>
-    <string name="whats_new_favorites_subtitle">Сохраняй эксплойты и фильтруй список одним касанием.</string>
-    <string name="whats_new_search_title">История поиска</string>
-    <string name="whats_new_search_subtitle">Недавние запросы всегда под рукой.</string>
-    <string name="whats_new_motion_title">Больше анимаций</string>
-    <string name="whats_new_motion_subtitle">Плавные карточки, счётчики, свечение и компактный хедер.</string>
-    <string name="whats_new_gallery_title">Зум в галерее</string>
-    <string name="whats_new_gallery_subtitle">Приближай скриншоты жестом или двойным тапом.</string>
-    <string name="whats_new_versions_title">Удобные вкладки версий</string>
-    <string name="whats_new_versions_subtitle">Скользящий индикатор, копирование и ссылки на RDD.</string>
-    <string name="whats_new_themes_title">Темы</string>
-    <string name="whats_new_themes_subtitle">Тёмная, светлая, AMOLED и тёплая подсветка избранного.</string>
-    <string name="whats_new_swipe_title">Свайп-колода</string>
-    <string name="whats_new_swipe_subtitle">Вправо — в избранное, влево — пропуск. Любое действие можно отменить.</string>
-    <string name="whats_new_logos_title">Логотипы всех эксплойтов</string>
-    <string name="whats_new_logos_subtitle">У каждой записи теперь своя скруглённая иконка в обеих темах.</string>
-    <string name="whats_new_keys_title">Гид по ключам</string>
-    <string name="whats_new_keys_subtitle">Отмечай эксплойты с ключами и переходи на официальные страницы.</string>
-    <string name="whats_new_markets_title">Ключи за рубли</string>
-    <string name="whats_new_markets_subtitle">Умный поиск по FunPay, Playerok, Plati, Avito и Юле.</string>
-    <string name="whats_new_recommendation_title">Процент выбора</string>
-    <string name="whats_new_recommendation_subtitle">Лучший в категории — 100%. Бесплатность и отсутствие ключа теперь заметно повышают оценку.</string>
-    <string name="whats_new_breakdown_title">Разбор процента</string>
-    <string name="whats_new_breakdown_subtitle">Видно, сколько дают возможности, свежесть, безопасность, выгода и функции. Плюс цена за день у подписок.</string>
-    <string name="whats_new_notes_title">Заметки и история</string>
-    <string name="whats_new_notes_subtitle">Личные заметки к эксплойтам и быстрый возврат к недавно просмотренным.</string>
-    <string name="whats_new_compare_title">Сравнение эксплойтов</string>
-    <string name="whats_new_compare_subtitle">Два эксплойта рядом: цена за день, UNC, обнаружение и сравнение с лидером в один тап.</string>
-    <string name="whats_new_update_title">Автообновление</string>
-    <string name="whats_new_update_subtitle">Проверка и загрузка новых сборок прямо в приложении.</string>
-    <string name="whats_new_launch_title">Новый экран загрузки</string>
-    <string name="whats_new_launch_subtitle">Анимированный WEAO-сплэш, пока данные синхронизируются.</string>
-    <string name="whats_new_scripts_title">Библиотека скриптов</string>
-    <string name="whats_new_scripts_subtitle">Сохраняй, ищи, редактируй и копируй свои Lua-скрипты.</string>
-    <string name="whats_new_nav_title">Передвижной пузырь</string>
-    <string name="whats_new_nav_subtitle">Тяни пузырь — он пружинит и трясётся как желе.</string>
-    <string name="whats_new_seller_title">SynapseXseller на FunPay</string>
-    <string name="whats_new_seller_subtitle">Автообновляемые лоты с ценами в рублях, поиском и проверкой наличия.</string>
 
     <string name="tab_exploits">Эксплойты</string>
     <string name="tab_versions">Версии</string>
@@ -84,7 +44,6 @@
     <string name="compare_choose_right">Выбери правый эксплойт</string>
     <string name="compare_search_hint">Поиск эксплойтов</string>
     <string name="compare_swap">Поменять местами</string>
-    <string name="compare_open">Открыть</string>
     <string name="compare_open_named">Открыть %1$s</string>
     <string name="compare_hint_title">Сравни два эксплойта</string>
     <string name="compare_hint_text">Выбери два эксплойта — приложение покажет цену, статус обновления, обнаружение, UNC/sUNC, систему ключей и возможности рядом.</string>
@@ -100,15 +59,12 @@
     <string name="compare_no">Нет</string>
     <string name="compare_none">Нет</string>
     <string name="recommendation_short">Выбор</string>
-    <string name="ideal_pick_label">Идеал для %1$s</string>
-    <string name="best_pick_label">Лучший для %1$s</string>
     <string name="ideal_pick_global_label">Идеал среди всех платформ</string>
     <string name="best_pick_global_label">Лучший среди всех платформ</string>
     <string name="ideal_pick_best">Лучший в этой категории</string>
     <string name="recommendation_ideal_short">Идеал</string>
     <string name="recommendation_best_short">Лучший</string>
     <string name="recommendation_ideal">Идеал выбора</string>
-    <string name="recommendation_best">Лучший в категории</string>
     <string name="recommendation_title">Рекомендация</string>
     <string name="recommendation_explain" formatted="false">100% — лучший вариант в своей категории. Процент показывает близость к лидеру, а цвет — абсолютное качество: свежесть, обнаружение, бесплатность, ключ и функции.</string>
     <string name="recommendation_excellent">Отличный выбор</string>
@@ -183,7 +139,6 @@
     <string name="filters">Фильтры</string>
     <string name="filter_sheet_subtitle">Настройте выдачу под себя</string>
     <string name="reset">Сбросить</string>
-    <string name="show_results">Показать результаты</string>
     <string name="filter_platform">Платформа</string>
     <string name="filter_type">Тип</string>
     <string name="filter_price">Цена</string>
@@ -208,7 +163,6 @@
 
     <string name="tracked_count">Отслеживается: %1$d</string>
     <string name="updated_count">Обновлено: %1$d</string>
-    <string name="outdated_count">Не обновлено: %1$d</string>
     <string name="just_now">только что</string>
     <string name="synced_ago">Синхр. %1$s</string>
     <string name="saved_data">Данные из кэша · %1$s</string>
@@ -246,18 +200,15 @@
     <string name="section_android_script">Android — скриптовые эксплойты</string>
     <string name="section_ios_script">iOS — скриптовые эксплойты</string>
     <string name="section_windows_external">Windows — внешние эксплойты</string>
-    <string name="section_count">%1$d</string>
 
     <string name="badge_updated">Обновлён</string>
     <string name="badge_outdated">Не обновлён</string>
     <string name="badge_free">Бесплатно</string>
     <string name="badge_unc">UNC</string>
-    <string name="badge_no_unc">Без UNC</string>
     <string name="badge_sunc">sUNC %1$d%%</string>
     <string name="badge_key">Ключ</string>
     <string name="badge_detected">Обнаружен</string>
     <string name="badge_undetected">Не обнаружен</string>
-    <string name="badge_beta">BETA</string>
     <string name="last_updated_short">Обновлено: %1$s</string>
 
     <string name="notice_title">Внимание</string>
@@ -278,12 +229,10 @@
     <string name="label_last_update">Последнее обновление</string>
     <string name="label_roblox_version">Версия Roblox</string>
     <string name="label_price">Цена</string>
-    <string name="label_detection">Обнаружение</string>
     <string name="type_script">Скриптовый</string>
     <string name="type_external">Внешний</string>
     <string name="detected">Обнаружен</string>
     <string name="undetected">Не обнаружен</string>
-    <string name="detection_unknown">Неизвестно</string>
     <string name="scores">Совместимость</string>
     <string name="unc_title">Оценка UNC</string>
     <string name="sunc_title">Оценка sUNC</string>
@@ -345,8 +294,7 @@
     <string name="funpay_seller_checking_sub">Загружаем страницу продавца на FunPay</string>
     <string name="funpay_seller_failed">Не удалось проверить наличие</string>
     <string name="funpay_seller_failed_sub">Откроем профиль продавца. Проверку можно повторить.</string>
-    <string name="funpay_seller_stale">Не удалось обновить</string>
-    <string name="funpay_seller_stale_sub">Прошлая проверка: %1$d лотов. Сейчас открываем профиль.</string>
+    <string name="funpay_seller_stale_sub">Лотов при прошлой проверке: %1$d. Сейчас открываем профиль.</string>
     <string name="funpay_seller_in_stock">Лотов в наличии: %1$d</string>
     <string name="funpay_seller_checked">Проверено: %1$s</string>
     <string name="funpay_seller_refresh">Обновить наличие</string>
@@ -365,9 +313,6 @@
     <string name="funpay_seller_card_subtitle">Ключи за рубли · 4.7 ★ · 14 тыс.+ отзывов</string>
     <string name="funpay_seller_card_lots">Лоты и наличие</string>
     <string name="funpay_seller_card_profile">Профиль</string>
-    <string name="funpay_seller_card_match">Лотов для %2$s: %1$d</string>
-    <string name="funpay_seller_card_no_match">Для %1$s лотов нет</string>
-    <string name="funpay_seller_card_all_count">Ключевых лотов: %1$d</string>
     <string name="funpay_seller_card_hint">Цены в ₽ · авто-проверка наличия</string>
     <string name="funpay_seller_price_unknown">Цена на FunPay</string>
     <string name="funpay_seller_empty_title">Подходящих лотов нет</string>
@@ -391,7 +336,6 @@
     <string name="supports_current">Поддерживает актуальную версию Roblox</string>
     <string name="uses_older">Использует устаревшую версию Roblox</string>
     <string name="roblox_current">Актуальная версия: %1$s</string>
-    <string name="version_label_short">v%1$s</string>
     <string name="exploit_not_found">Эксплойт не найден</string>
 
     <string name="versions_title">Версии Roblox</string>
@@ -420,7 +364,6 @@
     <string name="ui_mode_full_title">Полный режим</string>
     <string name="ui_mode_full_sub">Показать сравнение, свайпы, ключи, заметки, темы и все детали.</string>
     <string name="ui_mode_full_on_sub">Все разделы и инструменты включены. Выключите, чтобы оставить только главное.</string>
-    <string name="ui_mode_simple_sub">Оставить только главное. Полный режим можно включить в любой момент.</string>
     <string name="appearance">Оформление</string>
     <string name="discover">Обзор</string>
     <string name="random_exploit">Случайный эксплойт</string>
@@ -429,8 +372,6 @@
     <string name="swipe_deck_subtitle">Листай эксплойты свайпами и собирай избранное</string>
     <string name="swipe_title">Свайп-колода</string>
     <string name="swipe_remaining">Осталось: %1$d</string>
-    <string name="swipe_hint">Вправо — в избранное · влево — пропустить</string>
-    <string name="swipe_tap_details">Нажми на карточку, чтобы открыть детали</string>
     <string name="swipe_details">Детали</string>
     <string name="swipe_skip">Пропустить</string>
     <string name="swipe_favorite">В избранное</string>
@@ -462,14 +403,13 @@
     <string name="clear_cache">Очистить кэш</string>
     <string name="cache_cleared">Кэш очищен</string>
     <string name="app_version">Версия %1$s</string>
-    <string name="legal">Приватность и условия</string>
     <string name="made_with">Сделано на Kotlin и Jetpack Compose</string>
     <string name="unofficial">Неофициальный клиент</string>
     <string name="offline">Офлайн</string>
 
     <string name="whats_new_history_title">История обновлений</string>
     <string name="whats_new_history_subtitle">Полный журнал WEAO — от первого релиза до текущей версии.</string>
-    <string name="whats_new_history_summary">%1$d версий · %2$s → %3$s</string>
+    <string name="whats_new_history_summary">Версий: %1$d · %2$s → %3$s</string>
     <string name="whats_new_current_version">Текущая</string>
     <string name="whats_new_history_end">Это вся история WEAO. Спасибо, что пользуетесь!</string>
 
@@ -581,6 +521,8 @@
     <string name="text_size_large">Крупный</string>
     <string name="reduce_motion_title">Уменьшить анимации</string>
     <string name="reduce_motion_subtitle">Отключает фоновое свечение, пульс и плавные переходы для более спокойного интерфейса</string>
+    <string name="log_1_10_27_tagline">Исправлены баги</string>
+    <string name="log_1_10_27_body">Улучшили совместимость и поправили подписи счётчиков.</string>
     <string name="log_1_10_26_tagline">Исправлены баги</string>
     <string name="log_1_10_26_body">Исправили проверку обновлений после перезапуска. При некорректном ответе сервера данные остаются доступны офлайн.</string>
     <string name="log_1_10_25_tagline">Меньше лишних проверок</string>

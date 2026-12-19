@@ -94,9 +94,9 @@ private data class KeyMarket(
     val name: String,
     val monogram: String,
     val accent: Color,
-    @StringRes val descriptionRes: Int,
-    @StringRes val paymentsRes: Int,
-    @StringRes val badgeRes: Int,
+    @param:StringRes val descriptionRes: Int,
+    @param:StringRes val paymentsRes: Int,
+    @param:StringRes val badgeRes: Int,
     val browseUrl: String,
     val directSearch: ((String) -> String)? = null,
     val copyBeforeOpen: Boolean = false
@@ -170,6 +170,7 @@ fun KeyMarketsScreen(
     snackbarHostState: SnackbarHostState
 ) {
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val scope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
     val linkError = stringResource(R.string.open_link_error)
@@ -204,7 +205,7 @@ fun KeyMarketsScreen(
 
     fun copyQuery() {
         copyToClipboard(context, "key_query", term.ifBlank { fallbackQuery })
-        notify(context.getString(R.string.key_markets_copied))
+        notify(resources.getString(R.string.key_markets_copied))
     }
 
     fun openMarket(market: KeyMarket) {

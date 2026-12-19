@@ -1,5 +1,6 @@
 package gg.weao.companion.update
 
+import androidx.core.content.edit
 import android.content.Context
 import android.content.Intent
 import gg.weao.companion.MainActivity
@@ -18,7 +19,7 @@ object UpdateRelauncher {
         val prefs = context.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
         val now = System.currentTimeMillis()
         if (now - prefs.getLong(KEY_LAST_LAUNCH, 0L) < 4_000L) return
-        prefs.edit().putLong(KEY_LAST_LAUNCH, now).apply()
+        prefs.edit { putLong(KEY_LAST_LAUNCH, now) }
 
         val intent = Intent(context, MainActivity::class.java).apply {
             addFlags(

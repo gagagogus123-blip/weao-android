@@ -123,6 +123,7 @@ fun MoreScreen(
     snackbarHostState: SnackbarHostState
 ) {
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val scope = rememberCoroutineScope()
     val haptic = LocalHapticFeedback.current
     val linkError = stringResource(R.string.open_link_error)
@@ -170,7 +171,7 @@ fun MoreScreen(
                 modifier = Modifier.padding(top = 4.dp, bottom = 2.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
-                BrandMark(44.dp)
+                BrandMark(size = 44.dp)
                 Spacer(Modifier.width(12.dp))
                 Column {
                     Text(
@@ -876,7 +877,7 @@ fun MoreScreen(
                                 onClearCache()
                                 scope.launch {
                                     snackbarHostState.showSnackbar(
-                                        context.getString(R.string.cache_cleared)
+                                        resources.getString(R.string.cache_cleared)
                                     )
                                 }
                             },

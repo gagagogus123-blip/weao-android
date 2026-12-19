@@ -68,7 +68,7 @@ object UpdateChecker {
             .build()
         client.newCall(request).execute().use { response ->
             if (!response.isSuccessful) throw IOException("HTTP ${response.code}")
-            val body = response.body?.string().orEmpty()
+            val body = response.body.string()
             if (body.isBlank()) throw IOException("Empty manifest")
             return parseManifest(body)
         }
@@ -104,7 +104,7 @@ object UpdateChecker {
             .build()
         client.newCall(request).execute().use { response ->
             if (!response.isSuccessful) throw IOException("HTTP ${response.code}")
-            val body = response.body ?: throw IOException("Empty body")
+            val body = response.body
             val total = body.contentLength()
             var copied = 0L
             body.byteStream().use { input ->

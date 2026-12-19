@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_tagline">Roblox exploit durum takipçisi</string>
 
     <string name="tab_exploits">Exploitler</string>
     <string name="tab_versions">Sürümler</string>
@@ -143,7 +142,6 @@
     <string name="active_filters">%1$d etkin</string>
     <string name="tracked_count">%1$d izleniyor</string>
     <string name="updated_count">%1$d güncel</string>
-    <string name="outdated_count">%1$d güncel değil</string>
     <string name="just_now">az önce</string>
     <string name="synced_ago">Eşitlendi %1$s</string>
     <string name="saved_data">Kayıtlı veriler gösteriliyor · %1$s</string>
@@ -168,7 +166,7 @@
     <string name="quick_updated">Güncel</string>
     <string name="quick_undetected">Algılanmayan</string>
     <string name="quick_keys">Anahtarlı</string>
-    <string name="show_results_count">%1$d sonucu göster</string>
+    <string name="show_results_count">Sonuçlar: %1$d</string>
     <string name="recent_searches">Son aramalar</string>
     <string name="clear_history">Temizle</string>
     <string name="section_windows_script">Windows betik exploitleri</string>
@@ -179,12 +177,10 @@
     <string name="badge_updated">Güncel</string>
     <string name="badge_outdated">Güncel değil</string>
     <string name="badge_free">Ücretsiz</string>
-    <string name="badge_no_unc">UNC yok</string>
     <string name="badge_sunc">sUNC %1$d%%</string>
     <string name="badge_key">Anahtar</string>
     <string name="badge_detected">Algılandı</string>
     <string name="badge_undetected">Algılanmadı</string>
-    <string name="badge_beta">BETA</string>
     <string name="last_updated_short">Güncellendi: %1$s</string>
     <string name="notice_title">Dikkat</string>
     <string name="notice_client_mods">İstemci değişikliği yasaklarını atlatan exploitler gecikmeli yasaklamalara yol açabilir.</string>
@@ -203,12 +199,10 @@
     <string name="label_last_update">Son güncelleme</string>
     <string name="label_roblox_version">Roblox sürümü</string>
     <string name="label_price">Fiyat</string>
-    <string name="label_detection">Algılama</string>
     <string name="type_script">Betik yürütücü</string>
     <string name="type_external">Harici</string>
     <string name="detected">Algılandı</string>
     <string name="undetected">Algılanmadı</string>
-    <string name="detection_unknown">Bilinmiyor</string>
     <string name="scores">Uyumluluk</string>
     <string name="unc_title">UNC puanı</string>
     <string name="sunc_title">sUNC puanı</string>
@@ -247,7 +241,6 @@
     <string name="supports_current">Geçerli Roblox sürümünü destekliyor</string>
     <string name="uses_older">Daha eski bir Roblox sürümü kullanıyor</string>
     <string name="roblox_current">Roblox şu anda: %1$s</string>
-    <string name="version_label_short">v%1$s</string>
     <string name="exploit_not_found">Exploit bulunamadı</string>
 
     <string name="versions_title">Roblox sürümleri</string>
@@ -275,7 +268,6 @@
     <string name="ui_mode_full_title">Tam mod</string>
     <string name="ui_mode_full_sub">Karşılaştırma, kaydırma destesi, anahtarlar, notlar, temalar ve tüm ayrıntıları göster.</string>
     <string name="ui_mode_full_on_sub">Tüm bölümler ve araçlar açık. Yalnızca temel öğeleri tutmak için kapat.</string>
-    <string name="ui_mode_simple_sub">Yalnızca temel öğeleri tut. Tam modu istediğin zaman açabilirsin.</string>
     <string name="appearance">Görünüm</string>
     <string name="discover">Keşfet</string>
     <string name="random_exploit">Rastgele exploit</string>
@@ -284,8 +276,6 @@
     <string name="swipe_deck_subtitle">Exploitler arasında kaydır ve favorilerini oluştur</string>
     <string name="swipe_title">Kaydırma destesi</string>
     <string name="swipe_remaining">Kalan: %1$d</string>
-    <string name="swipe_hint">Favori için sağa · atlamak için sola kaydır</string>
-    <string name="swipe_tap_details">Ayrıntılar için karta dokun</string>
     <string name="swipe_details">Ayrıntılar</string>
     <string name="swipe_skip">Atla</string>
     <string name="swipe_favorite">Favori</string>
@@ -309,17 +299,15 @@
     <string name="clear_cache">Önbelleği temizle</string>
     <string name="cache_cleared">Önbellek temizlendi</string>
     <string name="app_version">Sürüm %1$s</string>
-    <string name="legal">Gizlilik ve koşullar</string>
     <string name="made_with">Kotlin ve Jetpack Compose ile yapıldı</string>
     <string name="unofficial">Resmî olmayan istemci</string>
     <string name="offline">Çevrimdışı</string>
 
     <string name="whats_new_title">Yenilikler</string>
-    <string name="whats_new_subtitle">Daha hızlı, daha akıcı, daha kişisel.</string>
     <string name="whats_new_continue">Devam</string>
     <string name="whats_new_history_title">Güncelleme geçmişi</string>
     <string name="whats_new_history_subtitle">İlk sürümden güncel sürüme kadar tüm WEAO günlüğü.</string>
-    <string name="whats_new_history_summary">%1$d sürüm · %2$s → %3$s</string>
+    <string name="whats_new_history_summary">Sürümler: %1$d · %2$s → %3$s</string>
     <string name="whats_new_current_version">Güncel</string>
     <string name="whats_new_history_end">Tüm WEAO geçmişi bu kadar. Kullandığın için teşekkürler!</string>
     <string name="log_1_10_5_tagline">Sekiz arayüz dili</string>
@@ -327,12 +315,9 @@
     <string name="recommendation_ideal_short">İdeal</string>
     <string name="recommendation_best_short">En iyi</string>
     <string name="ideal_pick_best">Kategorinin en iyisi</string>
-    <string name="ideal_pick_label">%1$s için ideal</string>
-    <string name="best_pick_label">%1$s için en iyi</string>
     <string name="ideal_pick_global_label">Tüm platformlarda ideal</string>
     <string name="best_pick_global_label">Tüm platformlarda en iyi</string>
     <string name="recommendation_ideal">İdeal seçim</string>
-    <string name="recommendation_best">Kategorinin en iyisi</string>
     <string name="recommendation_breakdown_title">Puan dökümü</string>
     <string name="recommendation_breakdown_note">Maksimum 100. Kırmızı, örneğin eski bir sürüm için ceza puanlarını gösterir.</string>
     <string name="factor_updated">Güncel</string>
@@ -367,47 +352,6 @@
 
     <string name="app_name">WEAO</string>
     <string name="whats_new_badge">YENİ</string>
-    <string name="whats_new_favorites_title">Favoriler ve hızlı filtreler</string>
-    <string name="whats_new_favorites_subtitle">Exploitleri sabitleyin ve listeyi tek dokunuşla filtreleyin.</string>
-    <string name="whats_new_search_title">Arama geçmişi</string>
-    <string name="whats_new_search_subtitle">Son aramalarınız her zaman bir dokunuş uzağınızda.</string>
-    <string name="whats_new_motion_title">Daha fazla hareket</string>
-    <string name="whats_new_motion_subtitle">Akıcı kartlar, sayaçlar, parıltı ve kompakt başlık.</string>
-    <string name="whats_new_gallery_title">Yakınlaştırılabilir ekran görüntüleri</string>
-    <string name="whats_new_gallery_subtitle">Her ayrıntıyı incelemek için iki parmakla yakınlaştırın veya çift dokunun.</string>
-    <string name="whats_new_versions_title">Daha akıllı sürüm sekmeleri</string>
-    <string name="whats_new_versions_subtitle">Kaydırmalı sekmeler, anında kopyalama geri bildirimi ve RDD bağlantıları.</string>
-    <string name="whats_new_themes_title">İşlenmiş temalar</string>
-    <string name="whats_new_themes_subtitle">Koyu, açık, AMOLED ve daha sıcak favori vurgusu.</string>
-    <string name="whats_new_swipe_title">Kaydırmalı deste</string>
-    <string name="whats_new_swipe_subtitle">Favorilere eklemek için sağa, atlamak için sola kaydırın; her hareketi geri alın.</string>
-    <string name="whats_new_logos_title">Her yerde marka logoları</string>
-    <string name="whats_new_logos_subtitle">Her exploitin artık iki temada da kendi yuvarlak simgesi var.</string>
-    <string name="whats_new_keys_title">Anahtar sistemi rehberi</string>
-    <string name="whats_new_keys_subtitle">Anahtar gerektiren exploitleri bulun ve doğrudan resmi anahtar sayfalarına gidin.</string>
-    <string name="whats_new_markets_title">Rubleyle anahtarlar</string>
-    <string name="whats_new_markets_subtitle">FunPay, Playerok, Plati, Avito ve Youla genelinde akıllı arama.</string>
-    <string name="whats_new_recommendation_title">Seçim yüzdesi</string>
-    <string name="whats_new_recommendation_subtitle">Bir kategorideki en iyi seçim %100 alır. Ücretsiz erişim ve anahtarsızlık artık çok daha önemli.</string>
-    <string name="whats_new_breakdown_title">Puan dökümü</string>
-    <string name="whats_new_breakdown_subtitle">Yetenek, güncellik, güvenlik, değer ve özelliklerin nasıl toplandığını görün. Abonelikler ayrıca günlük fiyat gösterir.</string>
-    <string name="whats_new_notes_title">Notlar ve geçmiş</string>
-    <string name="whats_new_notes_subtitle">Exploitler hakkında kişisel notlar ve son görüntülenenlere hızlı erişim.</string>
-    <string name="whats_new_compare_title">Exploitleri karşılaştır</string>
-    <string name="whats_new_compare_subtitle">İki exploit yan yana: günlük fiyat, UNC, algılama ve liderle tek dokunuşla karşılaştırma.</string>
-    <string name="whats_new_update_title">Otomatik güncellemeler</string>
-    <string name="whats_new_update_subtitle">Yeni sürümleri uygulamada kontrol edin ve indirin; tek dokunuşla yükleyin.</string>
-    <string name="whats_new_launch_title">Yeni açılış ekranı</string>
-    <string name="whats_new_launch_subtitle">Veriler eşitlenirken animasyonlu WEAO açılış ekranı.</string>
-    <string name="whats_new_scripts_title">Script kütüphanesi</string>
-    <string name="whats_new_scripts_subtitle">Lua parçalarınızı kaydedin, arayın, düzenleyin ve kopyalayın.</string>
-    <string name="whats_new_nav_title">Taşınabilir sekme balonu</string>
-    <string name="whats_new_nav_subtitle">Balonu sürükleyin — jöle gibi yaylanıp sallanır.</string>
-    <string name="whats_new_seller_title">FunPay\'de SynapseXseller</string>
-    <string name="whats_new_seller_subtitle">RUB fiyatlı, otomatik güncellenen anahtar lotları, arama ve stok kontrolü.</string>
-    <string name="compare_open">Aç</string>
-    <string name="show_results">Sonuçları göster</string>
-    <string name="section_count">%1$d</string>
     <string name="key_markets_search_hint">Exploit adı</string>
     <string name="key_markets_suggestions_keys">Anahtar sistemli exploitler</string>
     <string name="key_markets_suggestions_matches">Eşleşmeler</string>
@@ -444,9 +388,8 @@
     <string name="funpay_seller_checking_sub">FunPay\'de satıcı sayfası yükleniyor</string>
     <string name="funpay_seller_failed">Kullanılabilirlik kontrol edilemedi</string>
     <string name="funpay_seller_failed_sub">Satıcı profili açılacak. Kontrolü yeniden deneyebilirsiniz.</string>
-    <string name="funpay_seller_stale">Güncelleme başarısız</string>
-    <string name="funpay_seller_stale_sub">Son kontrol: %1$d lot. Profil açılıyor.</string>
-    <string name="funpay_seller_in_stock">Stokta: %1$d lot</string>
+    <string name="funpay_seller_stale_sub">Son kontroldeki ilanlar: %1$d. Profil açılıyor.</string>
+    <string name="funpay_seller_in_stock">Stoktaki ilanlar: %1$d</string>
     <string name="funpay_seller_checked">Kontrol edildi: %1$s</string>
     <string name="funpay_seller_refresh">Kullanılabilirliği yenile</string>
     <string name="funpay_seller_lot_stock">Stokta · %1$d adet</string>
@@ -464,9 +407,6 @@
     <string name="funpay_seller_card_subtitle">Rubleyle anahtarlar · 4,7 ★ · 14 bin+ yorum</string>
     <string name="funpay_seller_card_lots">Lotlar ve kullanılabilirlik</string>
     <string name="funpay_seller_card_profile">Profil</string>
-    <string name="funpay_seller_card_match">%2$s için %1$d lot</string>
-    <string name="funpay_seller_card_no_match">%1$s için lot yok</string>
-    <string name="funpay_seller_card_all_count">Anahtar lotları: %1$d</string>
     <string name="funpay_seller_card_hint">RUB fiyatları · otomatik stok kontrolü</string>
     <string name="funpay_seller_price_unknown">FunPay\'de fiyat</string>
     <string name="funpay_seller_empty_title">Eşleşen lot yok</string>
@@ -580,6 +520,8 @@
     <string name="text_size_large">Büyük</string>
     <string name="reduce_motion_title">Hareketi azalt</string>
     <string name="reduce_motion_subtitle">Daha sakin bir arayüz için arka plan parıltısını, nabızları ve yumuşak geçişleri kapatır</string>
+    <string name="log_1_10_27_tagline">Hatalar giderildi</string>
+    <string name="log_1_10_27_body">Uyumluluk ve sayaçlar iyileştirildi.</string>
     <string name="log_1_10_26_tagline">Hatalar giderildi</string>
     <string name="log_1_10_26_body">Yeniden başlatma sonrası güncelleme denetimi düzeltildi. Sunucu geçersiz yanıt verirse veriler çevrimdışı kullanılabilir.</string>
     <string name="log_1_10_25_tagline">Daha az gereksiz kontrol</string>

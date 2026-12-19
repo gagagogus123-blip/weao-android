@@ -1,5 +1,6 @@
 ﻿package gg.weao.companion
 
+import androidx.core.content.edit
 import android.app.Application
 import android.content.Context
 import androidx.appcompat.app.AppCompatDelegate
@@ -447,7 +448,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val updated = _favorites.value.toMutableSet()
         if (!updated.add(id)) updated.remove(id)
         _favorites.value = updated
-        prefs.edit().putStringSet(KEY_FAVORITES, updated).apply()
+        prefs.edit { putStringSet(KEY_FAVORITES, updated) }
     }
 
     fun setExploitNote(id: String, rawNote: String) {
@@ -461,7 +462,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setAutoUpdate(enabled: Boolean) {
         _autoUpdate.value = enabled
-        prefs.edit().putBoolean(KEY_AUTO_UPDATE, enabled).apply()
+        prefs.edit { putBoolean(KEY_AUTO_UPDATE, enabled) }
         if (enabled) {
             checkForUpdates(force = false, showSheet = false)
         }
@@ -493,10 +494,10 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 val info = UpdateChecker.fetchUpdateInfo()
                 val available = info.versionCode > BuildConfig.VERSION_CODE
                 lastUpdateCheck = System.currentTimeMillis()
-                prefs.edit()
-                    .putLong(KEY_LAST_UPDATE_CHECK, lastUpdateCheck)
-                    .putString(KEY_PENDING_UPDATE, if (available) info.toJson() else null)
-                    .apply()
+                prefs.edit {
+                    putLong(KEY_LAST_UPDATE_CHECK, lastUpdateCheck)
+                    putString(KEY_PENDING_UPDATE, if (available) info.toJson() else null)
+                }
                 if (available) {
                     _updateState.value = UpdateUiState(
                         isChecking = false,
@@ -632,12 +633,12 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             it.equals(query, ignoreCase = true)
         }).take(MAX_RECENT_SEARCHES)
         _recentSearches.value = updated
-        prefs.edit().putString(KEY_RECENT_SEARCHES, updated.joinToString(SEARCH_SEPARATOR)).apply()
+        prefs.edit { putString(KEY_RECENT_SEARCHES, updated.joinToString(SEARCH_SEPARATOR)) }
     }
 
     fun clearRecentSearches() {
         _recentSearches.value = emptyList()
-        prefs.edit().remove(KEY_RECENT_SEARCHES).apply()
+        prefs.edit { remove(KEY_RECENT_SEARCHES) }
     }
 
     fun markViewed(id: String) {
@@ -645,18 +646,18 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         val updated = (listOf(id) + _recentlyViewed.value.filterNot { it == id })
             .take(MAX_RECENTLY_VIEWED)
         _recentlyViewed.value = updated
-        prefs.edit()
-            .putString(KEY_RECENTLY_VIEWED, updated.joinToString(SEARCH_SEPARATOR))
-            .apply()
+        prefs.edit {
+            putString(KEY_RECENTLY_VIEWED, updated.joinToString(SEARCH_SEPARATOR))
+        }
     }
 
     fun clearRecentlyViewed() {
         _recentlyViewed.value = emptyList()
-        prefs.edit().remove(KEY_RECENTLY_VIEWED).apply()
+        prefs.edit { remove(KEY_RECENTLY_VIEWED) }
     }
 
     fun dismissWhatsNew() {
-        prefs.edit().putInt(KEY_LAST_SEEN_VERSION, BuildConfig.VERSION_CODE).apply()
+        prefs.edit { putInt(KEY_LAST_SEEN_VERSION, BuildConfig.VERSION_CODE) }
         _showWhatsNew.value = false
     }
 
@@ -677,19 +678,19 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setTheme(theme: AppTheme) {
         _theme.value = theme
-        prefs.edit().putString(KEY_THEME, theme.key).apply()
+        prefs.edit { putString(KEY_THEME, theme.key) }
     }
 
     fun setAccent(accent: AppAccent) {
         _accent.value = accent
-        prefs.edit().putString(KEY_ACCENT, accent.key).apply()
+        prefs.edit { putString(KEY_ACCENT, accent.key) }
     }
 
     fun setAppLanguage(language: AppLanguage) {
         val selected = AppLanguage.fromTag(language.tag)
         if (selected == _appLanguage.value) return
         _appLanguage.value = selected
-        prefs.edit().putString(KEY_APP_LANGUAGE, selected.tag).apply()
+        prefs.edit { putString(KEY_APP_LANGUAGE, selected.tag) }
         val locales = if (selected.isSystem) {
             LocaleListCompat.getEmptyLocaleList()
         } else {
@@ -700,17 +701,17 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun setTextSize(textSize: AppTextSize) {
         _textSize.value = textSize
-        prefs.edit().putString(KEY_TEXT_SIZE, textSize.key).apply()
+        prefs.edit { putString(KEY_TEXT_SIZE, textSize.key) }
     }
 
     fun setReduceMotion(enabled: Boolean) {
         _reduceMotion.value = enabled
-        prefs.edit().putBoolean(KEY_REDUCE_MOTION, enabled).apply()
+        prefs.edit { putBoolean(KEY_REDUCE_MOTION, enabled) }
     }
 
     fun setUiMode(mode: UiMode) {
         _uiMode.value = mode
-        prefs.edit().putString(KEY_UI_MODE, mode.name).apply()
+        prefs.edit { putString(KEY_UI_MODE, mode.name) }
     }
 
     fun clearCache() {

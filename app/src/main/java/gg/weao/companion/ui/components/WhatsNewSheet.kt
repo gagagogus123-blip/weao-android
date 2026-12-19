@@ -49,7 +49,8 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -81,6 +82,12 @@ private data class VersionLog(
 )
 
 private val versionLogs = listOf(
+    VersionLog(
+        "1.10.27",
+        R.string.log_1_10_27_tagline,
+        R.string.log_1_10_27_body,
+        Icons.Rounded.AutoAwesome
+    ),
     VersionLog(
         "1.10.26",
         R.string.log_1_10_26_tagline,
@@ -312,7 +319,7 @@ private val versionLogs = listOf(
 
 @Composable
 fun WhatsNewSheet(onDismiss: () -> Unit) {
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded))
     var revealed by remember { mutableStateOf(false) }
     val reduceMotion = LocalReduceMotion.current
     LaunchedEffect(Unit) { revealed = true }
@@ -381,7 +388,7 @@ fun WhatsNewSheet(onDismiss: () -> Unit) {
 private fun HistoryHeader() {
     Column(Modifier.padding(bottom = 16.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            BrandMark(46.dp)
+            BrandMark(size = 46.dp)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(
@@ -683,7 +690,7 @@ private fun HistoryFooter() {
             .padding(top = 4.dp, bottom = 18.dp),
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
-        BrandMark(28.dp)
+        BrandMark(size = 28.dp)
         Spacer(Modifier.height(6.dp))
         Text(
             text = stringResource(R.string.whats_new_history_end),

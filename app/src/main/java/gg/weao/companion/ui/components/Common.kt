@@ -446,7 +446,7 @@ private fun Monogram(title: String, size: Dp) {
 }
 
 @Composable
-fun BrandMark(size: Dp = 40.dp, modifier: Modifier = Modifier) {
+fun BrandMark(modifier: Modifier = Modifier, size: Dp = 40.dp) {
     val light = isLightTheme()
     Box(
         modifier = modifier
@@ -669,10 +669,10 @@ fun ExploitCard(
     exploit: Exploit,
     isFavorite: Boolean,
     bestScore: Int,
+    modifier: Modifier = Modifier,
     simpleMode: Boolean = false,
     onToggleFavorite: () -> Unit,
     onClick: () -> Unit,
-    modifier: Modifier = Modifier
 ) {
     val accent = if (exploit.updateStatus) WEAOGreen else WEAORed
     val rawScore = recommendationScore(exploit)
@@ -872,9 +872,9 @@ fun recommendationLabel(rawScore: Int, isIdeal: Boolean): String = stringResourc
 @Composable
 fun RecommendationBar(
     score: Int,
+    modifier: Modifier = Modifier,
     rawScore: Int = score,
     isIdeal: Boolean = false,
-    modifier: Modifier = Modifier
 ) {
     val color = recommendationColor(rawScore)
     val target = score.coerceIn(0, 100)
@@ -1010,8 +1010,8 @@ fun ScoreBar(
 
 @Composable
 fun InfoCard(
-    title: String? = null,
     modifier: Modifier = Modifier,
+    title: String? = null,
     contentPadding: PaddingValues = PaddingValues(16.dp),
     content: @Composable ColumnScope.() -> Unit
 ) {
@@ -1236,9 +1236,9 @@ fun ClientModsNotice(
 fun EmptyState(
     title: String,
     message: String,
+    modifier: Modifier = Modifier,
     actionLabel: String? = null,
     onAction: (() -> Unit)? = null,
-    modifier: Modifier = Modifier,
     icon: ImageVector? = null
 ) {
     Column(
@@ -1278,7 +1278,7 @@ fun EmptyState(
                     )
                 }
             } else {
-                BrandMark(52.dp)
+                BrandMark(size = 52.dp)
             }
         }
         Spacer(Modifier.height(14.dp))

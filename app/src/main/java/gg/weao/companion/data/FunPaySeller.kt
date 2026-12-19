@@ -236,7 +236,7 @@ object FunPaySeller {
             .build()
         client.newCall(request).execute().use { response ->
             if (!response.isSuccessful) throw IOException("HTTP ${response.code}")
-            val html = response.body?.string().orEmpty()
+            val html = response.body.string()
             val parsed = parseSellerPage(html, knownExploitTitles)
             if (parsed.parsedLots == 0) throw IOException("No lots parsed")
             parsed

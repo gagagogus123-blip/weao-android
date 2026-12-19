@@ -109,6 +109,7 @@ fun VersionsScreen(
     snackbarHostState: SnackbarHostState
 ) {
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val scope = rememberCoroutineScope()
     var tabIndex by rememberSaveable { mutableIntStateOf(0) }
     val tabs = remember { VersionTab.entries }
@@ -146,7 +147,7 @@ fun VersionsScreen(
                     modifier = Modifier.padding(top = 8.dp, bottom = 6.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    BrandMark(40.dp)
+                    BrandMark(size = 40.dp)
                     Spacer(Modifier.width(11.dp))
                     Column(Modifier.weight(1f)) {
                         Text(
@@ -280,7 +281,7 @@ fun VersionsScreen(
                                         copyToClipboard(context, "version", hash)
                                         scope.launch {
                                             snackbarHostState.showSnackbar(
-                                                context.getString(R.string.hash_copied)
+                                                resources.getString(R.string.hash_copied)
                                             )
                                         }
                                     },

@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_tagline">Rastreador de estado de exploits de Roblox</string>
 
     <string name="tab_exploits">Exploits</string>
     <string name="tab_versions">Versiones</string>
@@ -143,7 +142,6 @@
     <string name="active_filters">%1$d activos</string>
     <string name="tracked_count">%1$d rastreados</string>
     <string name="updated_count">%1$d actualizados</string>
-    <string name="outdated_count">%1$d sin actualizar</string>
     <string name="just_now">ahora mismo</string>
     <string name="synced_ago">Sincronizado %1$s</string>
     <string name="saved_data">Mostrando datos guardados · %1$s</string>
@@ -168,7 +166,7 @@
     <string name="quick_updated">Actualizado</string>
     <string name="quick_undetected">No detectado</string>
     <string name="quick_keys">Con clave</string>
-    <string name="show_results_count">Mostrar %1$d resultados</string>
+    <string name="show_results_count">Resultados: %1$d</string>
     <string name="recent_searches">Búsquedas recientes</string>
     <string name="clear_history">Borrar</string>
     <string name="section_windows_script">Exploits de script para Windows</string>
@@ -179,12 +177,10 @@
     <string name="badge_updated">Actualizado</string>
     <string name="badge_outdated">Sin actualizar</string>
     <string name="badge_free">Gratis</string>
-    <string name="badge_no_unc">Sin UNC</string>
     <string name="badge_sunc">sUNC %1$d%%</string>
     <string name="badge_key">Clave</string>
     <string name="badge_detected">Detectado</string>
     <string name="badge_undetected">No detectado</string>
-    <string name="badge_beta">BETA</string>
     <string name="last_updated_short">Actualizado: %1$s</string>
     <string name="notice_title">Atención</string>
     <string name="notice_client_mods">Los exploits que evitan los baneos por modificación del cliente pueden provocar baneos retrasados.</string>
@@ -203,12 +199,10 @@
     <string name="label_last_update">Última actualización</string>
     <string name="label_roblox_version">Versión de Roblox</string>
     <string name="label_price">Precio</string>
-    <string name="label_detection">Detección</string>
     <string name="type_script">Ejecutor de scripts</string>
     <string name="type_external">Externo</string>
     <string name="detected">Detectado</string>
     <string name="undetected">No detectado</string>
-    <string name="detection_unknown">Desconocido</string>
     <string name="scores">Compatibilidad</string>
     <string name="unc_title">Puntuación UNC</string>
     <string name="sunc_title">Puntuación sUNC</string>
@@ -247,7 +241,6 @@
     <string name="supports_current">Compatible con la versión actual de Roblox</string>
     <string name="uses_older">Usa una versión anterior de Roblox</string>
     <string name="roblox_current">Roblox ahora: %1$s</string>
-    <string name="version_label_short">v%1$s</string>
     <string name="exploit_not_found">Exploit no encontrado</string>
 
     <string name="versions_title">Versiones de Roblox</string>
@@ -275,7 +268,6 @@
     <string name="ui_mode_full_title">Modo completo</string>
     <string name="ui_mode_full_sub">Mostrar comparación, mazos, claves, notas, temas y todos los detalles.</string>
     <string name="ui_mode_full_on_sub">Todas las secciones y herramientas están activas. Desactiva para dejar solo lo esencial.</string>
-    <string name="ui_mode_simple_sub">Deja solo lo esencial. Puedes activar el modo completo cuando quieras.</string>
     <string name="appearance">Apariencia</string>
     <string name="discover">Descubrir</string>
     <string name="random_exploit">Exploit aleatorio</string>
@@ -284,8 +276,6 @@
     <string name="swipe_deck_subtitle">Desliza entre exploits y crea tus favoritos</string>
     <string name="swipe_title">Mazo de swipe</string>
     <string name="swipe_remaining">Quedan: %1$d</string>
-    <string name="swipe_hint">Desliza a la derecha para favorito · izquierda para saltar</string>
-    <string name="swipe_tap_details">Toca la tarjeta para ver detalles</string>
     <string name="swipe_details">Detalles</string>
     <string name="swipe_skip">Saltar</string>
     <string name="swipe_favorite">Favorito</string>
@@ -309,17 +299,15 @@
     <string name="clear_cache">Borrar caché</string>
     <string name="cache_cleared">Caché borrada</string>
     <string name="app_version">Versión %1$s</string>
-    <string name="legal">Privacidad y términos</string>
     <string name="made_with">Creado con Kotlin y Jetpack Compose</string>
     <string name="unofficial">Cliente no oficial</string>
     <string name="offline">Sin conexión</string>
 
     <string name="whats_new_title">Novedades</string>
-    <string name="whats_new_subtitle">Más rápido, más fluido, más personal.</string>
     <string name="whats_new_continue">Continuar</string>
     <string name="whats_new_history_title">Historial de actualizaciones</string>
     <string name="whats_new_history_subtitle">El registro completo de WEAO: del primer lanzamiento a la versión actual.</string>
-    <string name="whats_new_history_summary">%1$d versiones · %2$s → %3$s</string>
+    <string name="whats_new_history_summary">Versiones: %1$d · %2$s → %3$s</string>
     <string name="whats_new_current_version">Actual</string>
     <string name="whats_new_history_end">Ese es todo el historial de WEAO. ¡Gracias por usarlo!</string>
     <string name="log_1_10_5_tagline">Ocho idiomas de interfaz</string>
@@ -327,12 +315,9 @@
     <string name="recommendation_ideal_short">Ideal</string>
     <string name="recommendation_best_short">Mejor</string>
     <string name="ideal_pick_best">Mejor de la categoría</string>
-    <string name="ideal_pick_label">Ideal para %1$s</string>
-    <string name="best_pick_label">Mejor para %1$s</string>
     <string name="ideal_pick_global_label">Ideal en todas las plataformas</string>
     <string name="best_pick_global_label">Mejor en todas las plataformas</string>
     <string name="recommendation_ideal">Elección ideal</string>
-    <string name="recommendation_best">Mejor de la categoría</string>
     <string name="recommendation_breakdown_title">Desglose de la puntuación</string>
     <string name="recommendation_breakdown_note">Máximo 100. El rojo indica penalizaciones, por ejemplo por una versión desactualizada.</string>
     <string name="factor_updated">Actualizado</string>
@@ -367,47 +352,6 @@
 
     <string name="app_name">WEAO</string>
     <string name="whats_new_badge">NUEVO</string>
-    <string name="whats_new_favorites_title">Favoritos y filtros rápidos</string>
-    <string name="whats_new_favorites_subtitle">Fija exploits y filtra la lista con un toque.</string>
-    <string name="whats_new_search_title">Historial de búsqueda</string>
-    <string name="whats_new_search_subtitle">Tus búsquedas recientes siempre están a un toque.</string>
-    <string name="whats_new_motion_title">Más movimiento</string>
-    <string name="whats_new_motion_subtitle">Tarjetas fluidas, contadores, brillo y una cabecera compacta.</string>
-    <string name="whats_new_gallery_title">Capturas con zoom</string>
-    <string name="whats_new_gallery_subtitle">Pellizca o toca dos veces para ver cada detalle.</string>
-    <string name="whats_new_versions_title">Pestañas de versiones más inteligentes</string>
-    <string name="whats_new_versions_subtitle">Pestañas deslizantes, copia instantánea y enlaces RDD.</string>
-    <string name="whats_new_themes_title">Temas pulidos</string>
-    <string name="whats_new_themes_subtitle">Oscuro, claro, AMOLED y un resaltado de favoritos más cálido.</string>
-    <string name="whats_new_swipe_title">Mazo de swipe</string>
-    <string name="whats_new_swipe_subtitle">Desliza a la derecha para favorito, a la izquierda para omitir y deshaz cualquier movimiento.</string>
-    <string name="whats_new_logos_title">Logos de marcas en todas partes</string>
-    <string name="whats_new_logos_subtitle">Cada exploit tiene su propio icono redondeado en ambos temas.</string>
-    <string name="whats_new_keys_title">Guía del sistema de claves</string>
-    <string name="whats_new_keys_subtitle">Detecta exploits con clave y abre directamente las páginas oficiales.</string>
-    <string name="whats_new_markets_title">Claves por rublos</string>
-    <string name="whats_new_markets_subtitle">Búsqueda inteligente en FunPay, Playerok, Plati, Avito y Youla.</string>
-    <string name="whats_new_recommendation_title">Porcentaje de elección</string>
-    <string name="whats_new_recommendation_subtitle">La mejor opción de una categoría obtiene 100 %. El acceso gratuito y la ausencia de clave ahora pesan mucho más.</string>
-    <string name="whats_new_breakdown_title">Desglose de la puntuación</string>
-    <string name="whats_new_breakdown_subtitle">Mira cómo se suman capacidad, frescura, seguridad, valor y funciones. Las suscripciones también muestran el precio por día.</string>
-    <string name="whats_new_notes_title">Notas e historial</string>
-    <string name="whats_new_notes_subtitle">Notas personales sobre exploits y acceso rápido a lo visto recientemente.</string>
-    <string name="whats_new_compare_title">Comparar exploits</string>
-    <string name="whats_new_compare_subtitle">Dos exploits lado a lado: precio por día, UNC, detección y comparación con el líder en un toque.</string>
-    <string name="whats_new_update_title">Actualizaciones automáticas</string>
-    <string name="whats_new_update_subtitle">Busca y descarga nuevas versiones en la app; instala con un toque.</string>
-    <string name="whats_new_launch_title">Nueva pantalla de inicio</string>
-    <string name="whats_new_launch_subtitle">Splash animado de WEAO mientras se sincronizan los datos.</string>
-    <string name="whats_new_scripts_title">Biblioteca de scripts</string>
-    <string name="whats_new_scripts_subtitle">Guarda, busca, edita y copia tus fragmentos Lua.</string>
-    <string name="whats_new_nav_title">Burbuja de pestaña móvil</string>
-    <string name="whats_new_nav_subtitle">Arrastra la burbuja: rebota y se balancea como gelatina.</string>
-    <string name="whats_new_seller_title">SynapseXseller en FunPay</string>
-    <string name="whats_new_seller_subtitle">Lotes de claves con precios en RUB que se actualizan solos, con búsqueda y comprobación de stock.</string>
-    <string name="compare_open">Abrir</string>
-    <string name="show_results">Mostrar resultados</string>
-    <string name="section_count">%1$d</string>
     <string name="key_markets_search_hint">Nombre del exploit</string>
     <string name="key_markets_suggestions_keys">Exploits con sistema de claves</string>
     <string name="key_markets_suggestions_matches">Coincidencias</string>
@@ -444,9 +388,8 @@
     <string name="funpay_seller_checking_sub">Cargando la página del vendedor en FunPay</string>
     <string name="funpay_seller_failed">No se pudo comprobar la disponibilidad</string>
     <string name="funpay_seller_failed_sub">Se abrirá el perfil del vendedor. Puedes reintentar la comprobación.</string>
-    <string name="funpay_seller_stale">Error al actualizar</string>
-    <string name="funpay_seller_stale_sub">Última comprobación: %1$d lotes. Se abrirá el perfil.</string>
-    <string name="funpay_seller_in_stock">En stock: %1$d lotes</string>
+    <string name="funpay_seller_stale_sub">Lotes en la última comprobación: %1$d. Se abrirá el perfil.</string>
+    <string name="funpay_seller_in_stock">Lotes disponibles: %1$d</string>
     <string name="funpay_seller_checked">Comprobado: %1$s</string>
     <string name="funpay_seller_refresh">Actualizar disponibilidad</string>
     <string name="funpay_seller_lot_stock">En stock · %1$d uds.</string>
@@ -464,9 +407,6 @@
     <string name="funpay_seller_card_subtitle">Claves por rublos · 4,7 ★ · más de 14 mil reseñas</string>
     <string name="funpay_seller_card_lots">Lotes y disponibilidad</string>
     <string name="funpay_seller_card_profile">Perfil</string>
-    <string name="funpay_seller_card_match">%1$d lotes para %2$s</string>
-    <string name="funpay_seller_card_no_match">No hay lotes para %1$s</string>
-    <string name="funpay_seller_card_all_count">Lotes de claves: %1$d</string>
     <string name="funpay_seller_card_hint">Precios en RUB · comprobación automática de stock</string>
     <string name="funpay_seller_price_unknown">Precio en FunPay</string>
     <string name="funpay_seller_empty_title">No hay lotes coincidentes</string>
@@ -580,6 +520,8 @@
     <string name="text_size_large">Grande</string>
     <string name="reduce_motion_title">Reducir movimiento</string>
     <string name="reduce_motion_subtitle">Desactiva el brillo de fondo, los pulsos y las transiciones suaves para una interfaz más tranquila</string>
+    <string name="log_1_10_27_tagline">Errores corregidos</string>
+    <string name="log_1_10_27_body">Mejoras de compatibilidad y contadores.</string>
     <string name="log_1_10_26_tagline">Errores corregidos</string>
     <string name="log_1_10_26_body">Se corrigió la comprobación de actualizaciones al reiniciar. Los datos se conservan sin conexión si el servidor devuelve una respuesta no válida.</string>
     <string name="log_1_10_25_tagline">Menos comprobaciones innecesarias</string>

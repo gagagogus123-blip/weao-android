@@ -1,5 +1,6 @@
 package gg.weao.companion.data
 
+import androidx.core.content.edit
 import android.content.SharedPreferences
 import org.json.JSONArray
 import org.json.JSONObject
@@ -58,6 +59,6 @@ object SavedScriptsStore {
                 }
             )
         }
-        prefs.edit().putString(KEY, array.toString()).apply()
+        prefs.edit { putString(KEY, array.toString()) }
     }
 }

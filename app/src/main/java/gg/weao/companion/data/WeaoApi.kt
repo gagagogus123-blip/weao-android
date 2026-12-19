@@ -34,7 +34,7 @@ class WeaoApi(private val context: Context) {
             .build()
         client.newCall(request).execute().use { response ->
             if (!response.isSuccessful) throw WeaoHttpException(response.code)
-            return response.body?.string() ?: throw IOException("Empty response")
+            return response.body.string()
         }
     }
 

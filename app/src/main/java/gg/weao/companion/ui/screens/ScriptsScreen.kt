@@ -52,7 +52,8 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
-import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.material3.SheetValue
+import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -88,6 +89,7 @@ fun ScriptsScreen(
     snackbarHostState: SnackbarHostState
 ) {
     val context = LocalContext.current
+    val resources = androidx.compose.ui.platform.LocalResources.current
     val scope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
     var query by rememberSaveable { mutableStateOf("") }
@@ -250,7 +252,7 @@ fun ScriptsScreen(
                             copyToClipboard(context, "script", script.code)
                             scope.launch {
                                 snackbarHostState.showSnackbar(
-                                    context.getString(R.string.scripts_copied)
+                                    resources.getString(R.string.scripts_copied)
                                 )
                             }
                         },
@@ -281,7 +283,7 @@ fun ScriptsScreen(
                 focusManager.clearFocus()
                 scope.launch {
                     snackbarHostState.showSnackbar(
-                        context.getString(R.string.scripts_saved)
+                        resources.getString(R.string.scripts_saved)
                     )
                 }
             }
@@ -496,7 +498,7 @@ private fun ScriptEditorSheet(
     onSave: (String, String, String?) -> Unit
 ) {
     val context = LocalContext.current
-    val sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    val sheetState = rememberBottomSheetState(SheetValue.Hidden, setOf(SheetValue.Hidden, SheetValue.Expanded))
     var title by remember(script?.id) { mutableStateOf(script?.title.orEmpty()) }
     var code by remember(script?.id) { mutableStateOf(script?.code.orEmpty()) }
     var note by remember(script?.id) { mutableStateOf(script?.note.orEmpty()) }

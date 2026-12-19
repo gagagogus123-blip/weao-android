@@ -123,7 +123,7 @@ More in [`screenshots/`](screenshots/) and on the [project website](https://gaga
 
 ## Download
 
-**Latest: 1.10.26** · Android 8.0+ · ~3.90 MB · free
+**Latest: 1.10.27** · Android 8.0+ · ~4.03 MB · free
 
 - [**Download WEAO.apk**](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk)
 - [Latest release](https://github.com/gagagogus123-blip/weao-android/releases/latest)
@@ -132,7 +132,7 @@ More in [`screenshots/`](screenshots/) and on the [project website](https://gaga
 SHA-256 of the current APK:
 
 ```text
-9A30BE4EA72A1FDB1835D2393AF0BEB26DECDEB4DB4E289AA460F6B198D2AA81
+075B995F678B714C0BA2C27A7DC3788C7E83455F60E313BD3BBF5DA1481C5403
 ```
 
 > The APK is signed with a debug key so sideload updates install over previous versions. This is intentional for direct distribution; a Google Play release would need a separate signing key and AAB.
@@ -174,7 +174,7 @@ See [PRIVACY.md](PRIVACY.md) for details.
 
 ## Build
 
-Requirements: **JDK 17**, Android SDK **35**, Android Studio or CLI.
+Requirements: **JDK 17**, Android SDK **37.2**, Android Studio or CLI.
 
 ```bash
 git clone https://github.com/gagagogus123-blip/weao-android.git

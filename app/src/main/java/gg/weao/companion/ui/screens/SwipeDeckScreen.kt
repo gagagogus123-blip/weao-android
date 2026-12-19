@@ -745,10 +745,10 @@ private fun DeckCounter(
 private fun DeckCard(
     exploit: Exploit,
     isFavorite: Boolean,
+    modifier: Modifier = Modifier,
     bestScore: Int = 0,
     swipeOffset: Float,
     onClick: (() -> Unit)?,
-    modifier: Modifier = Modifier
 ) {
     val shape = RoundedCornerShape(26.dp)
     val accent = if (exploit.updateStatus) WEAOGreen else WEAORed

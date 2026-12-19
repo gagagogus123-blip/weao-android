@@ -1,50 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">WEAO</string>
-    <string name="app_tagline">Roblox exploit status tracker</string>
 
     <string name="whats_new_title">What’s new</string>
-    <string name="whats_new_subtitle">Faster, smoother, more personal.</string>
     <string name="whats_new_badge">NEW</string>
     <string name="whats_new_continue">Let’s go</string>
-    <string name="whats_new_favorites_title">Favorites &amp; quick filters</string>
-    <string name="whats_new_favorites_subtitle">Pin exploits and filter the list in one tap.</string>
-    <string name="whats_new_search_title">Search history</string>
-    <string name="whats_new_search_subtitle">Your recent queries are always one tap away.</string>
-    <string name="whats_new_motion_title">More motion</string>
-    <string name="whats_new_motion_subtitle">Smooth cards, counters, glow and a compact header.</string>
-    <string name="whats_new_gallery_title">Zoomable screenshots</string>
-    <string name="whats_new_gallery_subtitle">Pinch or double-tap to inspect every detail.</string>
-    <string name="whats_new_versions_title">Smarter version tabs</string>
-    <string name="whats_new_versions_subtitle">Sliding tabs, instant copy feedback and RDD links.</string>
-    <string name="whats_new_themes_title">Polished themes</string>
-    <string name="whats_new_themes_subtitle">Dark, light, AMOLED and a warmer favorite highlight.</string>
-    <string name="whats_new_swipe_title">Swipe deck</string>
-    <string name="whats_new_swipe_subtitle">Swipe right to favorite, left to skip, and undo any move.</string>
-    <string name="whats_new_logos_title">Brand logos everywhere</string>
-    <string name="whats_new_logos_subtitle">Every exploit now has its own rounded icon in both themes.</string>
-    <string name="whats_new_keys_title">Key system guide</string>
-    <string name="whats_new_keys_subtitle">Spot key-gated exploits and jump straight to official key pages.</string>
-    <string name="whats_new_markets_title">Keys for rubles</string>
-    <string name="whats_new_markets_subtitle">Smart search across FunPay, Playerok, Plati, Avito and Youla.</string>
-    <string name="whats_new_recommendation_title">Pick percentage</string>
-    <string name="whats_new_recommendation_subtitle">The best pick in a category gets 100%. Free access and no key now carry much more weight.</string>
-    <string name="whats_new_breakdown_title">Score breakdown</string>
-    <string name="whats_new_breakdown_subtitle">See how capability, freshness, safety, value and features add up. Subscriptions also show a per-day price.</string>
-    <string name="whats_new_notes_title">Notes and history</string>
-    <string name="whats_new_notes_subtitle">Personal notes on exploits and quick access to recently viewed.</string>
-    <string name="whats_new_compare_title">Compare exploits</string>
-    <string name="whats_new_compare_subtitle">Two exploits side by side: price per day, UNC, detection and one-tap comparison with the leader.</string>
-    <string name="whats_new_update_title">Automatic updates</string>
-    <string name="whats_new_update_subtitle">Check and download new builds in the app; install with one tap.</string>
-    <string name="whats_new_launch_title">New launch screen</string>
-    <string name="whats_new_launch_subtitle">Animated WEAO splash while data syncs.</string>
-    <string name="whats_new_scripts_title">Script library</string>
-    <string name="whats_new_scripts_subtitle">Save, search, edit and copy your Lua snippets.</string>
-    <string name="whats_new_nav_title">Movable tab bubble</string>
-    <string name="whats_new_nav_subtitle">Drag the bubble — it springs and wobbles like jelly.</string>
-    <string name="whats_new_seller_title">SynapseXseller on FunPay</string>
-    <string name="whats_new_seller_subtitle">Auto-updating key lots with RUB prices, search and stock checks.</string>
 
     <string name="tab_exploits">Exploits</string>
     <string name="tab_versions">Versions</string>
@@ -84,7 +44,6 @@
     <string name="compare_choose_right">Choose right exploit</string>
     <string name="compare_search_hint">Search exploits</string>
     <string name="compare_swap">Swap sides</string>
-    <string name="compare_open">Open</string>
     <string name="compare_open_named">Open %1$s</string>
     <string name="compare_hint_title">Compare two exploits</string>
     <string name="compare_hint_text">Choose two exploits to compare price, update status, detection, UNC/sUNC, key system and features side by side.</string>
@@ -100,15 +59,12 @@
     <string name="compare_no">No</string>
     <string name="compare_none">None</string>
     <string name="recommendation_short">Pick</string>
-    <string name="ideal_pick_label">Ideal for %1$s</string>
-    <string name="best_pick_label">Best for %1$s</string>
     <string name="ideal_pick_global_label">Ideal across all platforms</string>
     <string name="best_pick_global_label">Best across all platforms</string>
     <string name="ideal_pick_best">Best in this category</string>
     <string name="recommendation_ideal_short">Ideal</string>
     <string name="recommendation_best_short">Best</string>
     <string name="recommendation_ideal">Ideal pick</string>
-    <string name="recommendation_best">Best in category</string>
     <string name="recommendation_title">Recommendation</string>
     <string name="recommendation_explain" formatted="false">100% is the best pick in its category. The percentage shows how close it is; the color shows absolute quality: freshness, detection, free access, key system and features.</string>
     <string name="recommendation_excellent">Excellent pick</string>
@@ -183,7 +139,6 @@
     <string name="filters">Filters</string>
     <string name="filter_sheet_subtitle">Tune the list to your needs</string>
     <string name="reset">Reset</string>
-    <string name="show_results">Show results</string>
     <string name="filter_platform">Platform</string>
     <string name="filter_type">Type</string>
     <string name="filter_price">Price</string>
@@ -204,11 +159,10 @@
     <string name="recently_viewed_title">Recently viewed</string>
     <string name="sort_sunc">sUNC score</string>
     <string name="sort_price">Price per day</string>
-    <string name="active_filters">%1$d active</string>
+    <string name="active_filters">Active: %1$d</string>
 
-    <string name="tracked_count">%1$d tracked</string>
-    <string name="updated_count">%1$d updated</string>
-    <string name="outdated_count">%1$d outdated</string>
+    <string name="tracked_count">Tracked: %1$d</string>
+    <string name="updated_count">Updated: %1$d</string>
     <string name="just_now">just now</string>
     <string name="synced_ago">Synced %1$s</string>
     <string name="saved_data">Showing saved data · %1$s</string>
@@ -237,7 +191,7 @@
     <string name="pull_to_refresh">Pull to refresh</string>
     <string name="refreshing">Refreshing…</string>
     <string name="scroll_to_top">Back to top</string>
-    <string name="show_results_count">Show %1$d results</string>
+    <string name="show_results_count">Results: %1$d</string>
     <string name="recent_searches">Recent searches</string>
     <string name="clear_history">Clear</string>
 
@@ -246,18 +200,15 @@
     <string name="section_android_script">Android Script Executor Exploits</string>
     <string name="section_ios_script">iOS Script Executor Exploits</string>
     <string name="section_windows_external">Windows External Exploits</string>
-    <string name="section_count">%1$d</string>
 
     <string name="badge_updated">Updated</string>
     <string name="badge_outdated">Not updated</string>
     <string name="badge_free">Free</string>
     <string name="badge_unc">UNC</string>
-    <string name="badge_no_unc">No UNC</string>
     <string name="badge_sunc">sUNC %1$d%%</string>
     <string name="badge_key">Key</string>
     <string name="badge_detected">Detected</string>
     <string name="badge_undetected">Undetected</string>
-    <string name="badge_beta">BETA</string>
     <string name="last_updated_short">Updated: %1$s</string>
 
     <string name="notice_title">Heads up</string>
@@ -278,12 +229,10 @@
     <string name="label_last_update">Last updated</string>
     <string name="label_roblox_version">Roblox version</string>
     <string name="label_price">Price</string>
-    <string name="label_detection">Detection</string>
     <string name="type_script">Script executor</string>
     <string name="type_external">External</string>
     <string name="detected">Detected</string>
     <string name="undetected">Undetected</string>
-    <string name="detection_unknown">Unknown</string>
     <string name="scores">Compatibility</string>
     <string name="unc_title">UNC score</string>
     <string name="sunc_title">sUNC score</string>
@@ -345,9 +294,8 @@
     <string name="funpay_seller_checking_sub">Loading the seller page on FunPay</string>
     <string name="funpay_seller_failed">Could not check availability</string>
     <string name="funpay_seller_failed_sub">The seller profile will open instead. You can retry the check.</string>
-    <string name="funpay_seller_stale">Update failed</string>
-    <string name="funpay_seller_stale_sub">Last check: %1$d lots. Opening the profile instead.</string>
-    <string name="funpay_seller_in_stock">In stock: %1$d lots</string>
+    <string name="funpay_seller_stale_sub">Lots at last check: %1$d. Opening the profile instead.</string>
+    <string name="funpay_seller_in_stock">Lots in stock: %1$d</string>
     <string name="funpay_seller_checked">Checked: %1$s</string>
     <string name="funpay_seller_refresh">Refresh availability</string>
     <string name="funpay_seller_lot_stock">In stock · %1$d pcs.</string>
@@ -365,9 +313,6 @@
     <string name="funpay_seller_card_subtitle">Keys for rubles · 4.7 ★ · 14k+ reviews</string>
     <string name="funpay_seller_card_lots">Lots and availability</string>
     <string name="funpay_seller_card_profile">Profile</string>
-    <string name="funpay_seller_card_match">%1$d lots for %2$s</string>
-    <string name="funpay_seller_card_no_match">No lots for %1$s</string>
-    <string name="funpay_seller_card_all_count">Key lots: %1$d</string>
     <string name="funpay_seller_card_hint">RUB prices · automatic stock check</string>
     <string name="funpay_seller_price_unknown">Price on FunPay</string>
     <string name="funpay_seller_empty_title">No matching lots</string>
@@ -391,7 +336,6 @@
     <string name="supports_current">Supports the current Roblox version</string>
     <string name="uses_older">Uses an older Roblox version</string>
     <string name="roblox_current">Roblox now: %1$s</string>
-    <string name="version_label_short">v%1$s</string>
     <string name="exploit_not_found">Exploit not found</string>
 
     <string name="versions_title">Roblox Versions</string>
@@ -420,7 +364,6 @@
     <string name="ui_mode_full_title">Full mode</string>
     <string name="ui_mode_full_sub">Show comparison, swipe deck, keys, notes, themes and all details.</string>
     <string name="ui_mode_full_on_sub">All sections and tools are on. Turn off to keep only the essentials.</string>
-    <string name="ui_mode_simple_sub">Keep only the essentials. You can enable full mode at any time.</string>
     <string name="appearance">Appearance</string>
     <string name="discover">Discover</string>
     <string name="random_exploit">Random exploit</string>
@@ -429,8 +372,6 @@
     <string name="swipe_deck_subtitle">Swipe through exploits and build your favorites</string>
     <string name="swipe_title">Swipe deck</string>
     <string name="swipe_remaining">Remaining: %1$d</string>
-    <string name="swipe_hint">Swipe right to favorite · left to skip</string>
-    <string name="swipe_tap_details">Tap the card for details</string>
     <string name="swipe_details">Details</string>
     <string name="swipe_skip">Skip</string>
     <string name="swipe_favorite">Favorite</string>
@@ -462,14 +403,13 @@
     <string name="clear_cache">Clear cache</string>
     <string name="cache_cleared">Cache cleared</string>
     <string name="app_version">Version %1$s</string>
-    <string name="legal">Privacy and terms</string>
     <string name="made_with">Built with Kotlin and Jetpack Compose</string>
     <string name="unofficial">Unofficial client</string>
     <string name="offline">Offline</string>
 
     <string name="whats_new_history_title">Update history</string>
     <string name="whats_new_history_subtitle">The full WEAO log — from the first release to the current version.</string>
-    <string name="whats_new_history_summary">%1$d versions · %2$s → %3$s</string>
+    <string name="whats_new_history_summary">Versions: %1$d · %2$s → %3$s</string>
     <string name="whats_new_current_version">Current</string>
     <string name="whats_new_history_end">That\'s the full WEAO history. Thanks for using it!</string>
 
@@ -581,6 +521,8 @@
     <string name="text_size_large">Large</string>
     <string name="reduce_motion_title">Reduce motion</string>
     <string name="reduce_motion_subtitle">Turn off background glow, pulses and smooth transitions for a calmer interface</string>
+    <string name="log_1_10_27_tagline">Bug fixes</string>
+    <string name="log_1_10_27_body">Improved compatibility and counter labels.</string>
     <string name="log_1_10_26_tagline">Bug fixes</string>
     <string name="log_1_10_26_body">Fixed update checks after restarting the app. Offline data is preserved if the server returns an invalid response.</string>
     <string name="log_1_10_25_tagline">Fewer unnecessary checks</string>
