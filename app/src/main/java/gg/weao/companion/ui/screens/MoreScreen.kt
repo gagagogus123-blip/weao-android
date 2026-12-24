@@ -15,6 +15,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -22,6 +23,7 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
@@ -68,6 +70,9 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.graphicsLayer
@@ -79,6 +84,8 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
+import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import gg.weao.companion.BuildConfig
 import gg.weao.companion.R
 import gg.weao.companion.UpdateUiState
@@ -88,8 +95,12 @@ import gg.weao.companion.ui.components.BrandMark
 import gg.weao.companion.ui.components.CardDivider
 import gg.weao.companion.ui.components.InfoCard
 import gg.weao.companion.ui.components.LinkRow
+import gg.weao.companion.ui.components.WeaoSwitch
 import gg.weao.companion.ui.theme.AppTheme
 import gg.weao.companion.ui.theme.AppAccent
+import gg.weao.companion.ui.theme.IosMotion
+import gg.weao.companion.ui.theme.iosPressScale
+import gg.weao.companion.ui.theme.isLightTheme
 import gg.weao.companion.util.openUrl
 import kotlinx.coroutines.launch
 
@@ -230,7 +241,7 @@ fun MoreScreen(
                         )
                     }
                     Spacer(Modifier.width(8.dp))
-                    Switch(
+                    WeaoSwitch(
                         checked = !simpleMode,
                         onCheckedChange = onFullModeChange
                     )
@@ -299,56 +310,91 @@ fun MoreScreen(
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
                 Spacer(Modifier.height(10.dp))
-                Row(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .clip(RoundedCornerShape(19.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant)
-                        .padding(4.dp),
-                    horizontalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                    AppTextSize.entries.forEach { option ->
-                        val selected = textSize == option
-                        val optionBackground by animateColorAsState(
-                            targetValue = if (selected) {
-                                MaterialTheme.colorScheme.primary.copy(alpha = 0.16f)
-                            } else {
-                                Color.Transparent
-                            },
-                            animationSpec = if (reduceMotion) snap() else tween(180),
-                            label = "textSizeBackground_${option.key}"
+                val light = isLightTheme()
+                val sizeEntries = AppTextSize.entries
+                val selectedSizeIdx = sizeEntries.indexOf(textSize).coerceAtLeast(0)
+                Box(Modifier.fillMaxWidth().glass(CircleShape)) {
+                    BoxWithConstraints(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(4.dp)
+                    ) {
+                        val segWidth = maxWidth / sizeEntries.size
+                        val indicatorOffset by animateDpAsState(
+                            targetValue = segWidth * selectedSizeIdx,
+                            animationSpec = if (reduceMotion) snap() else IosMotion.snappySpring(),
+                            label = "textSizeLensOffset"
                         )
-                        Column(
+                        Box(
                             modifier = Modifier
-                                .weight(1f)
-                                .clip(RoundedCornerShape(9.dp))
-                                .background(optionBackground)
-                                .clickable {
-                                    if (!selected) {
-                                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                        onTextSizeChange(option)
-                                    }
+                                .offset(x = indicatorOffset)
+                                .width(segWidth)
+                                .height(46.dp)
+                                .shadow(
+                                    elevation = 3.dp,
+                                    shape = CircleShape,
+                                    clip = false,
+                                    ambientColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.16f),
+                                    spotColor = Color.Black.copy(alpha = if (light) 0.10f else 0.28f)
+                                )
+                                .clip(CircleShape)
+                                .background(
+                                    Brush.verticalGradient(
+                                        listOf(
+                                            Color.White.copy(alpha = if (light) 0.68f else 0.16f),
+                                            MaterialTheme.colorScheme.primary.copy(alpha = if (light) 0.15f else 0.28f)
+                                        )
+                                    )
+                                )
+                                .border(
+                                    0.85.dp,
+                                    Brush.linearGradient(
+                                        listOf(
+                                            Color.White.copy(alpha = if (light) 0.96f else 0.50f),
+                                            MaterialTheme.colorScheme.primary.copy(alpha = 0.22f)
+                                        )
+                                    ),
+                                    CircleShape
+                                )
+                        )
+                        Row(modifier = Modifier.fillMaxWidth()) {
+                            sizeEntries.forEach { option ->
+                                val selected = textSize == option
+                                val labelColor by animateColorAsState(
+                                    targetValue = if (selected) MaterialTheme.colorScheme.primary
+                                    else MaterialTheme.colorScheme.onSurface,
+                                    animationSpec = if (reduceMotion) snap() else tween(180, easing = IosMotion.Smooth),
+                                    label = "textSizeLabel_${option.key}"
+                                )
+                                Column(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .height(46.dp)
+                                        .clip(CircleShape)
+                                        .clickable(interactionSource = null, indication = null) {
+                                            if (!selected) {
+                                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                                onTextSizeChange(option)
+                                            }
+                                        },
+                                    verticalArrangement = Arrangement.Center,
+                                    horizontalAlignment = Alignment.CenterHorizontally
+                                ) {
+                                    Text(
+                                        text = stringResource(option.labelRes()),
+                                        style = MaterialTheme.typography.labelMedium,
+                                        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+                                        color = labelColor,
+                                        textAlign = TextAlign.Center
+                                    )
+                                    Text(
+                                        text = "${(option.scale * 100).toInt()}%",
+                                        style = MaterialTheme.typography.labelSmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        textAlign = TextAlign.Center
+                                    )
                                 }
-                                .padding(vertical = 8.dp),
-                            horizontalAlignment = Alignment.CenterHorizontally
-                        ) {
-                            Text(
-                                text = stringResource(option.labelRes()),
-                                style = MaterialTheme.typography.labelMedium,
-                                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Normal,
-                                color = if (selected) {
-                                    MaterialTheme.colorScheme.primary
-                                } else {
-                                    MaterialTheme.colorScheme.onSurface
-                                },
-                                textAlign = TextAlign.Center
-                            )
-                            Text(
-                                text = "${(option.scale * 100).toInt()}%",
-                                style = MaterialTheme.typography.labelSmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                textAlign = TextAlign.Center
-                            )
+                            }
                         }
                     }
                 }
@@ -373,12 +419,9 @@ fun MoreScreen(
                             color = MaterialTheme.colorScheme.onSurfaceVariant
                         )
                     }
-                    Switch(
+                    WeaoSwitch(
                         checked = reduceMotion,
-                        onCheckedChange = { enabled ->
-                            haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onReduceMotionChange(enabled)
-                        }
+                        onCheckedChange = onReduceMotionChange
                     )
                 }
             }
@@ -474,22 +517,38 @@ fun MoreScreen(
                     ) {
                         AppAccent.entries.forEach { option ->
                             val selected = accent == option
+                            val swatchInteraction = remember(option.key) { MutableInteractionSource() }
                             val scale by animateFloatAsState(
-                                targetValue = if (selected) 1.10f else 1f,
-                                animationSpec = spring(
-                                    dampingRatio = Spring.DampingRatioMediumBouncy,
-                                    stiffness = Spring.StiffnessMedium
-                                ),
+                                targetValue = if (selected && !reduceMotion) 1.12f else 1f,
+                                animationSpec = if (reduceMotion) snap() else IosMotion.bouncySpring(),
                                 label = "accentScale_${option.key}"
                             )
                             Box(
                                 modifier = Modifier
                                     .size(48.dp)
+                                    .iosPressScale(swatchInteraction, pressedScale = 0.88f, label = "accentPress_${option.key}")
                                     .clickable(
+                                        interactionSource = swatchInteraction,
+                                        indication = null,
                                         onClickLabel = stringResource(option.labelRes)
                                     ) { selectAccent(option) },
                                 contentAlignment = Alignment.Center
                             ) {
+                                if (selected) {
+                                    Box(
+                                        modifier = Modifier
+                                            .size(46.dp)
+                                            .clip(CircleShape)
+                                            .background(
+                                                Brush.radialGradient(
+                                                    listOf(
+                                                        option.color.copy(alpha = 0.34f),
+                                                        Color.Transparent
+                                                    )
+                                                )
+                                            )
+                                    )
+                                }
                                 Box(
                                     modifier = Modifier
                                         .size(38.dp)
@@ -497,15 +556,51 @@ fun MoreScreen(
                                             scaleX = scale
                                             scaleY = scale
                                         }
+                                        .shadow(
+                                            elevation = if (selected) 5.dp else 1.dp,
+                                            shape = CircleShape,
+                                            clip = false,
+                                            ambientColor = option.color.copy(alpha = 0.45f),
+                                            spotColor = option.color.copy(alpha = 0.55f)
+                                        )
                                         .clip(CircleShape)
                                         .background(option.color)
+                                        .drawBehind {
+                                            val glintCenter = Offset(size.width * 0.34f, size.height * 0.28f)
+                                            drawCircle(
+                                                brush = Brush.radialGradient(
+                                                    colors = listOf(
+                                                        Color.White.copy(alpha = 0.42f),
+                                                        Color.Transparent
+                                                    ),
+                                                    center = glintCenter,
+                                                    radius = size.width * 0.56f
+                                                ),
+                                                radius = size.width * 0.56f,
+                                                center = glintCenter
+                                            )
+                                            val shadeCenter = Offset(size.width * 0.72f, size.height * 0.80f)
+                                            drawCircle(
+                                                brush = Brush.radialGradient(
+                                                    colors = listOf(
+                                                        Color.Black.copy(alpha = 0.20f),
+                                                        Color.Transparent
+                                                    ),
+                                                    center = shadeCenter,
+                                                    radius = size.width * 0.62f
+                                                ),
+                                                radius = size.width * 0.62f,
+                                                center = shadeCenter
+                                            )
+                                        }
                                         .border(
-                                            width = if (selected) 2.dp else 1.dp,
-                                            color = if (selected) {
-                                                MaterialTheme.colorScheme.onSurface
-                                            } else {
-                                                MaterialTheme.colorScheme.outlineVariant
-                                            },
+                                            width = if (selected) 1.5.dp else 0.9.dp,
+                                            brush = Brush.linearGradient(
+                                                listOf(
+                                                    Color.White.copy(alpha = if (selected) 0.95f else 0.55f),
+                                                    Color.White.copy(alpha = 0.18f)
+                                                )
+                                            ),
                                             shape = CircleShape
                                         ),
                                     contentAlignment = Alignment.Center
@@ -738,7 +833,7 @@ fun MoreScreen(
                         )
                     }
                     Spacer(Modifier.width(10.dp))
-                    Switch(
+                    WeaoSwitch(
                         checked = autoUpdate,
                         onCheckedChange = onToggleAutoUpdate
                     )
@@ -848,8 +943,8 @@ fun MoreScreen(
                 ) {
                     OutlinedButton(
                         onClick = onOpenLaunchPreview,
-                        shape = MaterialTheme.shapes.small,
-                        contentPadding = PaddingValues(horizontal = 10.dp)
+                        shape = CircleShape,
+                        contentPadding = PaddingValues(horizontal = 14.dp)
                     ) {
                         Text(
                             text = stringResource(R.string.launch_preview),
@@ -858,8 +953,8 @@ fun MoreScreen(
                     }
                     OutlinedButton(
                         onClick = onOpenChangelog,
-                        shape = MaterialTheme.shapes.small,
-                        contentPadding = PaddingValues(horizontal = 10.dp)
+                        shape = CircleShape,
+                        contentPadding = PaddingValues(horizontal = 14.dp)
                     ) {
                         Text(
                             text = stringResource(R.string.whats_new_title),

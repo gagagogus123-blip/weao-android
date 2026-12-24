@@ -97,6 +97,7 @@ import gg.weao.companion.ui.components.BadgeSolid
 import gg.weao.companion.ui.components.BadgeTint
 import gg.weao.companion.ui.components.LogoThumb
 import gg.weao.companion.ui.components.StatusPill
+import gg.weao.companion.ui.components.glass
 import gg.weao.companion.ui.components.icon
 import gg.weao.companion.ui.components.localExploitLogo
 import gg.weao.companion.ui.components.recommendationColor
@@ -243,7 +244,7 @@ fun SwipeDeckScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.swipe_title)) },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = onBack, modifier = Modifier.padding(start = 4.dp).glass()) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                             contentDescription = null

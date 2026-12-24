@@ -73,6 +73,7 @@ import gg.weao.companion.R
 import gg.weao.companion.data.Exploit
 import gg.weao.companion.data.FunPaySeller
 import gg.weao.companion.ui.components.LogoThumb
+import gg.weao.companion.ui.components.glass
 import gg.weao.companion.ui.components.localExploitLogo
 import gg.weao.companion.util.copyToClipboard
 import gg.weao.companion.util.openUrl
@@ -229,7 +230,7 @@ fun KeyMarketsScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.key_markets_title)) },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = onBack, modifier = Modifier.padding(start = 4.dp).glass()) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                             contentDescription = null

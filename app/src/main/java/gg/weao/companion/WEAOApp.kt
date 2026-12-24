@@ -125,7 +125,9 @@ import gg.weao.companion.ui.screens.MoreScreen
 import gg.weao.companion.ui.screens.ScriptsScreen
 import gg.weao.companion.ui.screens.SwipeDeckScreen
 import gg.weao.companion.ui.screens.VersionsScreen
+import gg.weao.companion.ui.theme.IosMotion
 import gg.weao.companion.ui.theme.LocalReduceMotion
+import kotlinx.coroutines.delay
 
 private data class BottomTab(
     val route: String,
@@ -192,9 +194,9 @@ fun WeaoApp(
     val showBottomBar = route == null || route in setOf("exploits", "versions", "scripts", "more")
 
     fun <T> calmTween(
-        durationMillis: Int = 300,
+        durationMillis: Int = 340,
         delayMillis: Int = 0,
-        easing: androidx.compose.animation.core.Easing = FastOutSlowInEasing
+        easing: androidx.compose.animation.core.Easing = IosMotion.Decelerate
     ): androidx.compose.animation.core.DurationBasedAnimationSpec<T> =
         if (reduceMotion) snap(delayMillis) else tween(durationMillis, delayMillis = delayMillis, easing = easing)
 
@@ -232,10 +234,23 @@ fun WeaoApp(
             SnackbarHost(snackbarHostState) { data ->
                 Snackbar(
                     snackbarData = data,
-                    containerColor = MaterialTheme.colorScheme.surfaceVariant,
+                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
                     contentColor = MaterialTheme.colorScheme.onSurface,
                     actionColor = MaterialTheme.colorScheme.primary,
-                    shape = MaterialTheme.shapes.small
+                    shape = CircleShape,
+                    modifier = Modifier
+                        .padding(horizontal = 16.dp)
+                        .shadow(
+                            12.dp,
+                            CircleShape,
+                            ambientColor = Color.Black.copy(alpha = 0.22f),
+                            spotColor = Color.Black.copy(alpha = 0.26f)
+                        )
+                        .border(
+                            0.8.dp,
+                            Color.White.copy(alpha = if (lightTheme) 0.85f else 0.22f),
+                            CircleShape
+                        )
                 )
             }
         },
@@ -264,15 +279,15 @@ fun WeaoApp(
             composable(
                 route = "exploits",
                 enterTransition = {
-                    fadeIn(calmTween(220)) + scaleIn(initialScale = 0.97f, animationSpec = calmTween(260))
+                    fadeIn(calmTween(210)) + scaleIn(initialScale = 0.982f, animationSpec = calmTween(280))
                 },
                 exitTransition = {
-                    fadeOut(calmTween(160)) + scaleOut(targetScale = 0.95f, animationSpec = calmTween(200))
+                    fadeOut(calmTween(150)) + scaleOut(targetScale = 0.975f, animationSpec = calmTween(220))
                 },
                 popEnterTransition = {
-                    fadeIn(calmTween(220)) + scaleIn(initialScale = 0.95f, animationSpec = calmTween(280))
+                    fadeIn(calmTween(210)) + scaleIn(initialScale = 0.975f, animationSpec = calmTween(280))
                 },
-                popExitTransition = { fadeOut(calmTween(140)) }
+                popExitTransition = { fadeOut(calmTween(150)) }
             ) {
                 ExploitsScreen(
                     dockPadding = innerPadding.calculateBottomPadding(),
@@ -297,15 +312,15 @@ fun WeaoApp(
             composable(
                 route = "versions",
                 enterTransition = {
-                    fadeIn(calmTween(220)) + scaleIn(initialScale = 0.97f, animationSpec = calmTween(260))
+                    fadeIn(calmTween(210)) + scaleIn(initialScale = 0.982f, animationSpec = calmTween(280))
                 },
                 exitTransition = {
-                    fadeOut(calmTween(160)) + scaleOut(targetScale = 0.95f, animationSpec = calmTween(200))
+                    fadeOut(calmTween(150)) + scaleOut(targetScale = 0.975f, animationSpec = calmTween(220))
                 },
                 popEnterTransition = {
-                    fadeIn(calmTween(220)) + scaleIn(initialScale = 0.95f, animationSpec = calmTween(280))
+                    fadeIn(calmTween(210)) + scaleIn(initialScale = 0.975f, animationSpec = calmTween(280))
                 },
-                popExitTransition = { fadeOut(calmTween(140)) }
+                popExitTransition = { fadeOut(calmTween(150)) }
             ) {
                 VersionsScreen(
                     dockPadding = innerPadding.calculateBottomPadding(),
@@ -317,15 +332,15 @@ fun WeaoApp(
             composable(
                 route = "scripts",
                 enterTransition = {
-                    fadeIn(calmTween(220)) + scaleIn(initialScale = 0.97f, animationSpec = calmTween(260))
+                    fadeIn(calmTween(210)) + scaleIn(initialScale = 0.982f, animationSpec = calmTween(280))
                 },
                 exitTransition = {
-                    fadeOut(calmTween(160)) + scaleOut(targetScale = 0.95f, animationSpec = calmTween(200))
+                    fadeOut(calmTween(150)) + scaleOut(targetScale = 0.975f, animationSpec = calmTween(220))
                 },
                 popEnterTransition = {
-                    fadeIn(calmTween(220)) + scaleIn(initialScale = 0.95f, animationSpec = calmTween(280))
+                    fadeIn(calmTween(210)) + scaleIn(initialScale = 0.975f, animationSpec = calmTween(280))
                 },
-                popExitTransition = { fadeOut(calmTween(140)) }
+                popExitTransition = { fadeOut(calmTween(150)) }
             ) {
                 ScriptsScreen(
                     dockPadding = innerPadding.calculateBottomPadding(),
@@ -338,15 +353,15 @@ fun WeaoApp(
             composable(
                 route = "more",
                 enterTransition = {
-                    fadeIn(calmTween(220)) + scaleIn(initialScale = 0.97f, animationSpec = calmTween(260))
+                    fadeIn(calmTween(210)) + scaleIn(initialScale = 0.982f, animationSpec = calmTween(280))
                 },
                 exitTransition = {
-                    fadeOut(calmTween(160)) + scaleOut(targetScale = 0.95f, animationSpec = calmTween(200))
+                    fadeOut(calmTween(150)) + scaleOut(targetScale = 0.975f, animationSpec = calmTween(220))
                 },
                 popEnterTransition = {
-                    fadeIn(calmTween(220)) + scaleIn(initialScale = 0.95f, animationSpec = calmTween(280))
+                    fadeIn(calmTween(210)) + scaleIn(initialScale = 0.975f, animationSpec = calmTween(280))
                 },
-                popExitTransition = { fadeOut(calmTween(140)) }
+                popExitTransition = { fadeOut(calmTween(150)) }
             ) {
                 MoreScreen(
                     dockPadding = innerPadding.calculateBottomPadding(),
@@ -389,21 +404,21 @@ fun WeaoApp(
                 enterTransition = {
                     slideInHorizontally(
                         initialOffsetX = { it },
-                        animationSpec = calmTween(360, easing = FastOutSlowInEasing)
-                    ) + fadeIn(calmTween(220))
+                        animationSpec = calmTween(380, easing = IosMotion.Decelerate)
+                    ) + fadeIn(calmTween(190))
                 },
-                exitTransition = { fadeOut(calmTween(140)) },
+                exitTransition = { fadeOut(calmTween(170)) },
                 popEnterTransition = {
                     slideInHorizontally(
-                        initialOffsetX = { -it / 3 },
-                        animationSpec = calmTween(320, easing = FastOutSlowInEasing)
-                    ) + fadeIn(calmTween(220))
+                        initialOffsetX = { -it / 4 },
+                        animationSpec = calmTween(350, easing = IosMotion.Decelerate)
+                    ) + fadeIn(calmTween(210))
                 },
                 popExitTransition = {
                     slideOutHorizontally(
                         targetOffsetX = { it },
-                        animationSpec = calmTween(340, easing = FastOutSlowInEasing)
-                    ) + fadeOut(calmTween(240))
+                        animationSpec = calmTween(360, easing = IosMotion.Decelerate)
+                    ) + fadeOut(calmTween(220))
                 }
             ) {
                 SwipeDeckScreen(
@@ -434,21 +449,21 @@ fun WeaoApp(
                 enterTransition = {
                     slideInHorizontally(
                         initialOffsetX = { it },
-                        animationSpec = calmTween(360, easing = FastOutSlowInEasing)
-                    ) + fadeIn(calmTween(220))
+                        animationSpec = calmTween(380, easing = IosMotion.Decelerate)
+                    ) + fadeIn(calmTween(190))
                 },
-                exitTransition = { fadeOut(calmTween(140)) },
+                exitTransition = { fadeOut(calmTween(170)) },
                 popEnterTransition = {
                     slideInHorizontally(
-                        initialOffsetX = { -it / 3 },
-                        animationSpec = calmTween(320, easing = FastOutSlowInEasing)
-                    ) + fadeIn(calmTween(220))
+                        initialOffsetX = { -it / 4 },
+                        animationSpec = calmTween(350, easing = IosMotion.Decelerate)
+                    ) + fadeIn(calmTween(210))
                 },
                 popExitTransition = {
                     slideOutHorizontally(
                         targetOffsetX = { it },
-                        animationSpec = calmTween(340, easing = FastOutSlowInEasing)
-                    ) + fadeOut(calmTween(240))
+                        animationSpec = calmTween(360, easing = IosMotion.Decelerate)
+                    ) + fadeOut(calmTween(220))
                 }
             ) { entry ->
                 CompareScreen(
@@ -473,21 +488,21 @@ fun WeaoApp(
                 enterTransition = {
                     slideInHorizontally(
                         initialOffsetX = { it },
-                        animationSpec = calmTween(360, easing = FastOutSlowInEasing)
-                    ) + fadeIn(calmTween(220))
+                        animationSpec = calmTween(380, easing = IosMotion.Decelerate)
+                    ) + fadeIn(calmTween(190))
                 },
-                exitTransition = { fadeOut(calmTween(140)) },
+                exitTransition = { fadeOut(calmTween(170)) },
                 popEnterTransition = {
                     slideInHorizontally(
-                        initialOffsetX = { -it / 3 },
-                        animationSpec = calmTween(320, easing = FastOutSlowInEasing)
-                    ) + fadeIn(calmTween(220))
+                        initialOffsetX = { -it / 4 },
+                        animationSpec = calmTween(350, easing = IosMotion.Decelerate)
+                    ) + fadeIn(calmTween(210))
                 },
                 popExitTransition = {
                     slideOutHorizontally(
                         targetOffsetX = { it },
-                        animationSpec = calmTween(340, easing = FastOutSlowInEasing)
-                    ) + fadeOut(calmTween(240))
+                        animationSpec = calmTween(360, easing = IosMotion.Decelerate)
+                    ) + fadeOut(calmTween(220))
                 }
             ) { entry ->
                 KeyMarketsScreen(
@@ -517,21 +532,21 @@ fun WeaoApp(
                 enterTransition = {
                     slideInHorizontally(
                         initialOffsetX = { it },
-                        animationSpec = calmTween(360, easing = FastOutSlowInEasing)
-                    ) + fadeIn(calmTween(220))
+                        animationSpec = calmTween(380, easing = IosMotion.Decelerate)
+                    ) + fadeIn(calmTween(190))
                 },
-                exitTransition = { fadeOut(calmTween(140)) },
+                exitTransition = { fadeOut(calmTween(170)) },
                 popEnterTransition = {
                     slideInHorizontally(
-                        initialOffsetX = { -it / 3 },
-                        animationSpec = calmTween(320, easing = FastOutSlowInEasing)
-                    ) + fadeIn(calmTween(220))
+                        initialOffsetX = { -it / 4 },
+                        animationSpec = calmTween(350, easing = IosMotion.Decelerate)
+                    ) + fadeIn(calmTween(210))
                 },
                 popExitTransition = {
                     slideOutHorizontally(
                         targetOffsetX = { it },
-                        animationSpec = calmTween(340, easing = FastOutSlowInEasing)
-                    ) + fadeOut(calmTween(240))
+                        animationSpec = calmTween(360, easing = IosMotion.Decelerate)
+                    ) + fadeOut(calmTween(220))
                 }
             ) { entry ->
                 FunPaySellerScreen(
@@ -548,21 +563,21 @@ fun WeaoApp(
                 enterTransition = {
                     slideInHorizontally(
                         initialOffsetX = { it },
-                        animationSpec = calmTween(360, easing = FastOutSlowInEasing)
-                    ) + fadeIn(calmTween(220))
+                        animationSpec = calmTween(380, easing = IosMotion.Decelerate)
+                    ) + fadeIn(calmTween(190))
                 },
-                exitTransition = { fadeOut(calmTween(140)) },
+                exitTransition = { fadeOut(calmTween(170)) },
                 popEnterTransition = {
                     slideInHorizontally(
-                        initialOffsetX = { -it / 3 },
-                        animationSpec = calmTween(320, easing = FastOutSlowInEasing)
-                    ) + fadeIn(calmTween(220))
+                        initialOffsetX = { -it / 4 },
+                        animationSpec = calmTween(350, easing = IosMotion.Decelerate)
+                    ) + fadeIn(calmTween(210))
                 },
                 popExitTransition = {
                     slideOutHorizontally(
                         targetOffsetX = { it },
-                        animationSpec = calmTween(340, easing = FastOutSlowInEasing)
-                    ) + fadeOut(calmTween(240))
+                        animationSpec = calmTween(360, easing = IosMotion.Decelerate)
+                    ) + fadeOut(calmTween(220))
                 }
             ) { entry ->
                 val id = entry.arguments?.getString("id").orEmpty()
@@ -693,9 +708,8 @@ private fun WeaoBottomBar(
     val accent = colors.primary
     val ink = colors.onSurface
     val base = if (light) Color(0xFFF9FCFF) else Color(0xFF101A2D)
-    val motion = if (reduceMotion) snap<Float>() else spring(
-        dampingRatio = 0.79f, stiffness = 520f
-    )
+    val motion = if (reduceMotion) snap<Float>() else IosMotion.snappySpring()
+    val lensBounce = if (reduceMotion) snap<Float>() else IosMotion.bouncySpring()
     Box(
         Modifier.fillMaxWidth().navigationBarsPadding().padding(horizontal = 16.dp, vertical = 9.dp),
         contentAlignment = Alignment.Center
@@ -703,8 +717,9 @@ private fun WeaoBottomBar(
         BoxWithConstraints(
             Modifier.widthIn(max = if (simpleMode) 354.dp else 440.dp)
                 .fillMaxWidth().height(68.dp)
-                .shadow(15.dp, CircleShape, ambientColor = Color.Black.copy(alpha = 0.23f),
-                    spotColor = Color.Black.copy(alpha = 0.28f))
+                .shadow(18.dp, CircleShape,
+                    ambientColor = Color.Black.copy(alpha = if (light) 0.14f else 0.32f),
+                    spotColor = Color.Black.copy(alpha = if (light) 0.22f else 0.40f))
                 .clip(CircleShape)
         ) {
             // The navigation content is transparent between rows. Underpaint the
@@ -714,35 +729,76 @@ private fun WeaoBottomBar(
                 var origin by remember { mutableStateOf(Offset.Zero) }
                 Box(Modifier.fillMaxSize()
                     .onGloballyPositioned { origin = it.positionInRoot() }
-                    .blur(14.dp)
+                    .blur(18.dp)
                     .drawBehind {
                         translate(-origin.x, -origin.y) { drawLayer(backdrop) }
                     })
             }
-            Box(Modifier.fillMaxSize()
-                .background(if (backdrop == null) Brush.horizontalGradient(listOf(
-                    accent.copy(alpha = 0.105f), Color.Transparent, colors.secondary.copy(alpha = 0.085f)
-                )) else Brush.verticalGradient(listOf(base.copy(alpha = 0.46f), base.copy(alpha = 0.54f))))
-                .background(Brush.verticalGradient(listOf(
-                    Color.White.copy(alpha = if (light) 0.34f else 0.11f), Color.Transparent)))
-                .border(1.dp, Brush.linearGradient(listOf(
-                    Color.White.copy(alpha = if (light) 1f else 0.53f),
-                    colors.outline.copy(alpha = 0.14f),
-                    Color.White.copy(alpha = if (light) 0.96f else 0.34f)
-                )), CircleShape))
             val tabWidth = (maxWidth - 12.dp) / tabs.size
             val step = with(density) { tabWidth.toPx() }
             val maxX = step * tabs.lastIndex
             val activeIndex = if (dragging) dragTarget else selectedIndex
+            val xTarget = if (dragging) dragX else selectedIndex * step
             val x by animateFloatAsState(
-                targetValue = if (dragging) dragX else selectedIndex * step,
+                targetValue = xTarget,
                 animationSpec = if (dragging) snap() else motion,
                 label = "tabLensPosition"
             )
+            // Secondary trailing edge creates authentic liquid droplet stretch while moving or dragging.
+            val trailX by animateFloatAsState(
+                targetValue = xTarget,
+                animationSpec = if (reduceMotion) snap() else spring(
+                    dampingRatio = 0.72f,
+                    stiffness = 290f
+                ),
+                label = "tabLensTrail"
+            )
+            val stretchPx = kotlin.math.abs(x - trailX)
+            val stretchRatio = if (step > 0f) (stretchPx / step).coerceIn(0f, 0.55f) else 0f
             val lift by animateFloatAsState(
                 targetValue = if (pressed || dragging) 1f else 0f,
-                animationSpec = motion, label = "tabLensPress"
+                animationSpec = motion,
+                label = "tabLensPress"
             )
+            val normalizedPos = if (maxX > 0f) (x / maxX).coerceIn(0f, 1f) else 0.5f
+
+            Box(Modifier.fillMaxSize()
+                .background(if (backdrop == null) Brush.horizontalGradient(listOf(
+                    accent.copy(alpha = if (light) 0.085f else 0.12f),
+                    Color.Transparent,
+                    colors.secondary.copy(alpha = if (light) 0.075f else 0.10f)
+                )) else Brush.verticalGradient(listOf(
+                    base.copy(alpha = if (light) 0.42f else 0.44f),
+                    base.copy(alpha = if (light) 0.50f else 0.54f)
+                )))
+                .background(Brush.verticalGradient(
+                    0f to Color.White.copy(alpha = if (light) 0.46f else 0.14f),
+                    0.35f to Color.White.copy(alpha = if (light) 0.12f else 0.028f),
+                    1f to colors.secondary.copy(alpha = if (light) 0.04f else 0.055f)
+                ))
+                .drawBehind {
+                    // Traveling top specular reflection following the active liquid droplet
+                    val sheenCenter = Offset(size.width * (0.15f + 0.70f * normalizedPos), 0f)
+                    drawCircle(
+                        brush = Brush.radialGradient(
+                            colors = listOf(
+                                Color.White.copy(alpha = if (light) 0.34f else 0.16f),
+                                Color.Transparent
+                            ),
+                            center = sheenCenter,
+                            radius = size.width * 0.30f
+                        ),
+                        radius = size.width * 0.30f,
+                        center = sheenCenter
+                    )
+                }
+                .border(0.95.dp, Brush.linearGradient(
+                    0f to Color.White.copy(alpha = if (light) 1f else 0.52f),
+                    0.40f to colors.outline.copy(alpha = if (light) 0.16f else 0.14f),
+                    0.70f to colors.primary.copy(alpha = if (light) 0.10f else 0.14f),
+                    1f to Color.White.copy(alpha = if (light) 0.96f else 0.36f)
+                ), CircleShape))
+
             Box(Modifier.fillMaxSize().padding(6.dp)
                 .pointerInput(Unit) {
                     awaitEachGesture {
@@ -775,21 +831,66 @@ private fun WeaoBottomBar(
                     )
                 }
             ) {
-                Box(Modifier.offset { IntOffset(x.roundToInt(), 0) }
-                    .size(tabWidth, 56.dp)
+                // Liquid Glass active bubble droplet: expands and stretches organically in flight
+                val bubbleCenterX = (x + trailX) * 0.5f
+                val extraW = if (reduceMotion) 0f else stretchPx * 0.55f
+                Box(Modifier
+                    .offset { IntOffset((bubbleCenterX - extraW * 0.5f).roundToInt(), 0) }
+                    .size(
+                        width = tabWidth + with(density) { extraW.toDp() },
+                        height = 56.dp
+                    )
                     .graphicsLayer {
-                        scaleX = 1f + 0.035f * lift
-                        scaleY = 1f + 0.10f * lift
+                        scaleX = 1f + 0.045f * lift + stretchRatio * 0.14f
+                        scaleY = 1f + 0.11f * lift - stretchRatio * 0.07f
                     }
+                    .shadow(
+                        elevation = (4f + 6f * lift).dp,
+                        shape = CircleShape,
+                        clip = false,
+                        ambientColor = accent.copy(alpha = if (light) 0.18f else 0.34f),
+                        spotColor = Color.Black.copy(alpha = if (light) 0.14f else 0.38f)
+                    )
                     .clip(CircleShape)
-                    .background(Brush.linearGradient(listOf(
-                        accent.copy(alpha = if (light) 0.18f else 0.36f),
-                        accent.copy(alpha = if (light) 0.10f else 0.15f)
+                    .background(Brush.verticalGradient(listOf(
+                        Color.White.copy(alpha = if (light) 0.62f + 0.18f * lift else 0.16f + 0.08f * lift),
+                        accent.copy(alpha = if (light) 0.14f else 0.28f),
+                        accent.copy(alpha = if (light) 0.10f else 0.18f)
                     )))
-                    .border(1.dp, Brush.linearGradient(listOf(
-                        Color.White.copy(alpha = 0.55f), accent.copy(alpha = 0.07f),
-                        accent.copy(alpha = 0.43f)
-                    )), CircleShape))
+                    .drawBehind {
+                        // Convex inner glass dome highlight at top of droplet
+                        drawCircle(
+                            brush = Brush.radialGradient(
+                                colors = listOf(
+                                    Color.White.copy(alpha = if (light) 0.55f else 0.26f),
+                                    Color.Transparent
+                                ),
+                                center = Offset(size.width * 0.36f, size.height * 0.08f),
+                                radius = size.width * 0.58f
+                            ),
+                            radius = size.width * 0.58f,
+                            center = Offset(size.width * 0.36f, size.height * 0.08f)
+                        )
+                        // Subtle chromatic bottom caustic glow
+                        drawCircle(
+                            brush = Brush.radialGradient(
+                                colors = listOf(
+                                    accent.copy(alpha = if (light) 0.20f else 0.34f),
+                                    Color.Transparent
+                                ),
+                                center = Offset(size.width * 0.64f, size.height * 1.02f),
+                                radius = size.width * 0.54f
+                            ),
+                            radius = size.width * 0.54f,
+                            center = Offset(size.width * 0.64f, size.height * 1.02f)
+                        )
+                    }
+                    .border(1.dp, Brush.linearGradient(
+                        0f to Color.White.copy(alpha = if (light) 0.96f else 0.66f),
+                        0.38f to Color.White.copy(alpha = if (light) 0.34f else 0.14f),
+                        0.68f to accent.copy(alpha = if (light) 0.22f else 0.30f),
+                        1f to Color.White.copy(alpha = if (light) 0.80f else 0.44f)
+                    ), CircleShape))
                 Row(Modifier.fillMaxSize()) {
                     tabs.forEachIndexed { index, tab ->
                         val active = index == activeIndex
@@ -797,10 +898,29 @@ private fun WeaoBottomBar(
                             if (active) {
                                 if (light) accent else androidx.compose.ui.graphics.lerp(accent, Color.White, 0.39f)
                             } else ink.copy(alpha = 0.78f),
-                            animationSpec = if (reduceMotion) snap() else tween(175), label = "tabInk"
+                            animationSpec = if (reduceMotion) snap() else tween(190, easing = IosMotion.Smooth),
+                            label = "tabInk"
                         )
-                        val scale by animateFloatAsState(if (active) 1.09f else 1f,
-                            animationSpec = motion, label = "tabIcon")
+                        val scale by animateFloatAsState(
+                            targetValue = if (active) (1.10f + 0.04f * lift) else 1f,
+                            animationSpec = lensBounce,
+                            label = "tabIcon"
+                        )
+                        var iconPop by remember { mutableStateOf(0f) }
+                        LaunchedEffect(active, reduceMotion) {
+                            if (active && !reduceMotion) {
+                                iconPop = -2.2f
+                                delay(95)
+                                iconPop = 0f
+                            } else {
+                                iconPop = 0f
+                            }
+                        }
+                        val iconLiftY by animateFloatAsState(
+                            targetValue = iconPop,
+                            animationSpec = lensBounce,
+                            label = "tabIconLift"
+                        )
                         Column(
                             modifier = Modifier.weight(1f).fillMaxHeight()
                                 .semantics { selected = index == selectedIndex }
@@ -814,6 +934,7 @@ private fun WeaoBottomBar(
                                 modifier = Modifier.size(23.dp).graphicsLayer {
                                     scaleX = scale
                                     scaleY = scale
+                                    translationY = with(density) { iconLiftY.dp.toPx() }
                                 })
                             Spacer(Modifier.height(2.dp))
                             Text(stringResource(tab.labelRes), fontSize = 10.sp, lineHeight = 12.sp,

@@ -520,6 +520,10 @@
     <string name="text_size_large">Büyük</string>
     <string name="reduce_motion_title">Hareketi azalt</string>
     <string name="reduce_motion_subtitle">Daha sakin bir arayüz için arka plan parıltısını, nabızları ve yumuşak geçişleri kapatır</string>
+    <string name="log_1_10_30_tagline">Arayüz cilası</string>
+    <string name="log_1_10_30_body">iOS tarzı anahtarlar, birleşik Liquid Glass alt panelleri, Betiklerde yüzen cam arama ve ikincil ekranlarda yuvarlak cam düğmeler.</string>
+    <string name="log_1_10_29_tagline">Akıcı animasyonlar</string>
+    <string name="log_1_10_29_body">iOS Liquid Glass tarzında animasyonlar ve baloncuklar geliştirildi: akıcı yaylar, esnek gezinme ve seçici lensleri ve parlak yüzen cam küreler.</string>
     <string name="log_1_10_28_tagline">Yeni tasarım</string>
     <string name="log_1_10_28_body">Uygulamanın tasarımı iOS Liquid Glass tarzında tamamen yenilendi.</string>
     <string name="log_1_10_27_tagline">Hatalar giderildi</string>

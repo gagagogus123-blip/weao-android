@@ -1,9 +1,9 @@
 package gg.weao.companion.ui.screens
 
 import androidx.compose.animation.AnimatedContent
-import androidx.compose.animation.core.Spring
 import androidx.compose.animation.animateColorAsState
-import androidx.compose.animation.core.animateDpAsState
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -12,7 +12,12 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
+import androidx.compose.foundation.gestures.waitForUpOrCancellation
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -54,6 +59,7 @@ import androidx.compose.runtime.Composable
 import gg.weao.companion.ui.components.glass
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -63,10 +69,17 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
@@ -83,16 +96,21 @@ import gg.weao.companion.data.RobloxVersions
 import gg.weao.companion.ui.components.CachedBanner
 import gg.weao.companion.ui.components.EmptyState
 import gg.weao.companion.ui.components.ErrorBanner
+import gg.weao.companion.ui.theme.IosMotion
+import gg.weao.companion.ui.theme.LocalReduceMotion
 import gg.weao.companion.ui.theme.MontserratFamily
 import gg.weao.companion.ui.theme.WEAOAmber
 import gg.weao.companion.ui.theme.WEAOBlue
 import gg.weao.companion.ui.theme.WEAOGreen
 import gg.weao.companion.ui.theme.WEAOPurple
+import gg.weao.companion.ui.theme.isLightTheme
 import gg.weao.companion.util.WeaoDates
 import gg.weao.companion.util.copyToClipboard
 import gg.weao.companion.util.openUrl
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlin.math.abs
+import kotlin.math.roundToInt
 
 private enum class VersionTab(val labelRes: Int, val noteRes: Int) {
     CURRENT(R.string.tab_current, R.string.current_note),
@@ -120,6 +138,7 @@ fun VersionsScreen(
     }
     val linkError = stringResource(R.string.open_link_error)
     val justNow = stringResource(R.string.just_now)
+    val reduceMotion = LocalReduceMotion.current
     val syncText = state.lastSync?.let { timestamp ->
         val relative = if (System.currentTimeMillis() - timestamp < 60_000L) {
             justNow
@@ -270,26 +289,34 @@ fun VersionsScreen(
                         }
                     } else {
                         platforms.forEach { platform ->
-                            item(key = "version_${platform.name}") {
-                                VersionCard(
-                                    platform = platform,
-                                    entry = versions.entries.getValue(platform),
-                                    onCopy = { hash ->
-                                        copyToClipboard(context, "version", hash)
-                                        scope.launch {
-                                            snackbarHostState.showSnackbar(
-                                                resources.getString(R.string.hash_copied)
-                                            )
-                                        }
-                                    },
-                                    onOpenRdd = { url ->
-                                        openUrl(context, url) {
+                            item(key = "version_${tab.name}_${platform.name}") {
+                                Box(
+                                    modifier = Modifier.animateItem(
+                                        fadeInSpec = if (reduceMotion) snap() else tween(220, easing = IosMotion.Decelerate),
+                                        placementSpec = if (reduceMotion) snap() else IosMotion.smoothSpring(),
+                                        fadeOutSpec = if (reduceMotion) snap() else tween(140, easing = IosMotion.Smooth)
+                                    )
+                                ) {
+                                    VersionCard(
+                                        platform = platform,
+                                        entry = versions.entries.getValue(platform),
+                                        onCopy = { hash ->
+                                            copyToClipboard(context, "version", hash)
                                             scope.launch {
-                                                snackbarHostState.showSnackbar(linkError)
+                                                snackbarHostState.showSnackbar(
+                                                    resources.getString(R.string.hash_copied)
+                                                )
+                                            }
+                                        },
+                                        onOpenRdd = { url ->
+                                            openUrl(context, url) {
+                                                scope.launch {
+                                                    snackbarHostState.showSnackbar(linkError)
+                                                }
                                             }
                                         }
-                                    }
-                                )
+                                    )
+                                }
                             }
                         }
                     }
@@ -332,55 +359,163 @@ private fun VersionTabs(
     onSelect: (Int) -> Unit
 ) {
     val haptic = LocalHapticFeedback.current
+    val density = LocalDensity.current
+    val reduceMotion = LocalReduceMotion.current
+    val light = isLightTheme()
+    val colors = MaterialTheme.colorScheme
+    val accent = colors.primary
+    var dragging by remember { mutableStateOf(false) }
+    var dragTarget by remember { mutableIntStateOf(selectedIndex) }
+    var dragX by remember { mutableFloatStateOf(0f) }
+    var pressed by remember { mutableStateOf(false) }
+    val motion = if (reduceMotion) snap<Float>() else IosMotion.snappySpring()
+
     Box(Modifier.glass(elevation = 4.dp)) {
         BoxWithConstraints(
             modifier = Modifier
                 .padding(4.dp)
                 .fillMaxWidth()
+                .height(40.dp)
         ) {
             val tabWidth = maxWidth / tabs.size
-            val indicatorOffset by animateDpAsState(
-                targetValue = tabWidth * selectedIndex,
-                animationSpec = spring(
-                    dampingRatio = Spring.DampingRatioNoBouncy,
-                    stiffness = Spring.StiffnessMediumLow
-                ),
-                label = "versionTabIndicator"
+            val step = with(density) { tabWidth.toPx() }
+            val maxX = step * tabs.lastIndex
+            val activeIndex = if (dragging) dragTarget else selectedIndex
+            val targetX = if (dragging) dragX else selectedIndex * step
+            val x by animateFloatAsState(
+                targetValue = targetX,
+                animationSpec = if (dragging) snap() else motion,
+                label = "versionTabLensX"
             )
+            val trailX by animateFloatAsState(
+                targetValue = targetX,
+                animationSpec = if (reduceMotion) snap() else spring(
+                    dampingRatio = 0.72f,
+                    stiffness = 300f
+                ),
+                label = "versionTabLensTrail"
+            )
+            val lift by animateFloatAsState(
+                targetValue = if (pressed || dragging) 1f else 0f,
+                animationSpec = motion,
+                label = "versionTabLift"
+            )
+            val stretchPx = abs(x - trailX)
+            val stretchRatio = if (step > 0f) (stretchPx / step).coerceIn(0f, 0.45f) else 0f
+            val centerX = (x + trailX) * 0.5f
+            val extraW = if (reduceMotion) 0f else stretchPx * 0.50f
+
             Box(
                 Modifier
-                    .offset { IntOffset(indicatorOffset.roundToPx(), 0) }
-                    .width(tabWidth)
-                    .height(38.dp)
-                    .clip(RoundedCornerShape(50))
-                    .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.19f))
-            )
-            Row(modifier = Modifier.fillMaxWidth()) {
-                tabs.forEachIndexed { index, tab ->
-                    val selected = index == selectedIndex
-                    val contentColor by animateColorAsState(
-                        targetValue = if (selected) MaterialTheme.colorScheme.primary
-                        else MaterialTheme.colorScheme.onSurfaceVariant,
-                        animationSpec = tween(180),
-                        label = "versionTabColor"
-                    )
-                    Box(
-                        modifier = Modifier
-                            .weight(1f)
-                            .height(38.dp)
-                            .clip(RoundedCornerShape(50))
-                            .clickable {
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                onSelect(index)
+                    .fillMaxSize()
+                    .pointerInput(Unit) {
+                        awaitEachGesture {
+                            awaitFirstDown(requireUnconsumed = false)
+                            pressed = true
+                            try { waitForUpOrCancellation() } finally { pressed = false }
+                        }
+                    }
+                    .pointerInput(step, selectedIndex, tabs.size) {
+                        detectHorizontalDragGestures(
+                            onDragStart = {
+                                dragging = true
+                                dragTarget = selectedIndex
+                                dragX = (it.x - step / 2f).coerceIn(0f, maxX)
                             },
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Text(
-                            text = stringResource(tab.labelRes),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = contentColor,
-                            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium
+                            onHorizontalDrag = { change, _ ->
+                                change.consume()
+                                dragX = (change.position.x - step / 2f).coerceIn(0f, maxX)
+                                val next = (dragX / step).roundToInt().coerceIn(tabs.indices)
+                                if (next != dragTarget) {
+                                    dragTarget = next
+                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                }
+                            },
+                            onDragCancel = { dragging = false },
+                            onDragEnd = {
+                                dragging = false
+                                onSelect(dragTarget)
+                            }
                         )
+                    }
+            ) {
+                // Sliding Liquid Glass bubble pill
+                Box(
+                    Modifier
+                        .offset { IntOffset((centerX - extraW * 0.5f).roundToInt(), 0) }
+                        .width(tabWidth + with(density) { extraW.toDp() })
+                        .height(40.dp)
+                        .graphicsLayer {
+                            scaleX = 1f + 0.03f * lift + stretchRatio * 0.12f
+                            scaleY = 1f + 0.07f * lift - stretchRatio * 0.05f
+                        }
+                        .shadow(
+                            elevation = (2f + 4f * lift).dp,
+                            shape = CircleShape,
+                            clip = false,
+                            ambientColor = accent.copy(alpha = if (light) 0.16f else 0.30f),
+                            spotColor = Color.Black.copy(alpha = if (light) 0.12f else 0.32f)
+                        )
+                        .clip(CircleShape)
+                        .background(
+                            Brush.verticalGradient(
+                                listOf(
+                                    Color.White.copy(alpha = if (light) 0.66f else 0.16f),
+                                    accent.copy(alpha = if (light) 0.14f else 0.28f),
+                                    accent.copy(alpha = if (light) 0.11f else 0.20f)
+                                )
+                            )
+                        )
+                        .drawBehind {
+                            drawCircle(
+                                brush = Brush.radialGradient(
+                                    listOf(
+                                        Color.White.copy(alpha = if (light) 0.50f else 0.22f),
+                                        Color.Transparent
+                                    ),
+                                    center = Offset(size.width * 0.35f, size.height * 0.10f),
+                                    radius = size.width * 0.56f
+                                ),
+                                radius = size.width * 0.56f,
+                                center = Offset(size.width * 0.35f, size.height * 0.10f)
+                            )
+                        }
+                        .border(
+                            width = 0.9.dp,
+                            brush = Brush.linearGradient(
+                                0f to Color.White.copy(alpha = if (light) 0.96f else 0.56f),
+                                0.5f to accent.copy(alpha = if (light) 0.16f else 0.24f),
+                                1f to Color.White.copy(alpha = if (light) 0.80f else 0.38f)
+                            ),
+                            shape = CircleShape
+                        )
+                )
+                Row(modifier = Modifier.fillMaxSize()) {
+                    tabs.forEachIndexed { index, tab ->
+                        val selected = index == activeIndex
+                        val contentColor by animateColorAsState(
+                            targetValue = if (selected) colors.primary else colors.onSurfaceVariant,
+                            animationSpec = if (reduceMotion) snap() else tween(180, easing = IosMotion.Smooth),
+                            label = "versionTabColor"
+                        )
+                        Box(
+                            modifier = Modifier
+                                .weight(1f)
+                                .height(40.dp)
+                                .clip(CircleShape)
+                                .clickable(interactionSource = null, indication = null) {
+                                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    onSelect(index)
+                                },
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Text(
+                                text = stringResource(tab.labelRes),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = contentColor,
+                                fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium
+                            )
+                        }
                     }
                 }
             }

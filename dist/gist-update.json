@@ -1,7 +1,7 @@
 {
-    "changelog": "Полностью обновлён дизайн приложения в стиле iOS Liquid Glass.",
-    "url": "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.28/WEAO.apk",
-    "versionCode": 60,
-    "versionName": "1.10.28",
-    "sha256": "488EA3A88E9D01BBEF669CC5F388ACCA57A06B8F823E7C5D0A0B0A63A2D8A6C6"
+    "changelog": "Полировка iOS Liquid Glass: белые переключатели в стиле iOS, единые шторки Liquid Glass, стеклянный поиск в «Скриптах» и круглые стеклянные кнопки на дополнительных экранах.",
+    "url": "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.30/WEAO.apk",
+    "versionCode": 62,
+    "versionName": "1.10.30",
+    "sha256": "3EC7F9FA77D12FC4C1419C683611104B6392E5569AFE91B8D7F38BE591B35B85"
 }

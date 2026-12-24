@@ -520,6 +520,10 @@
     <string name="text_size_large">Groß</string>
     <string name="reduce_motion_title">Bewegung reduzieren</string>
     <string name="reduce_motion_subtitle">Deaktiviert Hintergrundglühen, Pulse und sanfte Übergänge für eine ruhigere Oberfläche</string>
+    <string name="log_1_10_30_tagline">Feinschliff</string>
+    <string name="log_1_10_30_body">Schalter im iOS-Stil, einheitliche Liquid-Glass-Bottom-Sheets, schwebende Glassuche in Skripten und runde Glasbuttons auf Nebenbildschirmen.</string>
+    <string name="log_1_10_29_tagline">Flüssige Animationen</string>
+    <string name="log_1_10_29_body">Animationen und Blasen im Stil von iOS Liquid Glass verfeinert: geschmeidige Federn, elastische Navigations- und Segmentlinsen sowie leuchtende schwebende Glaskugeln.</string>
     <string name="log_1_10_28_tagline">Neues Design</string>
     <string name="log_1_10_28_body">Das Design der gesamten App wurde im Stil von iOS Liquid Glass überarbeitet.</string>
     <string name="log_1_10_27_tagline">Fehler behoben</string>

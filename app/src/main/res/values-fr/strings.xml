@@ -520,6 +520,10 @@
     <string name="text_size_large">Grand</string>
     <string name="reduce_motion_title">Réduire les animations</string>
     <string name="reduce_motion_subtitle">Désactive la lueur de fond, les pulsations et les transitions fluides pour une interface plus calme</string>
+    <string name="log_1_10_30_tagline">Finitions de l’interface</string>
+    <string name="log_1_10_30_body">Interrupteurs style iOS, feuilles Liquid Glass unifiées, recherche en verre flottante dans Scripts et boutons circulaires en verre sur les écrans secondaires.</string>
+    <string name="log_1_10_29_tagline">Animations fluides</string>
+    <string name="log_1_10_29_body">Animations et bulles améliorées dans le style Liquid Glass d’iOS : ressorts fluides, lentille élastique pour la barre et les sélecteurs, sphères de verre lumineuses.</string>
     <string name="log_1_10_28_tagline">Nouvelle apparence</string>
     <string name="log_1_10_28_body">Toute l’appli a été repensée dans le style Liquid Glass d’iOS.</string>
     <string name="log_1_10_27_tagline">Bugs corrigés</string>

@@ -66,6 +66,7 @@ import androidx.compose.ui.unit.sp
 import androidx.core.view.WindowCompat
 import gg.weao.companion.BuildConfig
 import gg.weao.companion.R
+import gg.weao.companion.ui.theme.IosMotion
 import gg.weao.companion.ui.theme.LocalReduceMotion
 import gg.weao.companion.ui.theme.motionAwareFloat
 import kotlinx.coroutines.delay
@@ -123,10 +124,19 @@ fun LaunchScreen(
         initialValue = 0.35f,
         targetValue = 1f,
         animationSpec = infiniteRepeatable(
-            animation = tween(1400, easing = FastOutSlowInEasing),
+            animation = tween(1600, easing = IosMotion.Smooth),
             repeatMode = RepeatMode.Reverse
         ),
         label = "launchSparkle"
+    )
+    val drift by transition.motionAwareFloat(
+        initialValue = 0f,
+        targetValue = 1f,
+        animationSpec = infiniteRepeatable(
+            animation = tween(9200, easing = IosMotion.Smooth),
+            repeatMode = RepeatMode.Reverse
+        ),
+        label = "launchDrift"
     )
     val barShift by transition.motionAwareFloat(
         initialValue = 0.35f,
@@ -176,12 +186,39 @@ fun LaunchScreen(
                 center = center
             )
 
-            lens(Offset(size.width * 0.12f, size.height * 0.22f), size.width * 0.26f,
-                accent, secondary, light)
-            lens(Offset(size.width * 0.90f, size.height * 0.74f), size.width * 0.33f,
-                secondary, accent, light)
-            lens(Offset(size.width * 0.79f, size.height * (0.18f + 0.02f * sparkle)),
-                size.width * 0.085f, secondary, accent, light)
+            lens(
+                center = Offset(
+                    size.width * (0.12f + (drift - 0.5f) * 0.06f),
+                    size.height * (0.21f - (drift - 0.5f) * 0.04f)
+                ),
+                r = size.width * (0.25f + (glow - 0.55f) * 0.025f),
+                hue = accent,
+                gleam = secondary,
+                light = light,
+                glintAngle = -26f + (drift - 0.5f) * 20f
+            )
+            lens(
+                center = Offset(
+                    size.width * (0.90f - (drift - 0.5f) * 0.05f),
+                    size.height * (0.75f + (drift - 0.5f) * 0.045f)
+                ),
+                r = size.width * (0.33f - (glow - 0.55f) * 0.02f),
+                hue = secondary,
+                gleam = accent,
+                light = light,
+                glintAngle = -18f - (drift - 0.5f) * 18f
+            )
+            lens(
+                center = Offset(
+                    size.width * (0.79f + (drift - 0.5f) * 0.07f),
+                    size.height * (0.18f + 0.028f * sparkle)
+                ),
+                r = size.width * (0.082f + 0.008f * sparkle),
+                hue = secondary,
+                gleam = accent,
+                light = light,
+                glintAngle = -34f + (sparkle - 0.5f) * 24f
+            )
         }
 
         Column(

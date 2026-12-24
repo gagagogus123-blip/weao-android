@@ -24,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import gg.weao.companion.ui.components.LaunchScreen
+import gg.weao.companion.ui.theme.IosMotion
 import gg.weao.companion.ui.theme.WeaoTheme
 import gg.weao.companion.util.WeaoDates
 import kotlinx.coroutines.delay
@@ -81,9 +82,9 @@ class MainActivity : AppCompatActivity() {
                         exit = if (reduceMotion) {
                             ExitTransition.None
                         } else {
-                            fadeOut(tween(480)) + scaleOut(
-                                targetScale = 1.03f,
-                                animationSpec = tween(520)
+                            fadeOut(tween(420, easing = IosMotion.Decelerate)) + scaleOut(
+                                targetScale = 1.055f,
+                                animationSpec = tween(480, easing = IosMotion.Decelerate)
                             )
                         }
                     ) {

@@ -1,8 +1,14 @@
 package gg.weao.companion.ui.screens
 
 import android.content.ClipboardManager
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.interaction.MutableInteractionSource
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -53,7 +59,13 @@ import androidx.compose.material3.TextButton
 import androidx.compose.material3.SheetValue
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import gg.weao.companion.ui.components.WeaoSheetShape
 import gg.weao.companion.ui.components.glass
+import gg.weao.companion.ui.components.weaoSheetContainerColor
+import gg.weao.companion.ui.components.weaoSheetScrimColor
+import gg.weao.companion.ui.theme.IosMotion
+import gg.weao.companion.ui.theme.LocalReduceMotion
+import gg.weao.companion.ui.theme.iosPressScale
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -92,6 +104,7 @@ fun ScriptsScreen(
     val resources = androidx.compose.ui.platform.LocalResources.current
     val scope = rememberCoroutineScope()
     val focusManager = LocalFocusManager.current
+    val reduceMotion = LocalReduceMotion.current
     var query by rememberSaveable { mutableStateOf("") }
     var editorOpen by remember { mutableStateOf(false) }
     var editingScript by remember { mutableStateOf<SavedScript?>(null) }
@@ -152,8 +165,7 @@ fun ScriptsScreen(
                     Box(
                         modifier = Modifier
                             .size(44.dp)
-                            .clip(RoundedCornerShape(13.dp))
-                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)),
+                            .glass(RoundedCornerShape(14.dp), tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.14f)),
                         contentAlignment = Alignment.Center
                     ) {
                         Icon(
@@ -179,50 +191,77 @@ fun ScriptsScreen(
                     }
                     Box(
                         modifier = Modifier
-                            .clip(CircleShape)
-                            .background(MaterialTheme.colorScheme.surfaceVariant)
-                            .padding(horizontal = 9.dp, vertical = 4.dp)
+                            .glass()
+                            .padding(horizontal = 11.dp, vertical = 5.dp)
                     ) {
                         Text(
                             text = stringResource(R.string.scripts_count, scripts.size),
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.SemiBold
                         )
                     }
                 }
             }
 
             item(key = "search") {
-                OutlinedTextField(
-                    value = query,
-                    onValueChange = { query = it },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    shape = CircleShape,
-                    placeholder = { Text(stringResource(R.string.scripts_search_hint)) },
-                    leadingIcon = {
-                        Icon(
-                            imageVector = Icons.Rounded.Search,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
-                    },
-                    trailingIcon = {
-                        if (query.isNotEmpty()) {
-                            IconButton(onClick = { query = "" }) {
-                                Icon(
-                                    imageVector = Icons.Rounded.Close,
-                                    contentDescription = stringResource(R.string.clear_search),
-                                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                                )
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(50.dp)
+                        .glass(elevation = 4.dp)
+                        .padding(horizontal = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Search,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(Modifier.width(8.dp))
+                    BasicTextField(
+                        value = query,
+                        onValueChange = { query = it },
+                        singleLine = true,
+                        textStyle = MaterialTheme.typography.bodyMedium.copy(
+                            color = MaterialTheme.colorScheme.onSurface
+                        ),
+                        cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                        keyboardActions = KeyboardActions(
+                            onSearch = { focusManager.clearFocus() }
+                        ),
+                        modifier = Modifier.weight(1f),
+                        decorationBox = { innerTextField ->
+                            Box(contentAlignment = Alignment.CenterStart) {
+                                if (query.isEmpty()) {
+                                    Text(
+                                        text = stringResource(R.string.scripts_search_hint),
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        maxLines = 1,
+                                        overflow = TextOverflow.Ellipsis
+                                    )
+                                }
+                                innerTextField()
                             }
                         }
-                    },
-                    keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
-                    keyboardActions = KeyboardActions(
-                        onSearch = { focusManager.clearFocus() }
                     )
-                )
+                    if (query.isNotEmpty()) {
+                        IconButton(
+                            onClick = { query = "" },
+                            modifier = Modifier.size(28.dp)
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.Close,
+                                contentDescription = stringResource(R.string.clear_search),
+                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                modifier = Modifier.size(16.dp)
+                            )
+                        }
+                    }
+                }
             }
 
             if (scripts.isEmpty()) {
@@ -243,7 +282,11 @@ fun ScriptsScreen(
                 items(filtered, key = { it.id }) { script ->
                     ScriptCard(
                         script = script,
-                        modifier = Modifier.animateItem(),
+                        modifier = Modifier.animateItem(
+                            fadeInSpec = if (reduceMotion) snap() else tween(220, easing = IosMotion.Decelerate),
+                            placementSpec = if (reduceMotion) snap() else IosMotion.smoothSpring(),
+                            fadeOutSpec = if (reduceMotion) snap() else tween(160, easing = IosMotion.Smooth)
+                        ),
                         onOpen = {
                             focusManager.clearFocus()
                             editingScript = script
@@ -332,11 +375,17 @@ private fun ScriptCard(
     onDelete: () -> Unit
 ) {
     val relative = WeaoDates.relativeLower(script.updatedAt)
+    val interaction = remember { MutableInteractionSource() }
     Surface(
         modifier = modifier
             .fillMaxWidth()
+            .iosPressScale(interaction, pressedScale = 0.974f, label = "scriptCardPress")
             .glass(MaterialTheme.shapes.large, elevation = 4.dp)
-            .clickable(onClick = onOpen),
+            .clickable(
+                interactionSource = interaction,
+                indication = LocalIndication.current,
+                onClick = onOpen
+            ),
         shape = MaterialTheme.shapes.large,
         color = Color.Transparent
     ) {
@@ -507,7 +556,9 @@ private fun ScriptEditorSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.surface
+        shape = WeaoSheetShape,
+        containerColor = weaoSheetContainerColor(),
+        scrimColor = weaoSheetScrimColor()
     ) {
         Column(
             modifier = Modifier

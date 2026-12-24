@@ -69,7 +69,9 @@ fun FilterSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow
+        shape = WeaoSheetShape,
+        containerColor = weaoSheetContainerColor(),
+        scrimColor = weaoSheetScrimColor()
     ) {
         Column(
             modifier = Modifier
@@ -401,7 +403,7 @@ private fun FilterToggle(
                 modifier = Modifier.weight(1f)
             )
             Spacer(Modifier.width(8.dp))
-            Switch(
+            WeaoSwitch(
                 checked = checked,
                 onCheckedChange = onCheckedChange
             )

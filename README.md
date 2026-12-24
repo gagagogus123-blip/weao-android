@@ -1,257 +1,150 @@
 <p align="center">
-  <img src="docs/assets/banner.png" alt="WEAO Companion — неофициальный Android-клиент WEAO" width="100%">
+  <img src="docs/assets/banner.png" alt="WEAO Companion — iOS Liquid Glass Android client" width="100%">
 </p>
 
 <h1 align="center">WEAO Companion для Android</h1>
 
 <p align="center">
-  Нативный клиент трекера <b>WhatExpsAre.Online</b> на Kotlin + Jetpack Compose.<br>
-  Статусы эксплойтов, версии Roblox, сравнение, цены и обновления — в одном приложении.
+  Нативный клиент трекера <b>WhatExpsAre.Online</b> в стиле <b>iOS Liquid Glass</b> на Kotlin + Jetpack Compose.<br>
+  Статусы эксплойтов, версии Roblox, сравнение, библиотека скриптов, цены и автообновления.
 </p>
 
 <p align="center">
   <a href="https://github.com/gagagogus123-blip/weao-android/releases/latest">
-    <img src="https://img.shields.io/github/v/release/gagagogus123-blip/weao-android?style=flat-square&color=22c55e" alt="Latest release">
+    <img src="https://img.shields.io/github/v/release/gagagogus123-blip/weao-android?style=for-the-badge&color=64A9FF&labelColor=0D1730" alt="Latest release">
   </a>
   <a href="https://github.com/gagagogus123-blip/weao-android/releases">
-    <img src="https://img.shields.io/github/downloads/gagagogus123-blip/weao-android/total?style=flat-square&color=22c55e" alt="Downloads">
+    <img src="https://img.shields.io/github/downloads/gagagogus123-blip/weao-android/total?style=for-the-badge&color=37D88A&labelColor=0D1730" alt="Downloads">
   </a>
   <a href="LICENSE">
-    <img src="https://img.shields.io/badge/license-MIT-blue?style=flat-square" alt="MIT License">
+    <img src="https://img.shields.io/badge/license-MIT-A78BFA?style=for-the-badge&labelColor=0D1730" alt="MIT License">
   </a>
   <a href="https://developer.android.com/about/versions/oreo">
-    <img src="https://img.shields.io/badge/Android-8.0%2B-3DDC84?style=flat-square&logo=android&logoColor=white" alt="Android 8.0+">
+    <img src="https://img.shields.io/badge/Android-8.0%2B-37D88A?style=for-the-badge&logo=android&logoColor=white&labelColor=0D1730" alt="Android 8.0+">
   </a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/gagagogus123-blip/weao-android/releases/latest">
-    <img src="https://img.shields.io/badge/Скачать_APK-22C55E?style=for-the-badge&logo=android&logoColor=white" alt="Скачать APK">
+  <a href="https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk">
+    <img src="https://img.shields.io/badge/Скачать_WEAO.apk_(v1.10.30)-64A9FF?style=for-the-badge&logo=android&logoColor=06132B" alt="Скачать APK">
   </a>
   &nbsp;
   <a href="https://gagagogus123-blip.github.io/weao-android/">
-    <img src="https://img.shields.io/badge/Сайт-0F172A?style=for-the-badge&logo=githubpages&logoColor=white" alt="Сайт">
+    <img src="https://img.shields.io/badge/Открыть_сайт-162444?style=for-the-badge&logo=githubpages&logoColor=white" alt="Сайт">
   </a>
   &nbsp;
   <a href="README.en.md">
-    <img src="https://img.shields.io/badge/English-README-6B7280?style=for-the-badge" alt="English README">
+    <img src="https://img.shields.io/badge/English-README-223254?style=for-the-badge" alt="English README">
   </a>
 </p>
 
-> **Неофициальный клиент.** Не связан с WEAO, Vienna Softworks или Roblox. Названия, логотипы и данные принадлежат их владельцам. Приложение не является чит-клиентом или экзекутором: оно не внедряется в Roblox, не обходит античит и не исполняет скрипты. Это информационный трекер публичных данных.
+> **Неофициальный клиент.** Не связан с WEAO, Vienna Softworks или Roblox. Названия, логотипы и данные принадлежат их владельцам. Приложение не внедряется в Roblox, не обходит античит и не исполняет скрипты — это информационный трекер публичных данных.
 
 ---
 
-## Что это?
+## Что нового в 1.10.30
 
-**WEAO Companion** — нативное Android-приложение для просмотра публичного трекера **WhatExpsAre.Online** ([weao.gg](https://weao.gg)). Это не WebView-обёртка: интерфейс полностью написан на Kotlin и Jetpack Compose, с офлайн-кэшем, анимациями, темами и **восемью языками интерфейса**.
+- **Полировка iOS Liquid Glass:** переключатели `WeaoSwitch` с белым бегунком в стиле iOS, единые скруглённые шторки Liquid Glass (`32dp`) с полупрозрачным scrim.
+- **Стеклянный интерфейс на всех экранах:** плавающий стеклянный поиск и бэджи в «Скриптах», круглые стеклянные кнопки в шапках «Сравнения», «Ключей за рубли», «FunPay» и «Свайп-колоды».
+- **Жидкие анимации (1.10.29):** пружины `IosMotion`, эластичная перетаскиваемая линза нижней панели и `VersionTabs` с бегущим бликом, независимые оптические сферы с многослойным мягким затуханием бликов.
 
-Приложение показывает статусы эксплойтов, версии Roblox, цены, обнаружение, рекомендации и позволяет сравнивать записи. Оно **не продаёт ключи**, не содержит читов и не выполняет сторонний код — только отображает публичные данные и ссылки на сайты авторов.
+## Скриншоты (v1.10.30 — iOS Liquid Glass)
+
+| Эксплойты | Версии Roblox | Скрипты |
+| :---: | :---: | :---: |
+| <img src="screenshots/liquid-exploits.png" alt="Эксплойты" width="260"> | <img src="screenshots/liquid-versions.png" alt="Версии Roblox" width="260"> | <img src="screenshots/liquid-scripts.png" alt="Скрипты" width="260"> |
+
+| Настройки и переключатели iOS | Акцентные пузыри | «Что нового» |
+| :---: | :---: | :---: |
+| <img src="screenshots/liquid-more.png" alt="Настройки" width="260"> | <img src="screenshots/liquid-accents.png" alt="Акцентные пузыри" width="260"> | <img src="screenshots/liquid-whats-new.png" alt="Что нового" width="260"> |
+
+Больше кадров — в папке [`screenshots/`](screenshots/) и на [сайте проекта](https://gagagogus123-blip.github.io/weao-android/).
 
 ## Возможности
 
-- **Статусы и обнаружение.** Обновлён/не обновлён, обнаружен/не обнаружен, UNC и sUNC, причина обнаружения.
-- **Рекомендация 0–100.** Оценка внутри категории, лидер раздела и разбор факторов — без гарантий «безопасности».
-- **Цены и выгода.** Бесплатные и платные, примерная цена за день, сравнение с лидером.
-- **Версии Roblox.** Windows, Mac, Android и iOS: актуальные версии, хеши и ссылки RDD.
-- **Сравнение.** Два эксплойта рядом: цена, обновление, обнаружение, ключи, UNC/sUNC и возможности.
-- **Свайп-колода.** Быстрый просмотр карточек и добавление в избранное в полном режиме.
-- **Избранное, история и заметки.** Всё хранится локально на устройстве.
-- **8 языков.** Английский, русский, испанский, португальский, немецкий, французский, турецкий и украинский. Полностью переведены экраны, история What’s New, FunPay и ключи за рубли. В разделе «Ещё» можно выбрать системный язык или любой из восьми независимо от Android; выбор сохраняется. Если перевода нет — English.
-- **Размер текста.** Компактный 92%, стандартный 100% и крупный 112%. Масштаб применяется сразу ко всему интерфейсу без изменения сетки и отступов; выбор сохраняется.
-- **Уменьшить анимации.** Отдельный переключатель отключает фоновое свечение, пульсы, плавающие эффекты и плавные переходы. Интерфейс становится спокойнее; выбор сохраняется.
-- **Живой интерфейс.** Анимированные полосы рекомендаций, мягкое свечение карточек, пульс LIVE, фокус поиска, парящая шапка и пружинистые иконки вкладок.
-- **Ярлыки приложения.** Долгое нажатие на иконку открывает «Эксплойты», «Версии», «Сравнение» и «Свайп-колоду».
-- **Плавная смена темы.** Переход между тёмной, светлой и AMOLED-темой анимируется.
-- **Сравнение.** VS-бейдж, случайная пара и пружинистый отклик при выборе двух эксплойтов.
-- **6 цветовых акцентов.** Изумруд, океан, лаванда, янтарь, роза и бирюза. Акцент применяется к карточкам, кнопкам, чипам и навигации, отдельно для тёмной, светлой и AMOLED-темы. Выбор сохраняется.
-- **Темы и режимы.** Системная, тёмная, светлая и AMOLED; простой и полный интерфейс.
-- **Автообновление.** Приложение проверяет GitHub Releases и аккуратно обновляется поверх старой версии.
-- **Без WebView.** Нативный Compose-интерфейс, плавные переходы и эффекты нижней панели.
-
-> Скрипты в приложении — это текстовые заметки с копированием в буфер обмена. Приложение не запускает их и не внедряет в Roblox.
-
-## Скриншоты
-
-| Эксплойты | Детали | Фильтры |
-| --- | --- | --- |
-| ![Эксплойты](screenshots/01-exploits.png) | ![Детали](screenshots/03-detail.png) | ![Фильтры](screenshots/05-filters.png) |
-
-| Версии Roblox | Сравнение | Экран загрузки |
-| --- | --- | --- |
-| ![Версии](screenshots/06-versions.png) | ![Сравнение](screenshots/28-compare.png) | ![Загрузка](screenshots/25-launch.png) |
-
-| Светлая тема | Что нового | Полный режим |
-| --- | --- | --- |
-| ![Светлая тема](screenshots/07-light.png) | ![Что нового](screenshots/11-whats-new.png) | ![Полный режим](screenshots/41-full-mode.png) |
-
-| Языки интерфейса | Türkçe |
+| Раздел | Что внутри |
 | --- | --- |
-| ![Español](screenshots/42-languages.png) | ![Türkçe](screenshots/43-turkce.png) |
+| **Эксплойты** | Живые статусы по секциям (Windows / Mac / Android / iOS Script Executor и Windows External), UNC/sUNC, причина обнаружения, рекомендации 0–100 и быстрые фильтры. |
+| **iOS Liquid Glass** | Объёмные плавающие сферы с Fresnel-бликом, матовые карточки, эластичная линза навигации и переключателей, белые тумблеры iOS, пружинная физика касаний. |
+| **Версии Roblox** | Current, Future и Past для Windows, Mac, Android и iOS — копирование deploy-хеша в один тап и ссылки на RDD. |
+| **Сравнение и свайпы** | Два эксплойта рядом с подсветкой лидера и случайной парой, плюс свайп-колода для быстрого добавления в избранное. |
+| **Скрипты и заметки** | Локальная библиотека текстовых сниппетов (поиск, копирование, шаринг, вставка из буфера) и личные заметки к эксплойтам. |
+| **Персонализация** | Системная, тёмная, светлая и AMOLED-темы, 6 объёмных акцентов, масштаб текста (92% / 100% / 112%), «Уменьшить анимации» и **8 языков** (EN/RU/ES/PT/DE/FR/TR/UK). |
+| **Автообновление** | Проверка через Gist-манифест с fallback на GitHub Releases, валидация SHA-256 и установка поверх без потери данных. |
 
-| Ключи за рубли (DE) | FunPay (DE) |
-| --- | --- |
-| ![Keys für Rubel](screenshots/44-keys-de.png) | ![SynapseXseller](screenshots/45-funpay-de.png) |
+> Скрипты в приложении — это текстовые заметки. Приложение не запускает Lua-код и не взаимодействует с клиентом Roblox.
 
-| Новый визуал | Детали в светлой теме |
-| --- | --- |
-| ![Визуал](screenshots/46-visual.png) | ![Детали](screenshots/47-detail-light.png) |
+## Скачать и установить
 
-| Сравнение без выбора | Сравнение заполнено |
-| --- | --- |
-| ![Сравнение](screenshots/48-compare-light.png) | ![Сравнение](screenshots/49-compare-filled.png) |
-
-| Цветовые акценты | Янтарь | Океан |
-| --- | --- | --- |
-| ![Акценты](screenshots/50-accents.png) | ![Янтарь](screenshots/51-accent-amber.png) | ![Океан](screenshots/52-accent-ocean.png) |
-
-| Навигация с акцентом |
-| --- |
-| ![Навигация](screenshots/53-nav-accent.png) |
-
-| Выбор языка | Русский интерфейс |
-| --- | --- |
-| ![Выбор языка](screenshots/54-language-picker.png) | ![Русский интерфейс](screenshots/55-language-ru.png) |
-
-| Стандартный текст | Крупный текст |
-| --- | --- |
-| ![Стандартный текст](screenshots/56-text-size-default.png) | ![Крупный текст](screenshots/57-text-size-large.png) |
-
-| Уменьшить анимации | |
-| --- | --- |
-| ![Уменьшить анимации](screenshots/58-reduce-motion.png) | |
-
-Больше скриншотов — в папке [`screenshots/`](screenshots/) и на [сайте проекта](https://gagagogus123-blip.github.io/weao-android/).
-
-## Скачать
-
-**Последняя версия: 1.10.28** · Android 8.0+ · ~4,03 МБ · бесплатно
+**Последняя версия: `1.10.30`** (`versionCode = 62`) · Android 8.0+ · `4,03 МБ` · бесплатно
 
 - [**Скачать WEAO.apk**](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk)
-- [Страница релиза](https://github.com/gagagogus123-blip/weao-android/releases/latest)
-- [Канал обновлений](https://github.com/gagagogus123-blip/weao-android/releases)
+- [Страница релиза v1.10.30](https://github.com/gagagogus123-blip/weao-android/releases/tag/v1.10.30)
+- [Все релизы](https://github.com/gagagogus123-blip/weao-android/releases)
 
 <p align="center">
-  <img src="docs/assets/qr.png" alt="QR-код на сайт WEAO Companion" width="150">
-  <br>
+  <img src="docs/assets/qr.png" alt="QR-код на сайт WEAO Companion" width="144"><br>
   <sub>QR-код ведёт на сайт с кнопкой скачивания</sub>
 </p>
 
-Контрольная сумма текущего APK:
-
 ```text
-SHA-256: 488EA3A88E9D01BBEF669CC5F388ACCA57A06B8F823E7C5D0A0B0A63A2D8A6C6
+SHA-256: 3EC7F9FA77D12FC4C1419C683611104B6392E5569AFE91B8D7F38BE591B35B85
 ```
 
-> APK подписан debug-ключом, чтобы обновления поверх предыдущих версий устанавливались без удаления. Это нормально для сайдлоада; для Google Play нужна отдельная подпись и сборка AAB.
-
-## Установка
-
-1. Скачайте `WEAO.apk` по ссылке выше.
-2. Откройте файл и разрешите установку из неизвестных источников для браузера или файлового менеджера.
-3. Установите приложение и откройте его.
-
-Через ADB:
+Установка через ADB:
 
 ```bash
 adb install -r WEAO.apk
 ```
 
-Обновление поверх любой предыдущей версии сохраняет данные: package и подпись совпадают, `versionCode` увеличивается. На Android 15+ после встроенного обновления может потребоваться вручную нажать «Открыть» в системном установщике.
-
-## Обновления
-
-При включённом автообновлении приложение сначала проверяет [манифест в Gist](https://gist.githubusercontent.com/gagagogus123-blip/87190254a75d3ec3f49621f3b73f5ca1/raw/gist-update.json). Если он недоступен, приложение обращается к [GitHub Releases](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/update.json). После успешной проверки следующая автоматическая проверка возможна через шесть часов. Вручную проверить обновления можно в любой момент.
-
-Автообновление работает только в сайдлоад-сборке. В Google Play такая схема запрещена, поэтому Play-версия не публикуется. Это осознанный выбор: приложение распространяется напрямую.
+Обновление поверх любой предыдущей версии сохраняет все данные (`package` и подпись совпадают, `versionCode` увеличен до `62`). APK подписан debug-ключом намеренно — для непрерывности сайдлоад-обновлений; Google Play не используется из-за политики в отношении самообновления вне магазина.
 
 ## Приватность
 
 - Нет аккаунтов, рекламы и аналитики.
-- Избранное, заметки, история и настройки хранятся только на устройстве.
-- Сеть используется для публичного API WEAO, загрузки логотипов, проверки обновлений GitHub и открытия внешних ссылок.
-- Данные не продаются и не передаются третьим лицам.
+- Избранное, скрипты, заметки, история и настройки хранятся только локально.
+- Сеть используется исключительно для публичного API WEAO, загрузки логотипов и проверки обновлений.
 
 Подробнее — в [PRIVACY.md](PRIVACY.md).
 
-## Дисклеймер
+## Сборка из исходников
 
-- Проект **неофициальный** и не связан с WEAO, Vienna Softworks, Roblox Corporation или авторами эксплойтов.
-- Все названия, логотипы, данные и изображения принадлежат их владельцам.
-- Приложение не гарантирует «undetected» или безопасность использования эксплойтов. Решение об использовании стороннего ПО и риск блокировки аккаунта Roblox пользователь принимает сам.
-- Приложение не продаёт ключи и не получает комиссию за переходы по внешним ссылкам.
-- Данные могут быть неполными или устаревшими; проверяйте первоисточники.
-
-## Сборка
-
-Требования: **JDK 17**, Android SDK **37.2**, Android Studio или командная строка.
+Требования: **JDK 17**, Android SDK **37.2**, `ANDROID_HOME`.
 
 ```bash
 git clone https://github.com/gagagogus123-blip/weao-android.git
 cd weao-android
-./gradlew :app:assembleDebug
+./gradlew testDebugUnitTest :app:assembleRelease
 ```
 
-APK появится в `app/build/outputs/apk/debug/app-debug.apk`. Release-сборка использует debug-подпись для совместимости с сайдлоад-обновлениями; для собственного релиза замените `signingConfig` в `app/build.gradle.kts`.
+Проект использует Gradle 9.8.2, AGP 9.5.3, Kotlin 2.3.21 и Compose BOM 2026.12.00.
 
-CI собирает debug APK на каждый push и pull request: шаблон workflow лежит в [`ci/android.yml`](ci/android.yml). Чтобы включить его, добавьте файл в `.github/workflows/` через веб-интерфейс GitHub или выдайте токену scope `workflow` (см. [`ci/README.md`](ci/README.md)).
-
-## Структура
+## Структура проекта
 
 ```text
 app/src/main/java/gg/weao/companion/
-├── data/            API, модели, фильтры, рекомендации, обновления
+├── data/            API, модели, кэш, фильтры, рекомендации, обновления
+├── update/          PackageInstaller, статус установки, перезапуск
 ├── ui/
-│   ├── components/  общие компоненты, фон, загрузка, фильтры
-│   ├── screens/     экраны приложения
-│   └── theme/       цвета, типографика, темы
-└── util/            даты, ссылки, буфер обмена
+│   ├── components/  glass(), плавающие сферы, WeaoSwitch, карточки, шторки
+│   ├── screens/     Exploits, Detail, Versions, Scripts, Compare, Swipe, Markets, More
+│   └── theme/       IosMotion, темы, акценты, типографика
+└── util/            даты, ссылки, буфер обмена, вибрация
 
-docs/                сайт GitHub Pages
-screenshots/         скриншоты для README
-press/               пресс-кит и баннеры
-promo/               готовые тексты для площадок
-dist/                манифесты обновлений
+docs/                сайт GitHub Pages (iOS Liquid Glass, RU/EN)
+screenshots/         актуальные и архивные скриншоты
+dist/                манифесты обновлений (update.json, gist-update.json, SHA256SUMS.txt)
+ios/                 ранний нативный SwiftUI-порт (beta)
 ```
 
-## iOS (beta)
+## Участие и лицензия
 
-Нативный SwiftUI-порт находится в [`ios/`](ios/). Это MVP: список, детали, версии, темы и акценты, избранное, английский и русский интерфейс.
+Issues и PR приветствуются ([CONTRIBUTING.md](CONTRIBUTING.md), [GitHub Discussions](https://github.com/gagagogus123-blip/weao-android/discussions)). По вопросам безопасности используйте [SECURITY.md](SECURITY.md).
 
-Unsigned IPA собирается на macOS с XcodeGen:
-
-```bash
-brew install xcodegen
-bash ios/build.sh
-```
-
-Шаблон GitHub Actions — [`ci/ios.yml`](ci/ios.yml). Включите его через `.github/workflows/` или выполните `gh auth refresh -h github.com -s workflow`.
-
-## Участие
-
-Issues и pull request'ы приветствуются. Пожалуйста, не добавляйте в проект читы, ключи, вредоносный код и способы обхода античита. Перед PR прочитайте [CONTRIBUTING.md](CONTRIBUTING.md).
-
-Обсуждения, вопросы и показ своих настроек — в [GitHub Discussions](https://github.com/gagagogus123-blip/weao-android/discussions).
-
-Для уязвимостей используйте [SECURITY.md](SECURITY.md), а не публичный issue.
-
-## Лицензия
-
-Код распространяется по [MIT License](LICENSE). Сторонние названия, логотипы, данные и изображения не покрываются этой лицензией — см. [NOTICE](NOTICE).
-
-## Поделиться проектом
-
-- [X / Twitter](https://twitter.com/intent/tweet?text=WEAO%20Companion%20%E2%80%94%20Android-%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%20%D1%82%D1%80%D0%B5%D0%BA%D0%B5%D1%80%D0%B0%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BB%D0%BE%D0%B9%D1%82%D0%BE%D0%B2&url=https%3A%2F%2Fgagagogus123-blip.github.io%2Fweao-android%2F)
-- [Telegram](https://t.me/share/url?url=https%3A%2F%2Fgagagogus123-blip.github.io%2Fweao-android%2F&text=WEAO%20Companion%20%E2%80%94%20Android-%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%20%D1%82%D1%80%D0%B5%D0%BA%D0%B5%D1%80%D0%B0%20%D1%8D%D0%BA%D1%81%D0%BF%D0%BB%D0%BE%D0%B9%D1%82%D0%BE%D0%B2)
-- [ВКонтакте](https://vk.com/share.php?url=https%3A%2F%2Fgagagogus123-blip.github.io%2Fweao-android%2F&title=WEAO%20Companion%20%E2%80%94%20Android-%D0%BA%D0%BB%D0%B8%D0%B5%D0%BD%D1%82%20%D1%82%D1%80%D0%B5%D0%BA%D0%B5%D1%80%D0%B0)
-- [Reddit](https://www.reddit.com/submit?url=https%3A%2F%2Fgagagogus123-blip.github.io%2Fweao-android%2F&title=WEAO%20Companion%20%E2%80%94%20Android%20WEAO%20tracker)
+Код распространяется под [MIT License](LICENSE). Сторонние названия, логотипы и данные — см. [NOTICE](NOTICE).
 
 ---
 
 <p align="center">
-  Сделано на Kotlin и Jetpack Compose.<br>
-  <a href="https://github.com/gagagogus123-blip/weao-android">GitHub</a> ·
-  <a href="https://gagagogus123-blip.github.io/weao-android/">Сайт</a> ·
-  <a href="https://github.com/gagagogus123-blip/weao-android/discussions">Discussions</a> ·
-  <a href="https://github.com/gagagogus123-blip/weao-android/releases/latest">Скачать</a>
+  Сделано на Kotlin и Jetpack Compose · <a href="https://gagagogus123-blip.github.io/weao-android/">Сайт</a> · <a href="https://github.com/gagagogus123-blip/weao-android/releases/latest">Скачать APK</a> · <a href="https://github.com/gagagogus123-blip/weao-android/discussions">Discussions</a>
 </p>

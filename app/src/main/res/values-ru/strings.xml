@@ -521,6 +521,10 @@
     <string name="text_size_large">Крупный</string>
     <string name="reduce_motion_title">Уменьшить анимации</string>
     <string name="reduce_motion_subtitle">Отключает фоновое свечение, пульс и плавные переходы для более спокойного интерфейса</string>
+    <string name="log_1_10_30_tagline">Полировка интерфейса</string>
+    <string name="log_1_10_30_body">Переключатели в стиле iOS, единые скруглённые шторки Liquid Glass, стеклянный поиск в «Скриптах» и круглые стеклянные кнопки на дополнительных экранах.</string>
+    <string name="log_1_10_29_tagline">Плавные анимации</string>
+    <string name="log_1_10_29_body">Улучшены анимации и пузыри в стиле iOS Liquid Glass: плавные пружины, жидкая линза нижней панели и переключателей, объёмные плавающие сферы.</string>
     <string name="log_1_10_28_tagline">Новый дизайн</string>
     <string name="log_1_10_28_body">Полностью обновлён дизайн приложения в стиле iOS Liquid Glass.</string>
     <string name="log_1_10_27_tagline">Исправлены баги</string>

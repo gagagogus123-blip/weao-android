@@ -9,9 +9,13 @@ import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
+import androidx.compose.animation.core.snap
+import androidx.compose.animation.core.tween
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.background
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -86,6 +90,13 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import gg.weao.companion.R
+import gg.weao.companion.ui.components.WeaoSheetShape
+import gg.weao.companion.ui.components.glass
+import gg.weao.companion.ui.components.weaoSheetContainerColor
+import gg.weao.companion.ui.components.weaoSheetScrimColor
+import gg.weao.companion.ui.theme.IosMotion
+import gg.weao.companion.ui.theme.LocalReduceMotion
+import gg.weao.companion.ui.theme.iosPressScale
 import gg.weao.companion.ui.theme.motionAwareFloat
 import gg.weao.companion.data.Exploit
 import gg.weao.companion.data.ExploitKind
@@ -152,12 +163,10 @@ fun CompareScreen(
         ),
         label = "compareVsPulse"
     )
+    val reduceMotion = LocalReduceMotion.current
     val vsScale by animateFloatAsState(
-        targetValue = if (left != null && right != null) 1.10f else 1f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMedium
-        ),
+        targetValue = if (left != null && right != null && !reduceMotion) 1.12f else 1f,
+        animationSpec = if (reduceMotion) snap() else IosMotion.bouncySpring(),
         label = "compareVsScale"
     )
 
@@ -187,7 +196,7 @@ fun CompareScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.compare_title)) },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = onBack, modifier = Modifier.padding(start = 4.dp).glass()) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                             contentDescription = null
@@ -196,7 +205,7 @@ fun CompareScreen(
                 },
                 actions = {
                     if (exploits.size >= 2) {
-                        IconButton(onClick = { randomPair() }) {
+                        IconButton(onClick = { randomPair() }, modifier = Modifier.padding(end = 8.dp).glass()) {
                             Icon(
                                 imageVector = Icons.Rounded.Casino,
                                 contentDescription = stringResource(R.string.compare_random)
@@ -312,38 +321,34 @@ fun CompareScreen(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.Center
                     ) {
-                        Surface(
+                        val swapInteraction = remember { MutableInteractionSource() }
+                        Row(
                             modifier = Modifier
-                                .clip(CircleShape)
-                                .clickable {
+                                .iosPressScale(swapInteraction, pressedScale = 0.94f, label = "compareSwapPress")
+                                .glass(elevation = 4.dp)
+                                .clickable(
+                                    interactionSource = swapInteraction,
+                                    indication = LocalIndication.current
+                                ) {
                                     val oldLeft = leftId
                                     leftId = rightId
                                     rightId = oldLeft
-                                },
-                            shape = CircleShape,
-                            color = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.45f),
-                            border = BorderStroke(
-                                1.dp,
-                                MaterialTheme.colorScheme.outlineVariant
-                            )
+                                }
+                                .padding(horizontal = 16.dp, vertical = 9.dp),
+                            verticalAlignment = Alignment.CenterVertically
                         ) {
-                            Row(
-                                modifier = Modifier.padding(horizontal = 14.dp, vertical = 7.dp),
-                                verticalAlignment = Alignment.CenterVertically
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Rounded.SwapHoriz,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(15.dp)
-                                )
-                                Spacer(Modifier.width(6.dp))
-                                Text(
-                                    text = stringResource(R.string.compare_swap),
-                                    style = MaterialTheme.typography.labelMedium,
-                                    color = MaterialTheme.colorScheme.onSurface
-                                )
-                            }
+                            Icon(
+                                imageVector = Icons.Rounded.SwapHoriz,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(Modifier.width(6.dp))
+                            Text(
+                                text = stringResource(R.string.compare_swap),
+                                style = MaterialTheme.typography.labelMedium,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
                         }
                     }
                 }
@@ -474,7 +479,9 @@ fun CompareScreen(
                 selectorQuery = ""
             },
             sheetState = sheetState,
-            containerColor = MaterialTheme.colorScheme.surface
+            shape = WeaoSheetShape,
+            containerColor = weaoSheetContainerColor(),
+            scrimColor = weaoSheetScrimColor()
         ) {
             Column(
                 modifier = Modifier
@@ -570,19 +577,23 @@ private fun CompareSelector(
     onSelect: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val shape = RoundedCornerShape(18.dp)
+    val shape = MaterialTheme.shapes.large
+    val interaction = remember { MutableInteractionSource() }
     Surface(
         modifier = modifier
-            .clip(shape)
-            .clickable(onClick = onSelect),
+            .iosPressScale(interaction, pressedScale = 0.962f, label = "compareSelectorPress")
+            .glass(
+                shape = shape,
+                tint = if (isLeader) MaterialTheme.colorScheme.primary.copy(alpha = 0.08f) else Color.Transparent,
+                elevation = if (isLeader) 5.dp else 3.dp
+            )
+            .clickable(
+                interactionSource = interaction,
+                indication = LocalIndication.current,
+                onClick = onSelect
+            ),
         shape = shape,
-        color = MaterialTheme.colorScheme.surface,
-        border = BorderStroke(
-            1.dp,
-            if (isLeader) MaterialTheme.colorScheme.primary.copy(alpha = 0.45f)
-            else MaterialTheme.colorScheme.outlineVariant
-        ),
-        shadowElevation = if (isLeader) 2.dp else 0.dp
+        color = Color.Transparent
     ) {
         Column(
             modifier = Modifier

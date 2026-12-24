@@ -9,11 +9,12 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.animateIntAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
-import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.snap
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -39,9 +40,12 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.semantics.Role
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -107,12 +111,15 @@ import gg.weao.companion.data.ExploitSection
 import gg.weao.companion.data.categoryRecommendationScore
 import gg.weao.companion.data.isIdealRecommendation
 import gg.weao.companion.data.recommendationScore
+import gg.weao.companion.ui.theme.IosMotion
+import gg.weao.companion.ui.theme.LocalReduceMotion
 import gg.weao.companion.ui.theme.MontserratFamily
 import gg.weao.companion.ui.theme.PoppinsFamily
 import gg.weao.companion.ui.theme.WEAOAmber
 import gg.weao.companion.ui.theme.WEAOBlue
 import gg.weao.companion.ui.theme.WEAOGreen
 import gg.weao.companion.ui.theme.WEAORed
+import gg.weao.companion.ui.theme.iosPressScale
 import gg.weao.companion.ui.theme.motionAwareFloat
 import gg.weao.companion.ui.theme.isLightTheme
 import gg.weao.companion.ui.theme.StatusBlue
@@ -168,7 +175,8 @@ fun LivePill(modifier: Modifier = Modifier, offline: Boolean = false) {
         modifier = modifier
             .clip(CircleShape)
             .background(accent.copy(alpha = 0.12f))
-            .padding(horizontal = 8.dp, vertical = 4.dp),
+            .border(0.7.dp, accent.copy(alpha = 0.24f), CircleShape)
+            .padding(horizontal = 9.dp, vertical = 4.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Box(Modifier.size(12.dp), contentAlignment = Alignment.Center) {
@@ -282,19 +290,19 @@ fun FavoriteButton(
             return@LaunchedEffect
         }
         if (isFavorite) {
-            scale.animateTo(1.35f, tween(120))
-            scale.animateTo(
-                1f,
-                spring(
-                    dampingRatio = Spring.DampingRatioMediumBouncy,
-                    stiffness = Spring.StiffnessMedium
-                )
-            )
+            scale.animateTo(1.32f, tween(110, easing = IosMotion.Decelerate))
+            scale.animateTo(1f, IosMotion.bouncySpring())
         } else {
-            scale.animateTo(0.85f, tween(100))
-            scale.animateTo(1f, spring(stiffness = Spring.StiffnessMedium))
+            scale.animateTo(0.84f, tween(90, easing = IosMotion.Decelerate))
+            scale.animateTo(1f, IosMotion.snappySpring())
         }
     }
+    val tint by animateColorAsState(
+        targetValue = if (isFavorite) WEAOAmber
+        else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.90f),
+        animationSpec = if (reduced) snap() else tween(180, easing = IosMotion.Smooth),
+        label = "favoriteTint"
+    )
     IconButton(
         onClick = {
             haptic.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -307,8 +315,7 @@ fun FavoriteButton(
             contentDescription = stringResource(
                 if (isFavorite) R.string.remove_from_favorites else R.string.add_to_favorites
             ),
-            tint = if (isFavorite) WEAOAmber
-            else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.90f),
+            tint = tint,
             modifier = Modifier
                 .size(iconSize)
                 .graphicsLayer {
@@ -329,16 +336,35 @@ fun QuickChip(
 ) {
     val haptic = LocalHapticFeedback.current
     val colors = MaterialTheme.colorScheme
+    val reduceMotion = LocalReduceMotion.current
+    val interaction = remember { MutableInteractionSource() }
     val contentColor by animateColorAsState(
-        if (selected) colors.onPrimary else colors.onSurface, tween(180), label = "chipText"
+        if (selected) colors.onPrimary else colors.onSurface,
+        if (reduceMotion) snap() else tween(190, easing = IosMotion.Smooth),
+        label = "chipText"
     )
     val fill by animateColorAsState(
-        if (selected) colors.primary else Color.Transparent, tween(180), label = "chipFill"
+        if (selected) colors.primary.copy(alpha = 0.94f) else Color.Transparent,
+        if (reduceMotion) snap() else tween(200, easing = IosMotion.Smooth),
+        label = "chipFill"
+    )
+    val chipScale by animateFloatAsState(
+        targetValue = if (selected && !reduceMotion) 1.035f else 1f,
+        animationSpec = if (reduceMotion) snap() else IosMotion.bouncySpring(),
+        label = "chipSelectScale"
     )
     Row(
         modifier = modifier
-            .glass(tint = fill, elevation = if (selected) 4.dp else 0.dp)
-            .clickable {
+            .iosPressScale(interaction, pressedScale = 0.935f, label = "chipPress")
+            .graphicsLayer {
+                scaleX = chipScale
+                scaleY = chipScale
+            }
+            .glass(tint = fill, elevation = if (selected) 5.dp else 0.dp)
+            .clickable(
+                interactionSource = interaction,
+                indication = LocalIndication.current
+            ) {
                 haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                 onClick()
             }
@@ -357,6 +383,7 @@ fun QuickChip(
         Text(
             text = label,
             style = MaterialTheme.typography.labelMedium,
+            fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
             color = contentColor,
             maxLines = 1
         )
@@ -486,23 +513,11 @@ fun CompactExploitCard(
     val shape = RoundedCornerShape(22.dp)
     val relative = WeaoDates.relativeLower(exploit.updatedAt)
     val interaction = remember { MutableInteractionSource() }
-    val pressed by interaction.collectIsPressedAsState()
-    val scale by animateFloatAsState(
-        targetValue = if (pressed) 0.968f else 1f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMediumLow
-        ),
-        label = "compactCardScale"
-    )
     Row(
         modifier = modifier
             .width(176.dp)
             .height(IntrinsicSize.Min)
-            .graphicsLayer {
-                scaleX = scale
-                scaleY = scale
-            }
+            .iosPressScale(interaction, pressedScale = 0.962f, label = "compactCardScale")
             .glass(shape)
             .clickable(
                 interactionSource = interaction,
@@ -655,19 +670,14 @@ fun ExploitCard(
     val scoreTint = recommendationColor(rawScore)
     val relativeUpdate = WeaoDates.relativeLower(exploit.updatedAt)
     val interaction = remember { MutableInteractionSource() }
-    val pressed by interaction.collectIsPressedAsState()
-    val reduced = gg.weao.companion.ui.theme.LocalReduceMotion.current
-    val scale by animateFloatAsState(
-        if (pressed && !reduced) 0.974f else 1f,
-        animationSpec = spring(dampingRatio = 0.74f, stiffness = 510f), label = "cardPress"
-    )
+    val reduced = LocalReduceMotion.current
     val tint by animateColorAsState(
         if (isFavorite) WEAOAmber.copy(alpha = 0.095f) else Color.Transparent,
-        tween(200), label = "starredGlass"
+        if (reduced) snap() else tween(220, easing = IosMotion.Smooth), label = "starredGlass"
     )
     Column(
         modifier.fillMaxWidth()
-            .graphicsLayer { scaleX = scale; scaleY = scale }
+            .iosPressScale(interaction, pressedScale = 0.972f, label = "cardPress")
             .glass(MaterialTheme.shapes.large, tint, 4.dp)
             .clickable(interactionSource = interaction, indication = LocalIndication.current, onClick = onClick)
             .padding(horizontal = 16.dp, vertical = 14.dp)
@@ -777,16 +787,17 @@ fun RecommendationBar(
 ) {
     val color = recommendationColor(rawScore)
     val target = score.coerceIn(0, 100)
-    var revealed by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { revealed = true }
+    val reduced = LocalReduceMotion.current
+    var revealed by remember { mutableStateOf(reduced) }
+    LaunchedEffect(reduced) { revealed = true }
     val progress by animateFloatAsState(
         targetValue = if (revealed) target / 100f else 0f,
-        animationSpec = tween(720, easing = FastOutSlowInEasing),
+        animationSpec = if (reduced) snap() else tween(680, easing = IosMotion.Decelerate),
         label = "recommendationProgress"
     )
     val shownScore by animateIntAsState(
         targetValue = if (revealed) target else 0,
-        animationSpec = tween(720, easing = FastOutSlowInEasing),
+        animationSpec = if (reduced) snap() else tween(680, easing = IosMotion.Decelerate),
         label = "recommendationValue"
     )
     Row(
@@ -861,16 +872,17 @@ fun ScoreBar(
 ) {
     val color = scoreColor(score)
     val target = score.coerceIn(0, 100)
-    var revealed by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) { revealed = true }
+    val reduced = LocalReduceMotion.current
+    var revealed by remember { mutableStateOf(reduced) }
+    LaunchedEffect(reduced) { revealed = true }
     val progress by animateFloatAsState(
         targetValue = if (revealed) target / 100f else 0f,
-        animationSpec = tween(700, easing = FastOutSlowInEasing),
+        animationSpec = if (reduced) snap() else tween(660, easing = IosMotion.Decelerate),
         label = "scoreProgress"
     )
     val animatedValue by animateIntAsState(
         targetValue = if (revealed) target else 0,
-        animationSpec = tween(700, easing = FastOutSlowInEasing),
+        animationSpec = if (reduced) snap() else tween(660, easing = IosMotion.Decelerate),
         label = "scoreValue"
     )
     Column(modifier) {
@@ -1276,22 +1288,10 @@ fun LinkRow(
     onClick: () -> Unit
 ) {
     val interaction = remember { MutableInteractionSource() }
-    val pressed by interaction.collectIsPressedAsState()
-    val scale by animateFloatAsState(
-        targetValue = if (pressed) 0.985f else 1f,
-        animationSpec = spring(
-            dampingRatio = Spring.DampingRatioMediumBouncy,
-            stiffness = Spring.StiffnessMediumLow
-        ),
-        label = "linkRowScale"
-    )
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .graphicsLayer {
-                scaleX = scale
-                scaleY = scale
-            }
+            .iosPressScale(interaction, pressedScale = 0.982f, label = "linkRowScale")
             .clickable(
                 interactionSource = interaction,
                 indication = LocalIndication.current,
@@ -1346,4 +1346,98 @@ fun CardDivider() {
         color = MaterialTheme.colorScheme.outlineVariant,
         thickness = 1.dp
     )
+}
+
+val WeaoSheetShape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)
+
+@Composable
+fun weaoSheetContainerColor(): Color {
+    val light = isLightTheme()
+    return MaterialTheme.colorScheme.surface.copy(alpha = if (light) 0.96f else 0.94f)
+}
+
+@Composable
+fun weaoSheetScrimColor(): Color {
+    val light = isLightTheme()
+    return Color.Black.copy(alpha = if (light) 0.28f else 0.52f)
+}
+
+/**
+ * iOS-style toggle switch with a luminous white thumb, translucent glass track when off,
+ * and smooth spring-like slide matching the rest of the Liquid Glass UI.
+ */
+@Composable
+fun WeaoSwitch(
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val haptic = LocalHapticFeedback.current
+    val reduceMotion = LocalReduceMotion.current
+    val light = isLightTheme()
+    val interaction = remember { MutableInteractionSource() }
+    val pressed by interaction.collectIsPressedAsState()
+    val thumbOffset by animateDpAsState(
+        targetValue = if (checked) 21.dp else 3.dp,
+        animationSpec = if (reduceMotion) snap() else IosMotion.snappySpring(),
+        label = "weaoSwitchThumbX"
+    )
+    val thumbWidth by animateDpAsState(
+        targetValue = if (pressed && !reduceMotion) 30.dp else 24.dp,
+        animationSpec = if (reduceMotion) snap() else IosMotion.pressSpring(),
+        label = "weaoSwitchThumbW"
+    )
+    val trackColor by animateColorAsState(
+        targetValue = if (checked) {
+            if (light) Color(0xFF007AFF) else MaterialTheme.colorScheme.primary
+        } else {
+            if (light) Color(0xFF787880).copy(alpha = 0.20f) else Color.White.copy(alpha = 0.16f)
+        },
+        animationSpec = if (reduceMotion) snap() else tween(200, easing = IosMotion.Smooth),
+        label = "weaoSwitchTrack"
+    )
+    val borderColor by animateColorAsState(
+        targetValue = if (checked) Color.White.copy(alpha = if (light) 0.22f else 0.30f)
+        else Color.White.copy(alpha = if (light) 0.65f else 0.18f),
+        animationSpec = if (reduceMotion) snap() else tween(200, easing = IosMotion.Smooth),
+        label = "weaoSwitchBorder"
+    )
+    val alignedOffset = if (checked && pressed && !reduceMotion) thumbOffset - 6.dp else thumbOffset
+    Box(
+        modifier = modifier
+            .width(50.dp)
+            .height(30.dp)
+            .clip(CircleShape)
+            .background(trackColor)
+            .border(0.8.dp, borderColor, CircleShape)
+            .clickable(
+                interactionSource = interaction,
+                indication = null,
+                role = Role.Switch
+            ) {
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onCheckedChange(!checked)
+            },
+        contentAlignment = Alignment.CenterStart
+    ) {
+        Box(
+            modifier = Modifier
+                .offset(x = alignedOffset)
+                .width(thumbWidth)
+                .height(24.dp)
+                .shadow(
+                    elevation = 3.dp,
+                    shape = CircleShape,
+                    clip = false,
+                    ambientColor = Color.Black.copy(alpha = 0.18f),
+                    spotColor = Color.Black.copy(alpha = 0.24f)
+                )
+                .clip(CircleShape)
+                .background(
+                    Brush.verticalGradient(
+                        listOf(Color.White, Color(0xFFF3F6FB))
+                    )
+                )
+        )
+    }
 }

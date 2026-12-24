@@ -68,6 +68,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import gg.weao.companion.BuildConfig
 import gg.weao.companion.R
+import gg.weao.companion.ui.theme.IosMotion
 import gg.weao.companion.ui.theme.LocalReduceMotion
 import gg.weao.companion.ui.theme.motionAwareFloat
 import kotlinx.coroutines.delay
@@ -80,6 +81,18 @@ private data class VersionLog(
 )
 
 private val versionLogs = listOf(
+    VersionLog(
+        "1.10.30",
+        R.string.log_1_10_30_tagline,
+        R.string.log_1_10_30_body,
+        Icons.Rounded.AutoAwesome
+    ),
+    VersionLog(
+        "1.10.29",
+        R.string.log_1_10_29_tagline,
+        R.string.log_1_10_29_body,
+        Icons.Rounded.AutoAwesome
+    ),
     VersionLog(
         "1.10.28",
         R.string.log_1_10_28_tagline,
@@ -331,7 +344,9 @@ fun WhatsNewSheet(onDismiss: () -> Unit) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.surface
+        shape = WeaoSheetShape,
+        containerColor = weaoSheetContainerColor(),
+        scrimColor = weaoSheetScrimColor()
     ) {
         Column(
             modifier = Modifier
@@ -352,10 +367,10 @@ fun WhatsNewSheet(onDismiss: () -> Unit) {
                 item(key = "header") {
                     AnimatedVisibility(
                         visible = revealed,
-                        enter = if (reduceMotion) EnterTransition.None else fadeIn(tween(320, easing = FastOutSlowInEasing)) +
+                        enter = if (reduceMotion) EnterTransition.None else fadeIn(tween(320, easing = IosMotion.Decelerate)) +
                             slideInVertically(
                                 initialOffsetY = { -it / 5 },
-                                animationSpec = tween(360, easing = FastOutSlowInEasing)
+                                animationSpec = tween(380, easing = IosMotion.Decelerate)
                             )
                     ) {
                         HistoryHeader()
@@ -472,14 +487,14 @@ private fun VersionLogItem(
     val reduceMotion = LocalReduceMotion.current
     AnimatedVisibility(
         visible = visible,
-        enter = if (reduceMotion) EnterTransition.None else fadeIn(tween(280, easing = FastOutSlowInEasing)) +
+        enter = if (reduceMotion) EnterTransition.None else fadeIn(tween(260, easing = IosMotion.Decelerate)) +
             slideInVertically(
-                initialOffsetY = { it / 5 },
-                animationSpec = tween(340, easing = FastOutSlowInEasing)
+                initialOffsetY = { it / 6 },
+                animationSpec = tween(360, easing = IosMotion.Decelerate)
             ) +
             scaleIn(
-                initialScale = 0.97f,
-                animationSpec = tween(340, easing = FastOutSlowInEasing)
+                initialScale = 0.975f,
+                animationSpec = tween(360, easing = IosMotion.Decelerate)
             )
     ) {
         Row(

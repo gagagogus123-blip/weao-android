@@ -68,6 +68,7 @@ import gg.weao.companion.data.FunPayLotTerm
 import gg.weao.companion.data.FunPaySeller
 import gg.weao.companion.ui.components.CardDivider
 import gg.weao.companion.ui.components.InfoCard
+import gg.weao.companion.ui.components.glass
 import gg.weao.companion.util.WeaoDates
 import gg.weao.companion.util.openUrl
 import kotlinx.coroutines.launch
@@ -197,7 +198,7 @@ fun FunPaySellerScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.funpay_seller_title)) },
                 navigationIcon = {
-                    IconButton(onClick = onBack) {
+                    IconButton(onClick = onBack, modifier = Modifier.padding(start = 4.dp).glass()) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                             contentDescription = null
@@ -207,7 +208,8 @@ fun FunPaySellerScreen(
                 actions = {
                     IconButton(
                         onClick = { onRefresh(true) },
-                        enabled = !sellerState.isLoading
+                        enabled = !sellerState.isLoading,
+                        modifier = Modifier.padding(end = 8.dp).glass()
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.Refresh,

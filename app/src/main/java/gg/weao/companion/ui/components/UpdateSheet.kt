@@ -54,7 +54,9 @@ fun UpdateSheet(
     ModalBottomSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
-        containerColor = MaterialTheme.colorScheme.surface
+        shape = WeaoSheetShape,
+        containerColor = weaoSheetContainerColor(),
+        scrimColor = weaoSheetScrimColor()
     ) {
         Column(
             modifier = Modifier
@@ -122,8 +124,7 @@ fun UpdateSheet(
                     Box(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .clip(RoundedCornerShape(14.dp))
-                            .background(MaterialTheme.colorScheme.surfaceVariant)
+                            .glass(MaterialTheme.shapes.medium)
                             .padding(14.dp)
                     ) {
                         Column {
