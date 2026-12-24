@@ -134,10 +134,11 @@ fun Wordmark(
     modifier: Modifier = Modifier,
     fontSize: TextUnit = 17.sp
 ) {
+    val green = LocalThemeSpec.current.statusUpdated
     Text(
         text = buildAnnotatedString {
             withStyle(SpanStyle(color = MaterialTheme.colorScheme.onBackground)) { append("What") }
-            withStyle(SpanStyle(color = WEAOGreen)) { append("Exps") }
+            withStyle(SpanStyle(color = green)) { append("Exps") }
             withStyle(SpanStyle(color = MaterialTheme.colorScheme.onBackground)) { append("Are.") }
             withStyle(SpanStyle(color = MaterialTheme.colorScheme.onSurfaceVariant)) { append("Online") }
         },
@@ -235,10 +236,15 @@ fun BadgeTint(
     color: Color,
     modifier: Modifier = Modifier
 ) {
+    val light = isLightTheme()
     Box(
         modifier = modifier
             .clip(CircleShape)
-            .background(color.copy(alpha = 0.14f))
+            .background(color.copy(alpha = if (light) 0.11f else 0.14f))
+            .then(
+                if (light) Modifier.border(0.65.dp, color.copy(alpha = 0.28f), CircleShape)
+                else Modifier
+            )
             .padding(horizontal = 9.dp, vertical = 4.dp)
     ) {
         Text(
@@ -510,7 +516,7 @@ fun CompactExploitCard(
     onClick: () -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val accent = if (exploit.updateStatus) WEAOGreen else WEAORed
+    val accent = if (exploit.updateStatus) LocalThemeSpec.current.statusUpdated else LocalThemeSpec.current.statusOutdated
     val shape = RoundedCornerShape(22.dp)
     val relative = WeaoDates.relativeLower(exploit.updatedAt)
     val interaction = remember { MutableInteractionSource() }
@@ -1355,13 +1361,13 @@ val WeaoSheetShape = RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp)
 @Composable
 fun weaoSheetContainerColor(): Color {
     val light = isLightTheme()
-    return MaterialTheme.colorScheme.surface.copy(alpha = if (light) 0.96f else 0.94f)
+    return MaterialTheme.colorScheme.surface.copy(alpha = if (light) 0.99f else 0.94f)
 }
 
 @Composable
 fun weaoSheetScrimColor(): Color {
     val light = isLightTheme()
-    return Color.Black.copy(alpha = if (light) 0.28f else 0.52f)
+    return Color.Black.copy(alpha = if (light) 0.36f else 0.52f)
 }
 
 /**
@@ -1393,14 +1399,14 @@ fun WeaoSwitch(
         targetValue = if (checked) {
             MaterialTheme.colorScheme.primary
         } else {
-            if (light) Color(0xFF787880).copy(alpha = 0.20f) else Color.White.copy(alpha = 0.16f)
+            if (light) MaterialTheme.colorScheme.outline.copy(alpha = 0.42f) else Color.White.copy(alpha = 0.16f)
         },
         animationSpec = if (reduceMotion) snap() else tween(200, easing = IosMotion.Smooth),
         label = "weaoSwitchTrack"
     )
     val borderColor by animateColorAsState(
         targetValue = if (checked) Color.White.copy(alpha = if (light) 0.22f else 0.30f)
-        else Color.White.copy(alpha = if (light) 0.65f else 0.18f),
+        else if (light) MaterialTheme.colorScheme.outline.copy(alpha = 0.52f) else Color.White.copy(alpha = 0.18f),
         animationSpec = if (reduceMotion) snap() else tween(200, easing = IosMotion.Smooth),
         label = "weaoSwitchBorder"
     )

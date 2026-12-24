@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.png" alt="WEAO Companion — 9 тем и Скрипты 2.0" width="100%">
+  <img src="docs/assets/banner.png" alt="WEAO Companion — Поиск скриптов и светлые темы" width="100%">
 </p>
 
 <h1 align="center">WEAO Companion для Android</h1>
@@ -26,7 +26,7 @@
 
 <p align="center">
   <a href="https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk">
-    <img src="https://img.shields.io/badge/Скачать_WEAO.apk_(v1.10.31)-64A9FF?style=for-the-badge&logo=android&logoColor=06132B" alt="Скачать APK">
+    <img src="https://img.shields.io/badge/Скачать_WEAO.apk_(v1.10.32)-64A9FF?style=for-the-badge&logo=android&logoColor=06132B" alt="Скачать APK">
   </a>
   &nbsp;
   <a href="https://gagagogus123-blip.github.io/weao-android/">
@@ -42,25 +42,24 @@
 
 ---
 
-## Что нового в 1.10.31
+## Что нового в 1.10.32
 
-- **9 именованных тем с уникальными живыми фонами:** убран отдельный выбор цвета акцента. Вместо него — галерея тем (`Midnight Glass`, `Crystal Day`, `Obsidian OLED`, `Aurora Borealis`, `Sunset Amber`, `Sakura Mist`, `Lavender Dusk`, `Cyber Mint`, `Crimson Velvet` + `System`), доступная в простом и полном режиме. Каждая тема перекрашивает фон, стекло, кромки, навигацию, кнопки, тумблеры, экран запуска и подсветку Lua.
-- **Вкладка «Скрипты» 2.0:** локальная Lua-библиотека с адаптивной подсветкой синтаксиса, номерами строк, категориями, тегами, закреплением, сортировкой (`Недавние`, `Частые`, `A–Z`), счётчиком копирований, просмотрщиком (перенос строк, размер шрифта), редактором (`Код / Просмотр`, защита от потери правок), **8 безопасными Luau-шаблонами** и JSON-бэкапом/импортом.
-- **Полировка и исправления:** контрастный текст во всех `ModalBottomSheet`, стеклянные пилюли для FAB и уведомлений без двойных рамок, обновлённый интерактивный сайт GitHub Pages с живой примеркой всех 9 тем.
+- **Поиск скриптов на игры (ScriptBlox):** новая страница с фильтрами (работают/патч, без ключа/с ключом, проверенные, бесплатные/платные, универсальные/для игры, только хабы, в тренде), чипами популярных игр, сортировкой (`Просмотры`, `Лайки`, `Новые`, `Обновлённые`), пагинацией, предпросмотром Lua и сохранением в библиотеку.
+- **Переработанные светлые темы (`Crystal Day` и `Sakura Mist`):** спокойный небесно-сланцевый и пыльно-розовый фон без бликов, чёткие белые карточки с видимыми тонированными рамками, высокий контраст текста и контрастная нижняя панель.
 
-## Скриншоты (v1.10.31 — Темы & Скрипты 2.0)
+## Скриншоты (v1.10.32 — Поиск скриптов & Светлые темы)
 
-| Галерея тем | Скрипты 2.0 | Шаблоны Luau |
+| Поиск скриптов (Crystal) | Фильтры каталога | Хрустальный день |
 | :---: | :---: | :---: |
-| <img src="screenshots/liquid-themes.png" alt="Галерея тем" width="260"> | <img src="screenshots/liquid-scripts.png" alt="Скрипты 2.0" width="260"> | <img src="screenshots/liquid-templates.png" alt="Шаблоны Luau" width="260"> |
+| <img src="screenshots/liquid-catalog.png" alt="Поиск скриптов" width="260"> | <img src="screenshots/liquid-catalog-filters.png" alt="Фильтры" width="260"> | <img src="screenshots/liquid-crystal.png" alt="Crystal Day" width="260"> |
 
-| Просмотрщик кода | Северное сияние | Туман сакуры |
+| Туман сакуры | Поиск (Sakura) | Предпросмотр кода |
 | :---: | :---: | :---: |
-| <img src="screenshots/liquid-viewer.png" alt="Просмотрщик кода" width="260"> | <img src="screenshots/liquid-aurora.png" alt="Aurora Borealis" width="260"> | <img src="screenshots/liquid-sakura.png" alt="Sakura Mist" width="260"> |
+| <img src="screenshots/liquid-sakura.png" alt="Sakura Mist" width="260"> | <img src="screenshots/liquid-catalog-sakura.png" alt="Поиск Sakura" width="260"> | <img src="screenshots/liquid-catalog-preview.png" alt="Предпросмотр" width="260"> |
 
-| Янтарный закат | Обсидиан OLED | Эксплойты (Midnight) |
+| Галерея тем | Скрипты 2.0 | Северное сияние |
 | :---: | :---: | :---: |
-| <img src="screenshots/liquid-sunset.png" alt="Sunset Amber" width="260"> | <img src="screenshots/liquid-obsidian.png" alt="Obsidian OLED" width="260"> | <img src="screenshots/liquid-exploits.png" alt="Эксплойты" width="260"> |
+| <img src="screenshots/liquid-themes.png" alt="Галерея тем" width="260"> | <img src="screenshots/liquid-scripts.png" alt="Скрипты 2.0" width="260"> | <img src="screenshots/liquid-aurora.png" alt="Aurora Borealis" width="260"> |
 
 Больше кадров — в папке [`screenshots/`](screenshots/) и на [сайте проекта](https://gagagogus123-blip.github.io/weao-android/).
 
@@ -81,10 +80,10 @@
 
 ## Скачать и установить
 
-**Последняя версия: `1.10.31`** (`versionCode = 63`) · Android 8.0+ · `4,12 МБ` · бесплатно
+**Последняя версия: `1.10.32`** (`versionCode = 64`) · Android 8.0+ · `4,19 МБ` · бесплатно
 
 - [**Скачать WEAO.apk**](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk)
-- [Страница релиза v1.10.31](https://github.com/gagagogus123-blip/weao-android/releases/tag/v1.10.31)
+- [Страница релиза v1.10.32](https://github.com/gagagogus123-blip/weao-android/releases/tag/v1.10.32)
 - [Все релизы](https://github.com/gagagogus123-blip/weao-android/releases)
 
 <p align="center">
@@ -93,7 +92,7 @@
 </p>
 
 ```text
-SHA-256: E33AC29202552576CA4A41A7032201A67D57B0210C2D5DB02F3F16DB145E547E
+SHA-256: D5699B5F13FD6FA73FBB107602DF6FA14ED585189743139DAD7EEF017E6433BC
 ```
 
 Установка через ADB:
@@ -102,7 +101,7 @@ SHA-256: E33AC29202552576CA4A41A7032201A67D57B0210C2D5DB02F3F16DB145E547E
 adb install -r WEAO.apk
 ```
 
-Обновление поверх любой предыдущей версии сохраняет все данные (`package` и подпись совпадают, `versionCode` увеличен до `63`). APK подписан debug-ключом намеренно — для непрерывности сайдлоад-обновлений; Google Play не используется из-за политики в отношении самообновления вне магазина.
+Обновление поверх любой предыдущей версии сохраняет все данные (`package` и подпись совпадают, `versionCode` увеличен до `64`). APK подписан debug-ключом намеренно — для непрерывности сайдлоад-обновлений; Google Play не используется из-за политики в отношении самообновления вне магазина.
 
 ## Приватность
 

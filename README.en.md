@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/banner.png" alt="WEAO Companion — 9 Themes & Scripts 2.0" width="100%">
+  <img src="docs/assets/banner.png" alt="WEAO Companion — Script Search & Light Themes" width="100%">
 </p>
 
 <h1 align="center">WEAO Companion for Android</h1>
@@ -26,7 +26,7 @@
 
 <p align="center">
   <a href="https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk">
-    <img src="https://img.shields.io/badge/Download_WEAO.apk_(v1.10.31)-64A9FF?style=for-the-badge&logo=android&logoColor=06132B" alt="Download APK">
+    <img src="https://img.shields.io/badge/Download_WEAO.apk_(v1.10.32)-64A9FF?style=for-the-badge&logo=android&logoColor=06132B" alt="Download APK">
   </a>
   &nbsp;
   <a href="https://gagagogus123-blip.github.io/weao-android/">
@@ -42,25 +42,24 @@
 
 ---
 
-## What's new in 1.10.31
+## What's new in 1.10.32
 
-- **9 named full-palette themes with unique live wallpapers:** replaced the separate accent color picker with a full-app theme gallery (`Midnight Glass`, `Crystal Day`, `Obsidian OLED`, `Aurora Borealis`, `Sunset Amber`, `Sakura Mist`, `Lavender Dusk`, `Cyber Mint`, `Crimson Velvet` + `System`) available in both simple and full modes. Every theme recolors wallpapers, glass surfaces, rims, navigation, buttons, toggles, launch screen, and Lua syntax highlighting.
-- **Scripts 2.0:** local offline Lua snippet library with theme-adaptive syntax highlighting, line numbers, categories, tags, pinning, sorting (`Recent`, `Most used`, `A–Z`), copy counters, fullscreen viewer (line wrap, font sizing), editor with live `Edit / Preview` pill and discard guard, **8 educational Luau templates**, and JSON backup/import.
-- **Polish & fixes:** crisp `onSurface` contrast across every `ModalBottomSheet`, custom glass FAB and Snackbar pills without double borders, and a revamped interactive GitHub Pages website with live theme switching.
+- **Game Script Search (ScriptBlox):** new catalog page with rich filters (working/patched, keyless/key, verified, free/paid, universal/game-only, hubs only, trending), popular game chips, sorting (`Views`, `Likes`, `Newest`, `Updated`), pagination, Lua preview sheet, and one-tap save into your local library.
+- **Overhauled light themes (`Crystal Day` & `Sakura Mist`):** calm sky-slate and dusty-blush canvases instead of harsh white glare, crisp elevated white cards, visible tinted rims, WCAG AA+ contrast, and a high-contrast frosted bottom dock.
 
-## Screenshots (v1.10.31 — Themes & Scripts 2.0)
+## Screenshots (v1.10.32 — Script Search & Light Themes)
 
-| Theme Gallery | Scripts 2.0 | Luau Templates |
+| Script Search (Crystal) | Catalog Filters | Crystal Day |
 | :---: | :---: | :---: |
-| <img src="screenshots/liquid-themes.png" alt="Theme Gallery" width="260"> | <img src="screenshots/liquid-scripts.png" alt="Scripts 2.0" width="260"> | <img src="screenshots/liquid-templates.png" alt="Luau Templates" width="260"> |
+| <img src="screenshots/liquid-catalog.png" alt="Script Search" width="260"> | <img src="screenshots/liquid-catalog-filters.png" alt="Filters" width="260"> | <img src="screenshots/liquid-crystal.png" alt="Crystal Day" width="260"> |
 
-| Code Viewer | Aurora Borealis | Sakura Mist |
+| Sakura Mist | Script Search (Sakura) | Code Preview |
 | :---: | :---: | :---: |
-| <img src="screenshots/liquid-viewer.png" alt="Code Viewer" width="260"> | <img src="screenshots/liquid-aurora.png" alt="Aurora Borealis" width="260"> | <img src="screenshots/liquid-sakura.png" alt="Sakura Mist" width="260"> |
+| <img src="screenshots/liquid-sakura.png" alt="Sakura Mist" width="260"> | <img src="screenshots/liquid-catalog-sakura.png" alt="Sakura Search" width="260"> | <img src="screenshots/liquid-catalog-preview.png" alt="Code Preview" width="260"> |
 
-| Sunset Amber | Obsidian OLED | Exploits (Midnight) |
+| Theme Gallery | Scripts 2.0 | Aurora Borealis |
 | :---: | :---: | :---: |
-| <img src="screenshots/liquid-sunset.png" alt="Sunset Amber" width="260"> | <img src="screenshots/liquid-obsidian.png" alt="Obsidian OLED" width="260"> | <img src="screenshots/liquid-exploits.png" alt="Exploits" width="260"> |
+| <img src="screenshots/liquid-themes.png" alt="Theme Gallery" width="260"> | <img src="screenshots/liquid-scripts.png" alt="Scripts 2.0" width="260"> | <img src="screenshots/liquid-aurora.png" alt="Aurora Borealis" width="260"> |
 
 More screenshots live in [`screenshots/`](screenshots/) and on the [project website](https://gagagogus123-blip.github.io/weao-android/).
 
@@ -81,14 +80,14 @@ More screenshots live in [`screenshots/`](screenshots/) and on the [project webs
 
 ## Download & Install
 
-**Latest release: `1.10.31`** (`versionCode = 63`) · Android 8.0+ · `4.12 MB` · free & open source
+**Latest release: `1.10.32`** (`versionCode = 64`) · Android 8.0+ · `4.19 MB` · free & open source
 
 - [**Download WEAO.apk**](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk)
-- [Release v1.10.31](https://github.com/gagagogus123-blip/weao-android/releases/tag/v1.10.31)
+- [Release v1.10.32](https://github.com/gagagogus123-blip/weao-android/releases/tag/v1.10.32)
 - [All releases](https://github.com/gagagogus123-blip/weao-android/releases)
 
 ```text
-SHA-256: E33AC29202552576CA4A41A7032201A67D57B0210C2D5DB02F3F16DB145E547E
+SHA-256: D5699B5F13FD6FA73FBB107602DF6FA14ED585189743139DAD7EEF017E6433BC
 ```
 
 Install via ADB:
@@ -97,7 +96,7 @@ Install via ADB:
 adb install -r WEAO.apk
 ```
 
-Updates keep all app data (`package` and signing key remain identical, `versionCode` incremented to `63`). Direct distribution via GitHub Releases is intentional since Google Play forbids self-updating apps outside the store.
+Updates keep all app data (`package` and signing key remain identical, `versionCode` incremented to `64`). Direct distribution via GitHub Releases is intentional since Google Play forbids self-updating apps outside the store.
 
 ## Privacy
 

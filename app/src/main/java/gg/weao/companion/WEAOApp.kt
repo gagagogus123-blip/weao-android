@@ -123,6 +123,7 @@ import gg.weao.companion.ui.screens.FunPaySellerScreen
 import gg.weao.companion.ui.screens.KeyMarketsScreen
 import gg.weao.companion.ui.screens.MissingExploitScreen
 import gg.weao.companion.ui.screens.MoreScreen
+import gg.weao.companion.ui.screens.ScriptCatalogScreen
 import gg.weao.companion.ui.screens.ScriptsScreen
 import gg.weao.companion.ui.screens.SwipeDeckScreen
 import gg.weao.companion.ui.screens.VersionsScreen
@@ -160,6 +161,7 @@ fun WeaoApp(
     val exploitNotes by viewModel.exploitNotes.collectAsStateWithLifecycle()
     val funPaySeller by viewModel.funPaySeller.collectAsStateWithLifecycle()
     val savedScripts by viewModel.savedScripts.collectAsStateWithLifecycle()
+    val scriptCatalog by viewModel.scriptCatalog.collectAsStateWithLifecycle()
     val updateState by viewModel.updateState.collectAsStateWithLifecycle()
     val showUpdateSheet by viewModel.showUpdateSheet.collectAsStateWithLifecycle()
     val autoUpdate by viewModel.autoUpdate.collectAsStateWithLifecycle()
@@ -249,8 +251,9 @@ fun WeaoApp(
                         .clip(CircleShape)
                         .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.96f))
                         .border(
-                            0.9.dp,
-                            Color.White.copy(alpha = if (lightTheme) 0.90f else 0.28f),
+                            if (lightTheme) 1.dp else 0.9.dp,
+                            if (lightTheme) LocalThemeSpec.current.glassRimCool.copy(alpha = 0.45f)
+                            else Color.White.copy(alpha = 0.28f),
                             CircleShape
                         )
                         .padding(horizontal = 18.dp, vertical = 12.dp),
@@ -374,6 +377,44 @@ fun WeaoApp(
                     onCopyTracked = viewModel::incrementScriptCopy,
                     onAddTemplate = viewModel::addScriptFromTemplate,
                     onImportBackup = viewModel::importScriptsBackup,
+                    onOpenCatalog = { navController.navigate("script-catalog") },
+                    snackbarHostState = snackbarHostState
+                )
+            }
+            composable(
+                route = "script-catalog",
+                enterTransition = {
+                    slideInHorizontally(
+                        initialOffsetX = { it },
+                        animationSpec = calmTween(380, easing = IosMotion.Decelerate)
+                    ) + fadeIn(calmTween(190))
+                },
+                exitTransition = { fadeOut(calmTween(170)) },
+                popEnterTransition = {
+                    slideInHorizontally(
+                        initialOffsetX = { -it / 4 },
+                        animationSpec = calmTween(350, easing = IosMotion.Decelerate)
+                    ) + fadeIn(calmTween(210))
+                },
+                popExitTransition = {
+                    slideOutHorizontally(
+                        targetOffsetX = { it },
+                        animationSpec = calmTween(360, easing = IosMotion.Decelerate)
+                    ) + fadeOut(calmTween(220))
+                }
+            ) {
+                val savedIds = remember(savedScripts) { savedScripts.mapTo(HashSet()) { it.id } }
+                ScriptCatalogScreen(
+                    state = scriptCatalog,
+                    savedIds = savedIds,
+                    onSearch = viewModel::searchScriptCatalog,
+                    onFiltersChange = viewModel::setCatalogFilters,
+                    onResetFilters = viewModel::resetCatalogFilters,
+                    onRefresh = viewModel::refreshScriptCatalog,
+                    onLoadMore = viewModel::loadMoreCatalogScripts,
+                    onSaveScript = viewModel::saveCatalogScript,
+                    onFetchCode = viewModel::fetchCatalogScriptCode,
+                    onBack = { navController.popBackStack() },
                     snackbarHostState = snackbarHostState
                 )
             }
@@ -412,6 +453,7 @@ fun WeaoApp(
                     onOpenSwipeDeck = { navController.navigate("swipe") },
                     onOpenCompare = { navController.navigate("compare") },
                     onOpenKeyMarkets = { navController.navigate("key-markets") },
+                    onOpenCatalog = { navController.navigate("script-catalog") },
                     autoUpdate = autoUpdate,
                     updateState = updateState,
                     onToggleAutoUpdate = viewModel::setAutoUpdate,
@@ -794,13 +836,13 @@ private fun WeaoBottomBar(
                     Color.Transparent,
                     colors.secondary.copy(alpha = if (light) 0.075f else 0.10f)
                 )) else Brush.verticalGradient(listOf(
-                    base.copy(alpha = if (light) 0.42f else 0.44f),
-                    base.copy(alpha = if (light) 0.50f else 0.54f)
+                    base.copy(alpha = if (light) 0.84f else 0.44f),
+                    base.copy(alpha = if (light) 0.92f else 0.54f)
                 )))
                 .background(Brush.verticalGradient(
-                    0f to Color.White.copy(alpha = if (light) 0.46f else 0.14f),
-                    0.35f to Color.White.copy(alpha = if (light) 0.12f else 0.028f),
-                    1f to colors.secondary.copy(alpha = if (light) 0.04f else 0.055f)
+                    0f to Color.White.copy(alpha = if (light) 0.26f else 0.14f),
+                    0.35f to Color.White.copy(alpha = if (light) 0.06f else 0.028f),
+                    1f to colors.secondary.copy(alpha = if (light) 0.06f else 0.055f)
                 ))
                 .drawBehind {
                     // Traveling top specular reflection following the active liquid droplet
@@ -808,7 +850,7 @@ private fun WeaoBottomBar(
                     drawCircle(
                         brush = Brush.radialGradient(
                             colors = listOf(
-                                Color.White.copy(alpha = if (light) 0.34f else 0.16f),
+                                Color.White.copy(alpha = if (light) 0.28f else 0.16f),
                                 Color.Transparent
                             ),
                             center = sheenCenter,
@@ -818,11 +860,11 @@ private fun WeaoBottomBar(
                         center = sheenCenter
                     )
                 }
-                .border(0.95.dp, Brush.linearGradient(
-                    0f to Color.White.copy(alpha = if (light) 1f else 0.52f),
-                    0.40f to colors.outline.copy(alpha = if (light) 0.16f else 0.14f),
-                    0.70f to colors.primary.copy(alpha = if (light) 0.10f else 0.14f),
-                    1f to Color.White.copy(alpha = if (light) 0.96f else 0.36f)
+                .border(if (light) 1.dp else 0.95.dp, Brush.linearGradient(
+                    0f to if (light) themeSpec.glassRimCool.copy(alpha = 0.52f) else Color.White.copy(alpha = 0.52f),
+                    0.40f to themeSpec.glassRimCool.copy(alpha = if (light) 0.34f else 0.14f),
+                    0.70f to colors.primary.copy(alpha = if (light) 0.26f else 0.14f),
+                    1f to if (light) themeSpec.glassRimCool.copy(alpha = 0.48f) else Color.White.copy(alpha = 0.36f)
                 ), CircleShape))
 
             Box(Modifier.fillMaxSize().padding(6.dp)
@@ -879,16 +921,16 @@ private fun WeaoBottomBar(
                     )
                     .clip(CircleShape)
                     .background(Brush.verticalGradient(listOf(
-                        Color.White.copy(alpha = if (light) 0.62f + 0.18f * lift else 0.16f + 0.08f * lift),
+                        if (light) accent.copy(alpha = 0.22f + 0.06f * lift) else Color.White.copy(alpha = 0.16f + 0.08f * lift),
                         accent.copy(alpha = if (light) 0.14f else 0.28f),
-                        accent.copy(alpha = if (light) 0.10f else 0.18f)
+                        accent.copy(alpha = if (light) 0.18f else 0.18f)
                     )))
                     .drawBehind {
                         // Convex inner glass dome highlight at top of droplet
                         drawCircle(
                             brush = Brush.radialGradient(
                                 colors = listOf(
-                                    Color.White.copy(alpha = if (light) 0.55f else 0.26f),
+                                    Color.White.copy(alpha = if (light) 0.38f else 0.26f),
                                     Color.Transparent
                                 ),
                                 center = Offset(size.width * 0.36f, size.height * 0.08f),
@@ -901,7 +943,7 @@ private fun WeaoBottomBar(
                         drawCircle(
                             brush = Brush.radialGradient(
                                 colors = listOf(
-                                    accent.copy(alpha = if (light) 0.20f else 0.34f),
+                                    accent.copy(alpha = if (light) 0.22f else 0.34f),
                                     Color.Transparent
                                 ),
                                 center = Offset(size.width * 0.64f, size.height * 1.02f),
@@ -912,10 +954,10 @@ private fun WeaoBottomBar(
                         )
                     }
                     .border(1.dp, Brush.linearGradient(
-                        0f to Color.White.copy(alpha = if (light) 0.96f else 0.66f),
+                        0f to if (light) accent.copy(alpha = 0.45f) else Color.White.copy(alpha = 0.66f),
                         0.38f to Color.White.copy(alpha = if (light) 0.34f else 0.14f),
-                        0.68f to accent.copy(alpha = if (light) 0.22f else 0.30f),
-                        1f to Color.White.copy(alpha = if (light) 0.80f else 0.44f)
+                        0.68f to accent.copy(alpha = if (light) 0.34f else 0.30f),
+                        1f to if (light) accent.copy(alpha = 0.38f) else Color.White.copy(alpha = 0.44f)
                     ), CircleShape))
                 Row(Modifier.fillMaxSize()) {
                     tabs.forEachIndexed { index, tab ->

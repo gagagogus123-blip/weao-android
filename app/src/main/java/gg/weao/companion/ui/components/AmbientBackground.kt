@@ -52,7 +52,7 @@ fun Modifier.glass(
     val light = !spec.isDark
     val white = Color.White
     val opacity = if (solid) spec.glassOpacitySolid else spec.glassOpacity
-    val shadowTint = if (light) spec.orbA.copy(alpha = 0.16f) else Color.Black.copy(alpha = 0.42f)
+    val shadowTint = if (light) spec.colors.onBackground.copy(alpha = 0.14f) else Color.Black.copy(alpha = 0.42f)
     val raised = if (elevation > 0.dp) {
         shadow(elevation, shape, clip = false, ambientColor = shadowTint, spotColor = shadowTint)
     } else {
@@ -64,19 +64,19 @@ fun Modifier.glass(
         .background(tint)
         .background(
             Brush.verticalGradient(
-                0f to white.copy(alpha = if (light) 0.48f else 0.125f),
-                0.30f to white.copy(alpha = if (light) 0.14f else 0.030f),
+                0f to white.copy(alpha = if (light) 0.22f else 0.125f),
+                0.30f to white.copy(alpha = if (light) 0.06f else 0.030f),
                 0.76f to Color.Transparent,
-                1f to spec.glassRimCool.copy(alpha = if (light) 0.09f else 0.085f)
+                1f to spec.glassRimCool.copy(alpha = if (light) 0.08f else 0.085f)
             )
         )
         .border(
-            width = 0.85.dp,
+            width = if (light) 1.dp else 0.85.dp,
             brush = Brush.linearGradient(
-                0f to white.copy(alpha = if (light) 0.96f else 0.38f),
-                0.34f to spec.glassRimCool.copy(alpha = if (light) 0.28f else 0.16f),
-                0.68f to spec.glassRimWarm.copy(alpha = if (light) 0.22f else 0.12f),
-                1f to white.copy(alpha = if (light) 0.86f else 0.24f)
+                0f to if (light) spec.glassRimCool.copy(alpha = 0.46f) else white.copy(alpha = 0.38f),
+                0.34f to spec.glassRimCool.copy(alpha = if (light) 0.32f else 0.16f),
+                0.68f to spec.glassRimWarm.copy(alpha = if (light) 0.26f else 0.12f),
+                1f to if (light) spec.glassRimCool.copy(alpha = 0.40f) else white.copy(alpha = 0.24f)
             ),
             shape = shape
         )
@@ -218,11 +218,11 @@ private fun DrawScope.drawSunlitBubbles(
     val rad = orbit * (PI.toFloat() / 180f)
     val sA = (dA - 0.5f) * 0.07f
     val sB = (dB - 0.5f) * 0.07f
-    wash(0.18f + sA, 0.06f, 0.90f, Color.White, 0.78f)
-    wash(0.92f - sB, 0.12f, 0.85f, spec.orbA, 0.44f)
-    wash(0.08f + sB, 0.46f, 0.75f, spec.orbC, 0.28f)
-    wash(0.95f + sA, 0.68f, 0.82f, spec.orbB, 0.30f)
-    wash(0.28f - sA, 0.96f, 0.78f, spec.orbD, 0.22f)
+    wash(0.18f + sA, 0.06f, 0.78f, Color.White, 0.24f)
+    wash(0.92f - sB, 0.12f, 0.85f, spec.orbA, 0.32f)
+    wash(0.08f + sB, 0.46f, 0.75f, spec.orbC, 0.22f)
+    wash(0.95f + sA, 0.68f, 0.82f, spec.orbB, 0.22f)
+    wash(0.28f - sA, 0.96f, 0.78f, spec.orbD, 0.16f)
 
     lens(Offset(w * (0.84f + sA), h * (0.12f + sB * 0.4f)),
         w * (0.28f + (br - 0.5f) * 0.018f), spec.orbA, spec.orbC, true, spec.orbD, -22f + sin(rad) * 12f)
@@ -413,10 +413,10 @@ private fun DrawScope.drawSakuraPetals(
 ) {
     val w = size.width; val h = size.height
     val rad = orbit * (PI.toFloat() / 180f)
-    wash(0.16f, 0.08f, 0.92f, Color.White, 0.72f)
-    wash(0.88f, 0.14f, 0.88f, spec.orbA, 0.34f)
-    wash(0.08f, 0.58f, 0.82f, spec.orbB, 0.24f)
-    wash(0.92f, 0.86f, 0.86f, spec.orbC, 0.30f)
+    wash(0.16f, 0.08f, 0.78f, Color.White, 0.22f)
+    wash(0.88f, 0.14f, 0.88f, spec.orbA, 0.26f)
+    wash(0.08f, 0.58f, 0.82f, spec.orbB, 0.20f)
+    wash(0.92f, 0.86f, 0.86f, spec.orbC, 0.22f)
 
     // Soft rose bokeh blooms
     lens(Offset(w * (0.85f + (dA - 0.5f) * 0.05f), h * 0.12f), w * 0.26f, spec.orbA, spec.orbC, true, spec.orbB, -24f)
@@ -669,8 +669,8 @@ internal fun DrawScope.lens(
     val domeCenter = center - Offset(r * 0.34f, r * 0.42f)
     drawCircle(
         brush = Brush.radialGradient(
-            0f to pearl.copy(alpha = if (light) 0.56f else 0.24f),
-            0.42f to pearl.copy(alpha = if (light) 0.22f else 0.09f),
+            0f to pearl.copy(alpha = if (light) 0.34f else 0.24f),
+            0.42f to pearl.copy(alpha = if (light) 0.12f else 0.09f),
             1f to Color.Transparent,
             center = domeCenter,
             radius = r * 0.66f
@@ -683,12 +683,12 @@ internal fun DrawScope.lens(
     val rimWidth = (r * 0.018f).coerceIn(0.65.dp.toPx(), 1.4.dp.toPx())
     val rimBrush = Brush.sweepGradient(
         0.0f to hue.copy(alpha = 0.08f),
-        0.14f to iridescence.copy(alpha = if (light) 0.55f else 0.42f),
-        0.28f to pearl.copy(alpha = if (light) 0.45f else 0.22f),
+        0.14f to iridescence.copy(alpha = if (light) 0.52f else 0.42f),
+        0.28f to if (light) hue.copy(alpha = 0.42f) else pearl.copy(alpha = 0.22f),
         0.46f to hue.copy(alpha = 0.06f),
-        0.62f to gleam.copy(alpha = if (light) 0.62f else 0.54f),
-        0.78f to pearl.copy(alpha = if (light) 0.85f else 0.62f),
-        0.90f to gleam.copy(alpha = if (light) 0.35f else 0.26f),
+        0.62f to gleam.copy(alpha = if (light) 0.58f else 0.54f),
+        0.78f to if (light) pearl.copy(alpha = 0.65f) else pearl.copy(alpha = 0.62f),
+        0.90f to gleam.copy(alpha = if (light) 0.38f else 0.26f),
         1.0f to hue.copy(alpha = 0.08f),
         center = center
     )

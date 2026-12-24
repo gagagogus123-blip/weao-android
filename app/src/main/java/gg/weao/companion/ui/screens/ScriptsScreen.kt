@@ -174,6 +174,7 @@ fun ScriptsScreen(
     onCopyTracked: (String) -> Unit,
     onAddTemplate: (ScriptTemplate) -> Unit,
     onImportBackup: (String) -> Int,
+    onOpenCatalog: () -> Unit = {},
     snackbarHostState: SnackbarHostState
 ) {
     val context = LocalContext.current
@@ -359,6 +360,65 @@ fun ScriptsScreen(
                 }
             }
 
+            item(key = "catalog_banner") {
+                val bannerInteraction = remember { MutableInteractionSource() }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .iosPressScale(bannerInteraction, pressedScale = 0.975f, label = "catalogBanner")
+                        .glass(
+                            RoundedCornerShape(22.dp),
+                            tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.12f),
+                            elevation = 4.dp
+                        )
+                        .clickable(
+                            interactionSource = bannerInteraction,
+                            indication = LocalIndication.current,
+                            onClick = onOpenCatalog
+                        )
+                        .padding(horizontal = 14.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(38.dp)
+                            .clip(RoundedCornerShape(12.dp))
+                            .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.18f)),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.Search,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(20.dp)
+                        )
+                    }
+                    Spacer(Modifier.width(12.dp))
+                    Column(Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.catalog_banner_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Text(
+                            text = stringResource(R.string.catalog_banner_sub),
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                    Spacer(Modifier.width(6.dp))
+                    Icon(
+                        imageVector = Icons.Rounded.OpenInFull,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(16.dp)
+                    )
+                }
+            }
+
             if (scripts.isNotEmpty()) {
                 item(key = "stats") {
                     Row(
@@ -504,7 +564,8 @@ fun ScriptsScreen(
                         message = stringResource(R.string.scripts_empty_message),
                         onCreate = { openNew() },
                         onTemplates = { templatesOpen = true },
-                        onImport = { backupOpen = true }
+                        onImport = { backupOpen = true },
+                        onCatalog = onOpenCatalog
                     )
                 }
             } else if (filtered.isEmpty()) {
@@ -1090,7 +1151,7 @@ private fun ScriptCard(
 }
 
 @Composable
-private fun LuaCodeBox(
+internal fun LuaCodeBox(
     code: String,
     maxLines: Int,
     fontSizeSp: Float = 11.5f,
@@ -1106,7 +1167,11 @@ private fun LuaCodeBox(
     val gutterText = remember(shownCount) {
         (1..shownCount).joinToString("\n")
     }
-    val boxBg = if (spec.isDark) Color.Black.copy(alpha = 0.34f) else spec.colors.surfaceVariant.copy(alpha = 0.72f)
+    val boxBg = if (spec.isDark) {
+        Color.Black.copy(alpha = 0.34f)
+    } else {
+        androidx.compose.ui.graphics.lerp(spec.colors.surfaceVariant, spec.colors.background, 0.30f)
+    }
     val shape = RoundedCornerShape(14.dp)
     Row(
         modifier = modifier
@@ -1114,9 +1179,9 @@ private fun LuaCodeBox(
             .clip(shape)
             .background(boxBg)
             .border(
-                0.7.dp,
-                Color.White.copy(alpha = if (spec.isDark) 0.10f else 0.65f),
-                shape
+                width = if (spec.isDark) 0.7.dp else 1.dp,
+                color = if (spec.isDark) Color.White.copy(alpha = 0.10f) else spec.colors.outlineVariant,
+                shape = shape
             )
             .then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier)
             .then(if (!softWrap) Modifier.horizontalScroll(rememberScrollState()) else Modifier)
@@ -1183,7 +1248,8 @@ private fun ScriptsEmptyState(
     message: String,
     onCreate: () -> Unit,
     onTemplates: () -> Unit,
-    onImport: () -> Unit
+    onImport: () -> Unit,
+    onCatalog: () -> Unit
 ) {
     Column(
         modifier = Modifier
@@ -1229,6 +1295,14 @@ private fun ScriptsEmptyState(
             verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
             Button(
+                onClick = onCatalog,
+                shape = CircleShape
+            ) {
+                Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(17.dp))
+                Spacer(Modifier.width(7.dp))
+                Text(stringResource(R.string.catalog_title))
+            }
+            OutlinedButton(
                 onClick = onTemplates,
                 shape = CircleShape
             ) {

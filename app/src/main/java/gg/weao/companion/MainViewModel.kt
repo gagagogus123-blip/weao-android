@@ -10,6 +10,8 @@ import androidx.lifecycle.viewModelScope
 import gg.weao.companion.data.AppLanguage
 import gg.weao.companion.data.AppTextSize
 import gg.weao.companion.data.CacheStore
+import gg.weao.companion.data.CatalogFilters
+import gg.weao.companion.data.CatalogScript
 import gg.weao.companion.data.ChangelogEntry
 import gg.weao.companion.data.Exploit
 import gg.weao.companion.data.ExploitFilters
@@ -19,6 +21,8 @@ import gg.weao.companion.data.FunPaySeller
 import gg.weao.companion.data.RobloxVersions
 import gg.weao.companion.data.SavedScript
 import gg.weao.companion.data.SavedScriptsStore
+import gg.weao.companion.data.ScriptCatalogApi
+import gg.weao.companion.data.ScriptCatalogHttpException
 import gg.weao.companion.data.ScriptCategory
 import gg.weao.companion.data.ScriptTemplate
 import gg.weao.companion.data.UpdateChecker
@@ -30,6 +34,7 @@ import gg.weao.companion.data.WeaoHttpException
 import gg.weao.companion.ui.theme.AppTheme
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -89,9 +94,24 @@ data class UpdateUiState(
     val lastChecked: Long? = null
 )
 
+data class ScriptCatalogUiState(
+    val items: List<CatalogScript> = emptyList(),
+    val query: String = "",
+    val filters: CatalogFilters = CatalogFilters(),
+    val page: Int = 1,
+    val totalPages: Int = 1,
+    val hasMore: Boolean = false,
+    val isLoading: Boolean = false,
+    val isRefreshing: Boolean = false,
+    val isLoadingMore: Boolean = false,
+    val error: String? = null
+)
+
 class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val api = WeaoApi(application)
+    private val catalogApi = ScriptCatalogApi()
+    private var catalogJob: Job? = null
     private val prefs = application.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
     private val _theme = MutableStateFlow(AppTheme.fromKey(prefs.getString(KEY_THEME, null)))
@@ -139,6 +159,9 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _savedScripts = MutableStateFlow(SavedScriptsStore.load(prefs))
     val savedScripts: StateFlow<List<SavedScript>> = _savedScripts.asStateFlow()
+
+    private val _scriptCatalog = MutableStateFlow(ScriptCatalogUiState())
+    val scriptCatalog: StateFlow<ScriptCatalogUiState> = _scriptCatalog.asStateFlow()
 
     private val _exploitNotes = MutableStateFlow(ExploitNotesStore.load(prefs))
     val exploitNotes: StateFlow<Map<String, String>> = _exploitNotes.asStateFlow()
@@ -697,6 +720,114 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     fun deleteScript(id: String) {
         persistScripts(_savedScripts.value.filterNot { it.id == id })
+    }
+
+    fun searchScriptCatalog(query: String) {
+        val clean = query.trim()
+        val current = _scriptCatalog.value
+        val nextFilters = if (clean.isNotBlank() && current.filters.trendingOnly) {
+            current.filters.copy(trendingOnly = false)
+        } else {
+            current.filters
+        }
+        _scriptCatalog.update { it.copy(query = clean, filters = nextFilters) }
+        loadScriptCatalogPage(page = 1, refresh = false)
+    }
+
+    fun setCatalogFilters(filters: CatalogFilters) {
+        _scriptCatalog.update { it.copy(filters = filters) }
+        loadScriptCatalogPage(page = 1, refresh = false)
+    }
+
+    fun resetCatalogFilters() {
+        _scriptCatalog.update { it.copy(query = "", filters = CatalogFilters()) }
+        loadScriptCatalogPage(page = 1, refresh = false)
+    }
+
+    fun refreshScriptCatalog() {
+        loadScriptCatalogPage(page = 1, refresh = _scriptCatalog.value.items.isNotEmpty())
+    }
+
+    fun loadMoreCatalogScripts() {
+        val state = _scriptCatalog.value
+        if (state.isLoading || state.isLoadingMore || !state.hasMore) return
+        loadScriptCatalogPage(page = state.page + 1, refresh = false)
+    }
+
+    private fun loadScriptCatalogPage(page: Int, refresh: Boolean) {
+        catalogJob?.cancel()
+        val snapshot = _scriptCatalog.value
+        val isFirstPage = page <= 1
+        _scriptCatalog.update {
+            if (isFirstPage) {
+                it.copy(
+                    isLoading = !refresh && it.items.isEmpty(),
+                    isRefreshing = refresh || it.items.isNotEmpty(),
+                    isLoadingMore = false,
+                    error = null
+                )
+            } else {
+                it.copy(isLoadingMore = true, error = null)
+            }
+        }
+        catalogJob = viewModelScope.launch {
+            try {
+                val result = catalogApi.fetchPage(
+                    query = snapshot.query,
+                    filters = snapshot.filters,
+                    page = page
+                )
+                _scriptCatalog.update { state ->
+                    val merged = if (isFirstPage) {
+                        result.scripts
+                    } else {
+                        val seen = state.items.mapTo(HashSet()) { it.id }
+                        state.items + result.scripts.filter { it.id !in seen }
+                    }
+                    state.copy(
+                        items = merged,
+                        page = result.page,
+                        totalPages = result.totalPages,
+                        hasMore = result.hasMore,
+                        isLoading = false,
+                        isRefreshing = false,
+                        isLoadingMore = false,
+                        error = null
+                    )
+                }
+            } catch (t: Throwable) {
+                if (t is CancellationException) throw t
+                val context = getApplication<Application>()
+                val msg = when {
+                    t is ScriptCatalogHttpException && t.code == 429 ->
+                        context.getString(R.string.error_rate_limited)
+                    t is IOException -> context.getString(R.string.error_network)
+                    else -> context.getString(R.string.error_generic)
+                }
+                _scriptCatalog.update {
+                    it.copy(
+                        isLoading = false,
+                        isRefreshing = false,
+                        isLoadingMore = false,
+                        error = msg
+                    )
+                }
+            }
+        }
+    }
+
+    suspend fun fetchCatalogScriptCode(slug: String): String? = try {
+        catalogApi.fetchScriptCode(slug)
+    } catch (t: Throwable) {
+        if (t is CancellationException) throw t
+        null
+    }
+
+    fun saveCatalogScript(script: CatalogScript): Boolean {
+        val candidateId = "sb_${script.id}"
+        if (_savedScripts.value.any { it.id == candidateId }) return false
+        persistScripts(listOf(script.toSavedScript()) + _savedScripts.value)
+        return true
     }
 
     private fun persistScripts(items: List<SavedScript>) {
