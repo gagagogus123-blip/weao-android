@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="docs/assets/banner.png" alt="WEAO Companion — iOS Liquid Glass Android client" width="100%">
+  <img src="docs/assets/banner.png" alt="WEAO Companion — 9 тем и Скрипты 2.0" width="100%">
 </p>
 
 <h1 align="center">WEAO Companion для Android</h1>
 
 <p align="center">
   Нативный клиент трекера <b>WhatExpsAre.Online</b> в стиле <b>iOS Liquid Glass</b> на Kotlin + Jetpack Compose.<br>
-  Статусы эксплойтов, версии Roblox, сравнение, библиотека скриптов, цены и автообновления.
+  9 именованных тем с уникальными живыми фонами, «Скрипты 2.0» с подсветкой Lua, версии Roblox, сравнение и автообновления.
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 
 <p align="center">
   <a href="https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk">
-    <img src="https://img.shields.io/badge/Скачать_WEAO.apk_(v1.10.30)-64A9FF?style=for-the-badge&logo=android&logoColor=06132B" alt="Скачать APK">
+    <img src="https://img.shields.io/badge/Скачать_WEAO.apk_(v1.10.31)-64A9FF?style=for-the-badge&logo=android&logoColor=06132B" alt="Скачать APK">
   </a>
   &nbsp;
   <a href="https://gagagogus123-blip.github.io/weao-android/">
@@ -42,21 +42,25 @@
 
 ---
 
-## Что нового в 1.10.30
+## Что нового в 1.10.31
 
-- **Полировка iOS Liquid Glass:** переключатели `WeaoSwitch` с белым бегунком в стиле iOS, единые скруглённые шторки Liquid Glass (`32dp`) с полупрозрачным scrim.
-- **Стеклянный интерфейс на всех экранах:** плавающий стеклянный поиск и бэджи в «Скриптах», круглые стеклянные кнопки в шапках «Сравнения», «Ключей за рубли», «FunPay» и «Свайп-колоды».
-- **Жидкие анимации (1.10.29):** пружины `IosMotion`, эластичная перетаскиваемая линза нижней панели и `VersionTabs` с бегущим бликом, независимые оптические сферы с многослойным мягким затуханием бликов.
+- **9 именованных тем с уникальными живыми фонами:** убран отдельный выбор цвета акцента. Вместо него — галерея тем (`Midnight Glass`, `Crystal Day`, `Obsidian OLED`, `Aurora Borealis`, `Sunset Amber`, `Sakura Mist`, `Lavender Dusk`, `Cyber Mint`, `Crimson Velvet` + `System`), доступная в простом и полном режиме. Каждая тема перекрашивает фон, стекло, кромки, навигацию, кнопки, тумблеры, экран запуска и подсветку Lua.
+- **Вкладка «Скрипты» 2.0:** локальная Lua-библиотека с адаптивной подсветкой синтаксиса, номерами строк, категориями, тегами, закреплением, сортировкой (`Недавние`, `Частые`, `A–Z`), счётчиком копирований, просмотрщиком (перенос строк, размер шрифта), редактором (`Код / Просмотр`, защита от потери правок), **8 безопасными Luau-шаблонами** и JSON-бэкапом/импортом.
+- **Полировка и исправления:** контрастный текст во всех `ModalBottomSheet`, стеклянные пилюли для FAB и уведомлений без двойных рамок, обновлённый интерактивный сайт GitHub Pages с живой примеркой всех 9 тем.
 
-## Скриншоты (v1.10.30 — iOS Liquid Glass)
+## Скриншоты (v1.10.31 — Темы & Скрипты 2.0)
 
-| Эксплойты | Версии Roblox | Скрипты |
+| Галерея тем | Скрипты 2.0 | Шаблоны Luau |
 | :---: | :---: | :---: |
-| <img src="screenshots/liquid-exploits.png" alt="Эксплойты" width="260"> | <img src="screenshots/liquid-versions.png" alt="Версии Roblox" width="260"> | <img src="screenshots/liquid-scripts.png" alt="Скрипты" width="260"> |
+| <img src="screenshots/liquid-themes.png" alt="Галерея тем" width="260"> | <img src="screenshots/liquid-scripts.png" alt="Скрипты 2.0" width="260"> | <img src="screenshots/liquid-templates.png" alt="Шаблоны Luau" width="260"> |
 
-| Настройки и переключатели iOS | Акцентные пузыри | «Что нового» |
+| Просмотрщик кода | Северное сияние | Туман сакуры |
 | :---: | :---: | :---: |
-| <img src="screenshots/liquid-more.png" alt="Настройки" width="260"> | <img src="screenshots/liquid-accents.png" alt="Акцентные пузыри" width="260"> | <img src="screenshots/liquid-whats-new.png" alt="Что нового" width="260"> |
+| <img src="screenshots/liquid-viewer.png" alt="Просмотрщик кода" width="260"> | <img src="screenshots/liquid-aurora.png" alt="Aurora Borealis" width="260"> | <img src="screenshots/liquid-sakura.png" alt="Sakura Mist" width="260"> |
+
+| Янтарный закат | Обсидиан OLED | Эксплойты (Midnight) |
+| :---: | :---: | :---: |
+| <img src="screenshots/liquid-sunset.png" alt="Sunset Amber" width="260"> | <img src="screenshots/liquid-obsidian.png" alt="Obsidian OLED" width="260"> | <img src="screenshots/liquid-exploits.png" alt="Эксплойты" width="260"> |
 
 Больше кадров — в папке [`screenshots/`](screenshots/) и на [сайте проекта](https://gagagogus123-blip.github.io/weao-android/).
 
@@ -64,22 +68,23 @@
 
 | Раздел | Что внутри |
 | --- | --- |
+| **9 тем и живых фонов** | `Midnight Glass`, `Crystal Day`, `Obsidian OLED`, `Aurora Borealis`, `Sunset Amber`, `Sakura Mist`, `Lavender Dusk`, `Cyber Mint`, `Crimson Velvet` + `System` — каждая со своей анимацией и полной палитрой. |
+| **Скрипты 2.0** | Подсветка синтаксиса Lua/Luau с номерами строк, категории, теги, закрепление, сортировка, просмотрщик с масштабом шрифта, редактор с предпросмотром, 8 шаблонов и JSON-бэкап/импорт. |
 | **Эксплойты** | Живые статусы по секциям (Windows / Mac / Android / iOS Script Executor и Windows External), UNC/sUNC, причина обнаружения, рекомендации 0–100 и быстрые фильтры. |
-| **iOS Liquid Glass** | Объёмные плавающие сферы с Fresnel-бликом, матовые карточки, эластичная линза навигации и переключателей, белые тумблеры iOS, пружинная физика касаний. |
+| **iOS Liquid Glass** | Матовые карточки, эластичная линза навигации и переключателей, белые тумблеры iOS, пружинная физика касаний и единые шторки `32dp`. |
 | **Версии Roblox** | Current, Future и Past для Windows, Mac, Android и iOS — копирование deploy-хеша в один тап и ссылки на RDD. |
 | **Сравнение и свайпы** | Два эксплойта рядом с подсветкой лидера и случайной парой, плюс свайп-колода для быстрого добавления в избранное. |
-| **Скрипты и заметки** | Локальная библиотека текстовых сниппетов (поиск, копирование, шаринг, вставка из буфера) и личные заметки к эксплойтам. |
-| **Персонализация** | Системная, тёмная, светлая и AMOLED-темы, 6 объёмных акцентов, масштаб текста (92% / 100% / 112%), «Уменьшить анимации» и **8 языков** (EN/RU/ES/PT/DE/FR/TR/UK). |
+| **Языки и доступность** | **8 языков** (EN/RU/ES/PT/DE/FR/TR/UK), масштаб текста (92% / 100% / 112%) и «Уменьшить анимации». |
 | **Автообновление** | Проверка через Gist-манифест с fallback на GitHub Releases, валидация SHA-256 и установка поверх без потери данных. |
 
 > Скрипты в приложении — это текстовые заметки. Приложение не запускает Lua-код и не взаимодействует с клиентом Roblox.
 
 ## Скачать и установить
 
-**Последняя версия: `1.10.30`** (`versionCode = 62`) · Android 8.0+ · `4,03 МБ` · бесплатно
+**Последняя версия: `1.10.31`** (`versionCode = 63`) · Android 8.0+ · `4,12 МБ` · бесплатно
 
 - [**Скачать WEAO.apk**](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk)
-- [Страница релиза v1.10.30](https://github.com/gagagogus123-blip/weao-android/releases/tag/v1.10.30)
+- [Страница релиза v1.10.31](https://github.com/gagagogus123-blip/weao-android/releases/tag/v1.10.31)
 - [Все релизы](https://github.com/gagagogus123-blip/weao-android/releases)
 
 <p align="center">
@@ -88,7 +93,7 @@
 </p>
 
 ```text
-SHA-256: 3EC7F9FA77D12FC4C1419C683611104B6392E5569AFE91B8D7F38BE591B35B85
+SHA-256: E33AC29202552576CA4A41A7032201A67D57B0210C2D5DB02F3F16DB145E547E
 ```
 
 Установка через ADB:
@@ -97,7 +102,7 @@ SHA-256: 3EC7F9FA77D12FC4C1419C683611104B6392E5569AFE91B8D7F38BE591B35B85
 adb install -r WEAO.apk
 ```
 
-Обновление поверх любой предыдущей версии сохраняет все данные (`package` и подпись совпадают, `versionCode` увеличен до `62`). APK подписан debug-ключом намеренно — для непрерывности сайдлоад-обновлений; Google Play не используется из-за политики в отношении самообновления вне магазина.
+Обновление поверх любой предыдущей версии сохраняет все данные (`package` и подпись совпадают, `versionCode` увеличен до `63`). APK подписан debug-ключом намеренно — для непрерывности сайдлоад-обновлений; Google Play не используется из-за политики в отношении самообновления вне магазина.
 
 ## Приватность
 
@@ -123,15 +128,15 @@ cd weao-android
 
 ```text
 app/src/main/java/gg/weao/companion/
-├── data/            API, модели, кэш, фильтры, рекомендации, обновления
+├── data/            API, модели, кэш, фильтры, рекомендации, скрипты и шаблоны, обновления
 ├── update/          PackageInstaller, статус установки, перезапуск
 ├── ui/
-│   ├── components/  glass(), плавающие сферы, WeaoSwitch, карточки, шторки
+│   ├── components/  glass(), 9 живых фонов, LuaSyntax, WeaoSwitch, карточки, шторки
 │   ├── screens/     Exploits, Detail, Versions, Scripts, Compare, Swipe, Markets, More
-│   └── theme/       IosMotion, темы, акценты, типографика
+│   └── theme/       IosMotion, ThemeSpec (9 тем + System), типографика
 └── util/            даты, ссылки, буфер обмена, вибрация
 
-docs/                сайт GitHub Pages (iOS Liquid Glass, RU/EN)
+docs/                интерактивный сайт GitHub Pages (9 живых тем, Lua-превью, RU/EN)
 screenshots/         актуальные и архивные скриншоты
 dist/                манифесты обновлений (update.json, gist-update.json, SHA256SUMS.txt)
 ios/                 ранний нативный SwiftUI-порт (beta)

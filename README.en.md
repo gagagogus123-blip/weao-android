@@ -1,12 +1,12 @@
 <p align="center">
-  <img src="docs/assets/banner.png" alt="WEAO Companion — iOS Liquid Glass Android client" width="100%">
+  <img src="docs/assets/banner.png" alt="WEAO Companion — 9 Themes & Scripts 2.0" width="100%">
 </p>
 
 <h1 align="center">WEAO Companion for Android</h1>
 
 <p align="center">
   Native <b>WhatExpsAre.Online</b> tracker client in an <b>iOS Liquid Glass</b> design — Kotlin + Jetpack Compose.<br>
-  Exploit statuses, Roblox versions, comparison, script library, pricing, and direct auto-updates.
+  9 named full-palette themes with unique live wallpapers, Scripts 2.0 with Lua highlighting, Roblox versions, compare, and auto-updates.
 </p>
 
 <p align="center">
@@ -26,7 +26,7 @@
 
 <p align="center">
   <a href="https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk">
-    <img src="https://img.shields.io/badge/Download_WEAO.apk_(v1.10.30)-64A9FF?style=for-the-badge&logo=android&logoColor=06132B" alt="Download APK">
+    <img src="https://img.shields.io/badge/Download_WEAO.apk_(v1.10.31)-64A9FF?style=for-the-badge&logo=android&logoColor=06132B" alt="Download APK">
   </a>
   &nbsp;
   <a href="https://gagagogus123-blip.github.io/weao-android/">
@@ -42,21 +42,25 @@
 
 ---
 
-## What's new in 1.10.30
+## What's new in 1.10.31
 
-- **iOS Liquid Glass polish:** white-thumb `WeaoSwitch` toggles, unified `32dp` rounded Liquid Glass bottom sheets with translucent scrims.
-- **Cohesive glass controls:** floating glass search bar & badges in Scripts, circular glass top-bar buttons across Compare, Key Markets, FunPay Seller, and Swipe Deck.
-- **Liquid motion (1.10.29):** `IosMotion` springs, draggable jelly-stretch tab & segmented lenses with traveling specular sheen, and desynchronized optical glass spheres with soft multi-layer reflections.
+- **9 named full-palette themes with unique live wallpapers:** replaced the separate accent color picker with a full-app theme gallery (`Midnight Glass`, `Crystal Day`, `Obsidian OLED`, `Aurora Borealis`, `Sunset Amber`, `Sakura Mist`, `Lavender Dusk`, `Cyber Mint`, `Crimson Velvet` + `System`) available in both simple and full modes. Every theme recolors wallpapers, glass surfaces, rims, navigation, buttons, toggles, launch screen, and Lua syntax highlighting.
+- **Scripts 2.0:** local offline Lua snippet library with theme-adaptive syntax highlighting, line numbers, categories, tags, pinning, sorting (`Recent`, `Most used`, `A–Z`), copy counters, fullscreen viewer (line wrap, font sizing), editor with live `Edit / Preview` pill and discard guard, **8 educational Luau templates**, and JSON backup/import.
+- **Polish & fixes:** crisp `onSurface` contrast across every `ModalBottomSheet`, custom glass FAB and Snackbar pills without double borders, and a revamped interactive GitHub Pages website with live theme switching.
 
-## Screenshots (v1.10.30 — iOS Liquid Glass)
+## Screenshots (v1.10.31 — Themes & Scripts 2.0)
 
-| Exploits | Roblox Versions | Scripts |
+| Theme Gallery | Scripts 2.0 | Luau Templates |
 | :---: | :---: | :---: |
-| <img src="screenshots/liquid-exploits.png" alt="Exploits" width="260"> | <img src="screenshots/liquid-versions.png" alt="Roblox Versions" width="260"> | <img src="screenshots/liquid-scripts.png" alt="Scripts" width="260"> |
+| <img src="screenshots/liquid-themes.png" alt="Theme Gallery" width="260"> | <img src="screenshots/liquid-scripts.png" alt="Scripts 2.0" width="260"> | <img src="screenshots/liquid-templates.png" alt="Luau Templates" width="260"> |
 
-| Settings & iOS Toggles | Accent Bubbles | What's New |
+| Code Viewer | Aurora Borealis | Sakura Mist |
 | :---: | :---: | :---: |
-| <img src="screenshots/liquid-more.png" alt="Settings" width="260"> | <img src="screenshots/liquid-accents.png" alt="Accent Bubbles" width="260"> | <img src="screenshots/liquid-whats-new.png" alt="What's New" width="260"> |
+| <img src="screenshots/liquid-viewer.png" alt="Code Viewer" width="260"> | <img src="screenshots/liquid-aurora.png" alt="Aurora Borealis" width="260"> | <img src="screenshots/liquid-sakura.png" alt="Sakura Mist" width="260"> |
+
+| Sunset Amber | Obsidian OLED | Exploits (Midnight) |
+| :---: | :---: | :---: |
+| <img src="screenshots/liquid-sunset.png" alt="Sunset Amber" width="260"> | <img src="screenshots/liquid-obsidian.png" alt="Obsidian OLED" width="260"> | <img src="screenshots/liquid-exploits.png" alt="Exploits" width="260"> |
 
 More screenshots live in [`screenshots/`](screenshots/) and on the [project website](https://gagagogus123-blip.github.io/weao-android/).
 
@@ -64,26 +68,27 @@ More screenshots live in [`screenshots/`](screenshots/) and on the [project webs
 
 | Area | Highlights |
 | --- | --- |
+| **9 Themes & Wallpapers** | `Midnight Glass`, `Crystal Day`, `Obsidian OLED`, `Aurora Borealis`, `Sunset Amber`, `Sakura Mist`, `Lavender Dusk`, `Cyber Mint`, `Crimson Velvet` + `System` — each with its own animated backdrop and full color system. |
+| **Scripts 2.0** | Lua/Luau syntax highlighting with line numbers, categories, tags, pinning, sorting, code viewer with font sizing, live-preview editor, 8 safe starter templates, and clipboard JSON backup/restore. |
 | **Exploits** | Live statuses across Windows / Mac / Android / iOS Script Executors & Windows Externals, UNC/sUNC scores, detection flags, 0–100 recommendations, and quick filters. |
-| **iOS Liquid Glass** | Luminous floating optical spheres, frosted cards, elastic droplet lenses on nav and segmented controls, white-thumb iOS toggles, and spring press physics. |
+| **iOS Liquid Glass** | Frosted cards, elastic droplet lenses on nav and segmented controls, white-thumb iOS toggles, unified `32dp` bottom sheets, and spring press physics. |
 | **Roblox Versions** | Current, Future, and Past builds for Windows, Mac, Android, and iOS with one-tap deploy-hash copy and RDD download links. |
 | **Compare & Swipe** | Side-by-side comparison with leader highlight and random pair picker, plus a swipe deck for quick discovery and favorites. |
-| **Scripts & Notes** | Local snippet library (search, copy, share, clipboard paste) and personal per-exploit notes stored only on device. |
-| **Personalization** | System, dark, light, and AMOLED themes, 6 luminous accent bubbles, text scaling (92% / 100% / 112%), Reduce Motion, and **8 languages** (EN/RU/ES/PT/DE/FR/TR/UK). |
+| **Languages & Access** | **8 languages** (EN/RU/ES/PT/DE/FR/TR/UK), text scaling (92% / 100% / 112%), and Reduce Motion. |
 | **Auto-updates** | Checks the Gist manifest with GitHub Releases fallback, verifies SHA-256, and installs in place preserving all data. |
 
 > Scripts are stored purely as text notes. The app never executes Lua code or interacts with the Roblox client.
 
 ## Download & Install
 
-**Latest release: `1.10.30`** (`versionCode = 62`) · Android 8.0+ · `4.03 MB` · free & open source
+**Latest release: `1.10.31`** (`versionCode = 63`) · Android 8.0+ · `4.12 MB` · free & open source
 
 - [**Download WEAO.apk**](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk)
-- [Release v1.10.30](https://github.com/gagagogus123-blip/weao-android/releases/tag/v1.10.30)
+- [Release v1.10.31](https://github.com/gagagogus123-blip/weao-android/releases/tag/v1.10.31)
 - [All releases](https://github.com/gagagogus123-blip/weao-android/releases)
 
 ```text
-SHA-256: 3EC7F9FA77D12FC4C1419C683611104B6392E5569AFE91B8D7F38BE591B35B85
+SHA-256: E33AC29202552576CA4A41A7032201A67D57B0210C2D5DB02F3F16DB145E547E
 ```
 
 Install via ADB:
@@ -92,7 +97,7 @@ Install via ADB:
 adb install -r WEAO.apk
 ```
 
-Updates keep all app data (`package` and signing key remain identical, `versionCode` incremented to `62`). Direct distribution via GitHub Releases is intentional since Google Play forbids self-updating apps outside the store.
+Updates keep all app data (`package` and signing key remain identical, `versionCode` incremented to `63`). Direct distribution via GitHub Releases is intentional since Google Play forbids self-updating apps outside the store.
 
 ## Privacy
 

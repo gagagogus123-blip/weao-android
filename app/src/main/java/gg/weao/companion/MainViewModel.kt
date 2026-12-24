@@ -19,6 +19,8 @@ import gg.weao.companion.data.FunPaySeller
 import gg.weao.companion.data.RobloxVersions
 import gg.weao.companion.data.SavedScript
 import gg.weao.companion.data.SavedScriptsStore
+import gg.weao.companion.data.ScriptCategory
+import gg.weao.companion.data.ScriptTemplate
 import gg.weao.companion.data.UpdateChecker
 import gg.weao.companion.data.UiMode
 import gg.weao.companion.data.UpdateInfo
@@ -26,7 +28,6 @@ import gg.weao.companion.data.VersionKind
 import gg.weao.companion.data.WeaoApi
 import gg.weao.companion.data.WeaoHttpException
 import gg.weao.companion.ui.theme.AppTheme
-import gg.weao.companion.ui.theme.AppAccent
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
@@ -95,9 +96,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
 
     private val _theme = MutableStateFlow(AppTheme.fromKey(prefs.getString(KEY_THEME, null)))
     val theme: StateFlow<AppTheme> = _theme.asStateFlow()
-
-    private val _accent = MutableStateFlow(AppAccent.fromKey(prefs.getString(KEY_ACCENT, null)))
-    val accent: StateFlow<AppAccent> = _accent.asStateFlow()
 
     private val _appLanguage = MutableStateFlow(
         AppLanguage.fromTag(prefs.getString(KEY_APP_LANGUAGE, ""))
@@ -591,17 +589,33 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
         _showUpdateSheet.value = false
     }
 
-    fun saveScript(id: String?, title: String, code: String, note: String?) {
+    fun saveScript(
+        id: String?,
+        title: String,
+        code: String,
+        note: String?,
+        category: ScriptCategory = ScriptCategory.GENERAL,
+        tags: List<String> = emptyList(),
+        pinned: Boolean = false,
+        gameName: String? = null
+    ) {
         val cleanTitle = title.trim()
         val cleanCode = code.trim()
         if (cleanTitle.isBlank() || cleanCode.isBlank()) return
         val now = System.currentTimeMillis()
         val existing = id?.let { scriptId -> _savedScripts.value.firstOrNull { it.id == scriptId } }
+        val cleanNote = note?.trim()?.takeIf { it.isNotBlank() }
+        val cleanGame = gameName?.trim()?.takeIf { it.isNotBlank() }
+        val cleanTags = tags.map { it.trim().lowercase() }.filter { it.isNotBlank() }.distinct().take(8)
         val script = if (existing != null) {
             existing.copy(
                 title = cleanTitle,
                 code = cleanCode,
-                note = note?.trim()?.takeIf { it.isNotBlank() },
+                note = cleanNote,
+                category = category,
+                tags = cleanTags,
+                pinned = pinned,
+                gameName = cleanGame,
                 updatedAt = now
             )
         } else {
@@ -609,21 +623,88 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 id = UUID.randomUUID().toString(),
                 title = cleanTitle,
                 code = cleanCode,
-                note = note?.trim()?.takeIf { it.isNotBlank() },
+                note = cleanNote,
                 createdAt = now,
-                updatedAt = now
+                updatedAt = now,
+                category = category,
+                tags = cleanTags,
+                pinned = pinned,
+                copyCount = 0,
+                gameName = cleanGame
             )
         }
-        val updated = (listOf(script) + _savedScripts.value.filterNot { it.id == script.id })
-            .sortedByDescending { it.updatedAt }
-        _savedScripts.value = updated
-        SavedScriptsStore.save(prefs, updated)
+        persistScripts(listOf(script) + _savedScripts.value.filterNot { it.id == script.id })
+    }
+
+    fun togglePinScript(id: String) {
+        val updated = _savedScripts.value.map {
+            if (it.id == id) it.copy(pinned = !it.pinned) else it
+        }
+        persistScripts(updated)
+    }
+
+    fun duplicateScript(id: String) {
+        val source = _savedScripts.value.firstOrNull { it.id == id } ?: return
+        val now = System.currentTimeMillis()
+        val copy = source.copy(
+            id = UUID.randomUUID().toString(),
+            title = "${source.title} (Copy)",
+            pinned = false,
+            copyCount = 0,
+            createdAt = now,
+            updatedAt = now
+        )
+        persistScripts(listOf(copy) + _savedScripts.value)
+    }
+
+    fun incrementScriptCopy(id: String) {
+        val updated = _savedScripts.value.map {
+            if (it.id == id) it.copy(copyCount = it.copyCount + 1) else it
+        }
+        persistScripts(updated)
+    }
+
+    fun addScriptFromTemplate(template: ScriptTemplate) {
+        val now = System.currentTimeMillis()
+        val script = SavedScript(
+            id = UUID.randomUUID().toString(),
+            title = template.title,
+            code = template.code,
+            note = template.description,
+            createdAt = now,
+            updatedAt = now,
+            category = template.category,
+            tags = template.tags,
+            pinned = false,
+            copyCount = 0,
+            gameName = template.gameName
+        )
+        persistScripts(listOf(script) + _savedScripts.value)
+    }
+
+    fun importScriptsBackup(rawJson: String): Int {
+        val imported = SavedScriptsStore.parseList(rawJson)
+        if (imported.isEmpty()) return 0
+        val existingIds = _savedScripts.value.map { it.id }.toSet()
+        val now = System.currentTimeMillis()
+        val merged = imported.mapIndexed { idx, s ->
+            if (s.id in existingIds) s.copy(id = UUID.randomUUID().toString(), updatedAt = now - idx)
+            else s
+        }
+        persistScripts(merged + _savedScripts.value)
+        return merged.size
     }
 
     fun deleteScript(id: String) {
-        val updated = _savedScripts.value.filterNot { it.id == id }
-        _savedScripts.value = updated
-        SavedScriptsStore.save(prefs, updated)
+        persistScripts(_savedScripts.value.filterNot { it.id == id })
+    }
+
+    private fun persistScripts(items: List<SavedScript>) {
+        val sorted = items.sortedWith(
+            compareByDescending<SavedScript> { it.pinned }.thenByDescending { it.updatedAt }
+        )
+        _savedScripts.value = sorted
+        SavedScriptsStore.save(prefs, sorted)
     }
 
     fun rememberSearch(raw: String) {
@@ -679,11 +760,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     fun setTheme(theme: AppTheme) {
         _theme.value = theme
         prefs.edit { putString(KEY_THEME, theme.key) }
-    }
-
-    fun setAccent(accent: AppAccent) {
-        _accent.value = accent
-        prefs.edit { putString(KEY_ACCENT, accent.key) }
     }
 
     fun setAppLanguage(language: AppLanguage) {
@@ -744,7 +820,6 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     private companion object {
         const val PREFS = "weao_prefs"
         const val KEY_THEME = "theme"
-        const val KEY_ACCENT = "accent"
         const val KEY_APP_LANGUAGE = "app_language"
         const val KEY_TEXT_SIZE = "text_size"
         const val KEY_REDUCE_MOTION = "reduce_motion"

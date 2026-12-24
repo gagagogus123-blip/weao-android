@@ -113,6 +113,7 @@ import gg.weao.companion.data.isIdealRecommendation
 import gg.weao.companion.data.recommendationScore
 import gg.weao.companion.ui.theme.IosMotion
 import gg.weao.companion.ui.theme.LocalReduceMotion
+import gg.weao.companion.ui.theme.LocalThemeSpec
 import gg.weao.companion.ui.theme.MontserratFamily
 import gg.weao.companion.ui.theme.PoppinsFamily
 import gg.weao.companion.ui.theme.WEAOAmber
@@ -662,9 +663,10 @@ fun ExploitCard(
     onClick: () -> Unit,
 ) {
     val colors = MaterialTheme.colorScheme
-    val light = isLightTheme()
-    val green = if (light) StatusGreen else Color(0xFF5BE3A2)
-    val red = if (light) StatusRed else Color(0xFFFF8D97)
+    val themeSpec = LocalThemeSpec.current
+    val light = !themeSpec.isDark
+    val green = themeSpec.statusUpdated
+    val red = themeSpec.statusOutdated
     val rawScore = recommendationScore(exploit)
     val score = categoryRecommendationScore(rawScore, bestScore).coerceIn(0, 100)
     val scoreTint = recommendationColor(rawScore)
@@ -727,7 +729,7 @@ fun ExploitCard(
                 BadgeTint(exploit.cost ?: stringResource(R.string.filter_paid), colors.primary)
             }
             if (exploit.keysystem) {
-                BadgeTint(stringResource(R.string.badge_key), if (light) Color(0xFF914D00) else Color(0xFFFFCC71))
+                BadgeTint(stringResource(R.string.badge_key), themeSpec.statusKey)
             }
             if (!simpleMode && exploit.uncStatus) {
                 BadgeTint(stringResource(R.string.badge_unc), colors.primary)
@@ -1389,7 +1391,7 @@ fun WeaoSwitch(
     )
     val trackColor by animateColorAsState(
         targetValue = if (checked) {
-            if (light) Color(0xFF007AFF) else MaterialTheme.colorScheme.primary
+            MaterialTheme.colorScheme.primary
         } else {
             if (light) Color(0xFF787880).copy(alpha = 0.20f) else Color.White.copy(alpha = 0.16f)
         },

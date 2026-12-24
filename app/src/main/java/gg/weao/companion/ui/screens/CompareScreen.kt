@@ -481,6 +481,7 @@ fun CompareScreen(
             sheetState = sheetState,
             shape = WeaoSheetShape,
             containerColor = weaoSheetContainerColor(),
+            contentColor = MaterialTheme.colorScheme.onSurface,
             scrimColor = weaoSheetScrimColor()
         ) {
             Column(

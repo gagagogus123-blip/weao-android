@@ -52,6 +52,7 @@ import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.Bolt
 import androidx.compose.material.icons.rounded.Code
@@ -127,6 +128,7 @@ import gg.weao.companion.ui.screens.SwipeDeckScreen
 import gg.weao.companion.ui.screens.VersionsScreen
 import gg.weao.companion.ui.theme.IosMotion
 import gg.weao.companion.ui.theme.LocalReduceMotion
+import gg.weao.companion.ui.theme.LocalThemeSpec
 import kotlinx.coroutines.delay
 
 private data class BottomTab(
@@ -162,7 +164,6 @@ fun WeaoApp(
     val showUpdateSheet by viewModel.showUpdateSheet.collectAsStateWithLifecycle()
     val autoUpdate by viewModel.autoUpdate.collectAsStateWithLifecycle()
     val theme by viewModel.theme.collectAsStateWithLifecycle()
-    val accent by viewModel.accent.collectAsStateWithLifecycle()
     val appLanguage by viewModel.appLanguage.collectAsStateWithLifecycle()
     val textSize by viewModel.textSize.collectAsStateWithLifecycle()
     val reduceMotion by viewModel.reduceMotion.collectAsStateWithLifecycle()
@@ -231,27 +232,48 @@ fun WeaoApp(
             containerColor = Color.Transparent,
             contentWindowInsets = WindowInsets(0, 0, 0, 0),
         snackbarHost = {
-            SnackbarHost(snackbarHostState) { data ->
-                Snackbar(
-                    snackbarData = data,
-                    containerColor = MaterialTheme.colorScheme.surface.copy(alpha = 0.92f),
-                    contentColor = MaterialTheme.colorScheme.onSurface,
-                    actionColor = MaterialTheme.colorScheme.primary,
-                    shape = CircleShape,
+            SnackbarHost(
+                hostState = snackbarHostState,
+                modifier = Modifier.padding(bottom = if (showBottomBar) 92.dp else 20.dp)
+            ) { data ->
+                Row(
                     modifier = Modifier
-                        .padding(horizontal = 16.dp)
+                        .padding(horizontal = 20.dp)
                         .shadow(
-                            12.dp,
+                            14.dp,
                             CircleShape,
-                            ambientColor = Color.Black.copy(alpha = 0.22f),
-                            spotColor = Color.Black.copy(alpha = 0.26f)
+                            clip = false,
+                            ambientColor = Color.Black.copy(alpha = 0.28f),
+                            spotColor = Color.Black.copy(alpha = 0.34f)
                         )
+                        .clip(CircleShape)
+                        .background(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.96f))
                         .border(
-                            0.8.dp,
-                            Color.White.copy(alpha = if (lightTheme) 0.85f else 0.22f),
+                            0.9.dp,
+                            Color.White.copy(alpha = if (lightTheme) 0.90f else 0.28f),
                             CircleShape
                         )
-                )
+                        .padding(horizontal = 18.dp, vertical = 12.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = data.visuals.message,
+                        style = MaterialTheme.typography.bodySmall,
+                        fontWeight = FontWeight.Medium,
+                        color = MaterialTheme.colorScheme.onSurface,
+                        modifier = Modifier.weight(1f, fill = false)
+                    )
+                    data.visuals.actionLabel?.let { label ->
+                        Spacer(Modifier.width(12.dp))
+                        Text(
+                            text = label,
+                            style = MaterialTheme.typography.labelMedium,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.clickable { data.performAction() }
+                        )
+                    }
+                }
             }
         },
         bottomBar = {
@@ -347,6 +369,11 @@ fun WeaoApp(
                     scripts = savedScripts,
                     onSave = viewModel::saveScript,
                     onDelete = viewModel::deleteScript,
+                    onTogglePin = viewModel::togglePinScript,
+                    onDuplicate = viewModel::duplicateScript,
+                    onCopyTracked = viewModel::incrementScriptCopy,
+                    onAddTemplate = viewModel::addScriptFromTemplate,
+                    onImportBackup = viewModel::importScriptsBackup,
                     snackbarHostState = snackbarHostState
                 )
             }
@@ -367,8 +394,6 @@ fun WeaoApp(
                     dockPadding = innerPadding.calculateBottomPadding(),
                     theme = theme,
                     onThemeChange = viewModel::setTheme,
-                    accent = accent,
-                    onAccentChange = viewModel::setAccent,
                     appLanguage = appLanguage,
                     onLanguageChange = viewModel::setAppLanguage,
                     textSize = textSize,
@@ -703,11 +728,12 @@ private fun WeaoBottomBar(
         }
     }
 
-    val light = MaterialTheme.colorScheme.background.luminance() > 0.5f
+    val themeSpec = LocalThemeSpec.current
+    val light = !themeSpec.isDark
     val colors = MaterialTheme.colorScheme
-    val accent = colors.primary
+    val accent = themeSpec.navGlow
     val ink = colors.onSurface
-    val base = if (light) Color(0xFFF9FCFF) else Color(0xFF101A2D)
+    val base = themeSpec.navBase
     val motion = if (reduceMotion) snap<Float>() else IosMotion.snappySpring()
     val lensBounce = if (reduceMotion) snap<Float>() else IosMotion.bouncySpring()
     Box(

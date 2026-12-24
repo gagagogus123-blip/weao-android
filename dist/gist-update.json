@@ -1,7 +1,7 @@
 {
-    "changelog": "Полировка iOS Liquid Glass: белые переключатели в стиле iOS, единые шторки Liquid Glass, стеклянный поиск в «Скриптах» и круглые стеклянные кнопки на дополнительных экранах.",
-    "url": "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.30/WEAO.apk",
-    "versionCode": 62,
-    "versionName": "1.10.30",
-    "sha256": "3EC7F9FA77D12FC4C1419C683611104B6392E5569AFE91B8D7F38BE591B35B85"
+    "changelog": "Большое обновление 1.10.31: убран отдельный выбор цвета — добавлены 9 именованных тем с уникальными живыми фонами и полной перекраской всего интерфейса (Midnight Glass, Crystal Day, Obsidian OLED, Aurora Borealis, Sunset Amber, Sakura Mist, Lavender Dusk, Cyber Mint, Crimson Velvet); вкладка «Скрипты» 2.0 с подсветкой синтаксиса Lua, категориями, тегами, закреплением, счётчиком копирований, просмотрщиком и редактором с предпросмотром, 8 безопасными Luau-шаблонами и JSON-бэкапом.",
+    "url": "https://github.com/gagagogus123-blip/weao-android/releases/download/v1.10.31/WEAO.apk",
+    "versionCode": 63,
+    "versionName": "1.10.31",
+    "sha256": "E33AC29202552576CA4A41A7032201A67D57B0210C2D5DB02F3F16DB145E547E"
 }

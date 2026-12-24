@@ -68,6 +68,7 @@ import gg.weao.companion.BuildConfig
 import gg.weao.companion.R
 import gg.weao.companion.ui.theme.IosMotion
 import gg.weao.companion.ui.theme.LocalReduceMotion
+import gg.weao.companion.ui.theme.LocalThemeSpec
 import gg.weao.companion.ui.theme.motionAwareFloat
 import kotlinx.coroutines.delay
 import kotlin.math.cos
@@ -79,17 +80,18 @@ fun LaunchScreen(
     modifier: Modifier = Modifier,
     preview: Boolean = false
 ) {
-    val light = MaterialTheme.colorScheme.background.luminance() > 0.5f
-    val appDark = MaterialTheme.colorScheme.background.luminance() <= 0.5f
+    val spec = LocalThemeSpec.current
+    val light = !spec.isDark
+    val appDark = spec.isDark
     val view = LocalView.current
     val accent = MaterialTheme.colorScheme.primary
     val secondary = MaterialTheme.colorScheme.secondary
-    val background = if (light) Color(0xFFEDF3FF) else Color(0xFF070D1D)
-    val backgroundTop = if (light) Color(0xFFDCEBFF) else Color(0xFF172E56)
-    val titleColor = if (light) Color(0xFF101711) else Color(0xFFF4F8F5)
-    val subtleColor = if (light) Color(0xFF5B665D) else Color.White.copy(alpha = 0.62f)
-    val discColor = if (light) Color(0xFFF7FBF8) else Color(0xFF192338)
-    val discBorder = if (light) Color.Black.copy(alpha = 0.07f) else Color.White.copy(alpha = 0.10f)
+    val background = spec.bgBottom
+    val backgroundTop = spec.bgTop
+    val titleColor = MaterialTheme.colorScheme.onBackground
+    val subtleColor = MaterialTheme.colorScheme.onSurfaceVariant
+    val discColor = spec.glassBase
+    val discBorder = if (light) Color.Black.copy(alpha = 0.08f) else Color.White.copy(alpha = 0.16f)
 
     DisposableEffect(light, appDark) {
         val controller = view.context.findActivity()?.window?.let { window ->
@@ -169,56 +171,10 @@ fun LaunchScreen(
                 onClick = onSkip
             )
     ) {
-        Canvas(Modifier.fillMaxSize()) {
-            val center = Offset(size.width * 0.5f, size.height * 0.42f)
-            val radius = size.width * 0.95f
-            drawCircle(
-                brush = Brush.radialGradient(
-                    colors = listOf(
-                        accent.copy(alpha = (if (light) 0.10f else 0.16f) * glow),
-                        secondary.copy(alpha = (if (light) 0.04f else 0.07f) * glow),
-                        Color.Transparent
-                    ),
-                    center = center,
-                    radius = radius
-                ),
-                radius = radius,
-                center = center
-            )
-
-            lens(
-                center = Offset(
-                    size.width * (0.12f + (drift - 0.5f) * 0.06f),
-                    size.height * (0.21f - (drift - 0.5f) * 0.04f)
-                ),
-                r = size.width * (0.25f + (glow - 0.55f) * 0.025f),
-                hue = accent,
-                gleam = secondary,
-                light = light,
-                glintAngle = -26f + (drift - 0.5f) * 20f
-            )
-            lens(
-                center = Offset(
-                    size.width * (0.90f - (drift - 0.5f) * 0.05f),
-                    size.height * (0.75f + (drift - 0.5f) * 0.045f)
-                ),
-                r = size.width * (0.33f - (glow - 0.55f) * 0.02f),
-                hue = secondary,
-                gleam = accent,
-                light = light,
-                glintAngle = -18f - (drift - 0.5f) * 18f
-            )
-            lens(
-                center = Offset(
-                    size.width * (0.79f + (drift - 0.5f) * 0.07f),
-                    size.height * (0.18f + 0.028f * sparkle)
-                ),
-                r = size.width * (0.082f + 0.008f * sparkle),
-                hue = secondary,
-                gleam = accent,
-                light = light,
-                glintAngle = -34f + (sparkle - 0.5f) * 24f
-            )
+        Box(
+            Modifier.fillMaxSize()
+        ) {
+            AmbientBackground()
         }
 
         Column(
@@ -288,7 +244,7 @@ fun LaunchScreen(
                             Brush.verticalGradient(
                                 listOf(
                                     discColor,
-                                    if (light) Color(0xFFEEF5F0) else Color(0xFF0B182D)
+                                    spec.bgBottom
                                 )
                             )
                         )

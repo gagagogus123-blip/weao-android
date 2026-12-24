@@ -1,10 +1,10 @@
 <!doctype html>
-<html lang="ru">
+<html lang="ru" data-theme="midnight">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>WEAO Companion — iOS Liquid Glass Android-клиент</title>
-  <meta name="description" content="Неофициальный нативный Android-клиент WhatExpsAre.Online в стиле iOS Liquid Glass: статусы эксплойтов, версии Roblox, сравнение, цены, библиотека скриптов и обновления. Kotlin + Jetpack Compose, 8 языков, без рекламы.">
+  <title>WEAO Companion — 9 тем Liquid Glass и Скрипты 2.0 для Android</title>
+  <meta name="description" content="Неофициальный нативный Android-клиент WhatExpsAre.Online в стиле iOS Liquid Glass: 9 тем с уникальными живыми фонами, обновлённая вкладка Скрипты с подсветкой Lua, версии Roblox, сравнение и автообновления.">
   <meta name="theme-color" content="#070d1d">
   <link rel="canonical" href="https://gagagogus123-blip.github.io/weao-android/">
   <link rel="icon" href="assets/icon.png">
@@ -14,14 +14,14 @@
   <meta property="og:locale" content="ru_RU">
   <meta property="og:site_name" content="WEAO Companion">
   <meta property="og:title" content="WEAO Companion — iOS Liquid Glass Android-клиент">
-  <meta property="og:description" content="Статусы эксплойтов, версии Roblox, сравнение и обновления в нативном приложении Kotlin + Jetpack Compose с интерфейсом iOS Liquid Glass.">
+  <meta property="og:description" content="9 именованных тем с уникальными фонами, вкладка Скрипты 2.0 с подсветкой Lua, статусы эксплойтов и версии Roblox.">
   <meta property="og:url" content="https://gagagogus123-blip.github.io/weao-android/">
   <meta property="og:image" content="https://gagagogus123-blip.github.io/weao-android/assets/banner.png">
   <meta property="og:image:width" content="1280">
   <meta property="og:image:height" content="640">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="WEAO Companion for Android">
-  <meta name="twitter:description" content="Native WEAO tracker client with iOS Liquid Glass UI, fluid springs, 8 languages and auto-updates.">
+  <meta name="twitter:description" content="9 full-palette Liquid Glass themes, Scripts 2.0 with Lua syntax highlighting, Roblox versions & auto-updates.">
   <meta name="twitter:image" content="https://gagagogus123-blip.github.io/weao-android/assets/banner.png">
   <script type="application/ld+json">
   {
@@ -30,7 +30,7 @@
     "name": "WEAO Companion",
     "operatingSystem": "Android 8.0+",
     "applicationCategory": "UtilitiesApplication",
-    "softwareVersion": "1.10.30",
+    "softwareVersion": "1.10.31",
     "downloadUrl": "https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk",
     "url": "https://gagagogus123-blip.github.io/weao-android/",
     "license": "https://github.com/gagagogus123-blip/weao-android/blob/main/LICENSE",
@@ -40,12 +40,13 @@
   </script>
 </head>
 <body>
-  <div class="bg-spheres" aria-hidden="true">
-    <div class="sphere sphere-1"></div>
-    <div class="sphere sphere-2"></div>
-    <div class="sphere sphere-3"></div>
-    <div class="sphere sphere-4"></div>
-    <div class="sphere sphere-5"></div>
+  <div class="bg-scene" aria-hidden="true">
+    <div class="bg-wash"></div>
+    <div class="sphere s1"></div>
+    <div class="sphere s2"></div>
+    <div class="sphere s3"></div>
+    <div class="sphere s4"></div>
+    <div class="sphere s5"></div>
   </div>
 
   <header class="site-header">
@@ -55,18 +56,18 @@
         <span>WEAO <b>Companion</b></span>
       </a>
       <nav class="nav-links">
-        <a href="#features" data-ru="Возможности" data-en="Features">Возможности</a>
+        <a href="#themes" data-ru="Темы" data-en="Themes">Темы</a>
+        <a href="#scripts" data-ru="Скрипты" data-en="Scripts">Скрипты</a>
         <a href="#screenshots" data-ru="Скриншоты" data-en="Screenshots">Скриншоты</a>
         <a href="#install" data-ru="Установка" data-en="Install">Установка</a>
         <a href="#faq">FAQ</a>
-        <a href="https://github.com/gagagogus123-blip/weao-android">GitHub</a>
       </nav>
       <div class="nav-actions">
         <div class="lang-toggle" role="group" aria-label="Language">
           <button class="lang-btn active" type="button" data-lang="ru">RU</button>
           <button class="lang-btn" type="button" data-lang="en">EN</button>
         </div>
-        <a class="btn btn-primary btn-small" href="https://github.com/gagagogus123-blip/weao-android/releases/latest" data-ru="Скачать" data-en="Download">Скачать</a>
+        <a class="btn btn-primary btn-small" href="https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk" data-ru="Скачать" data-en="Download">Скачать</a>
       </div>
     </div>
   </header>
@@ -75,143 +76,178 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow"><span class="dot"></span> <span data-ru="iOS Liquid Glass · Неофициальный клиент" data-en="iOS Liquid Glass · Unofficial client">iOS Liquid Glass · Неофициальный клиент</span></div>
+          <div class="eyebrow"><span class="dot"></span> <span data-ru="v1.10.31 · Темы &amp; Скрипты 2.0" data-en="v1.10.31 · Themes &amp; Scripts 2.0">v1.10.31 · Темы &amp; Скрипты 2.0</span></div>
           <h1>WEAO <span>Companion</span></h1>
-          <p class="lead" data-ru="Нативный трекер WhatExpsAre.Online на Kotlin и Jetpack Compose с эстетикой iOS Liquid Glass: плавные пружины, жидкая линза навигации, объёмные сферы, 8 языков и автообновления без рекламы." data-en="Native WhatExpsAre.Online tracker built with Kotlin and Jetpack Compose in an iOS Liquid Glass aesthetic: fluid springs, elastic glass navigation lens, luminous spheres, 8 languages, and ad-free updates.">Нативный трекер WhatExpsAre.Online на Kotlin и Jetpack Compose с эстетикой iOS Liquid Glass: плавные пружины, жидкая линза навигации, объёмные сферы, 8 языков и автообновления без рекламы.</p>
+          <p class="lead" data-ru="Нативный трекер WhatExpsAre.Online в стиле iOS Liquid Glass: 9 именованных тем с уникальными живыми фонами, обновлённая вкладка «Скрипты» с подсветкой Lua, версии Roblox и обновления без рекламы." data-en="Native WhatExpsAre.Online tracker in an iOS Liquid Glass design: 9 named full-palette themes with unique animated wallpapers, a revamped Scripts library with Lua syntax highlighting, Roblox versions, and ad-free updates.">Нативный трекер WhatExpsAre.Online в стиле iOS Liquid Glass: 9 именованных тем с уникальными живыми фонами, обновлённая вкладка «Скрипты» с подсветкой Lua, версии Roblox и обновления без рекламы.</p>
           <div class="actions">
             <a class="btn btn-primary" href="https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk" data-ru="⬇ Скачать WEAO.apk" data-en="⬇ Download WEAO.apk">⬇ Скачать WEAO.apk</a>
             <a class="btn btn-ghost" href="https://github.com/gagagogus123-blip/weao-android" data-ru="Открыть GitHub" data-en="View on GitHub">Открыть GitHub</a>
           </div>
-          <div class="meta"><b>v1.10.30</b> · 4.03 МБ · Android 8.0+ · <span data-ru="бесплатно · open source" data-en="free · open source">бесплатно · open source</span></div>
+          <div class="meta"><b>v1.10.31</b> · <span id="apk-size">4.12 MB</span> · Android 8.0+ · <span data-ru="бесплатно · open source" data-en="free · open source">бесплатно · open source</span></div>
+          <div class="quick-themes" aria-label="Quick theme preview">
+            <span data-ru="Примерить тему:" data-en="Try theme:">Примерить тему:</span>
+            <button class="t-dot active" data-set-theme="midnight" title="Midnight Glass" style="background:linear-gradient(135deg,#0e1b38,#64a9ff)"></button>
+            <button class="t-dot" data-set-theme="crystal" title="Crystal Day" style="background:linear-gradient(135deg,#dcebff,#0066e5)"></button>
+            <button class="t-dot" data-set-theme="obsidian" title="Obsidian OLED" style="background:linear-gradient(135deg,#000,#7dd3fc)"></button>
+            <button class="t-dot" data-set-theme="aurora" title="Aurora Borealis" style="background:linear-gradient(135deg,#041315,#34f5b8)"></button>
+            <button class="t-dot" data-set-theme="sunset" title="Sunset Amber" style="background:linear-gradient(135deg,#2d1420,#ff9659)"></button>
+            <button class="t-dot" data-set-theme="sakura" title="Sakura Mist" style="background:linear-gradient(135deg,#ffe5f0,#d93f7c)"></button>
+            <button class="t-dot" data-set-theme="lavender" title="Lavender Dusk" style="background:linear-gradient(135deg,#1c103a,#b89cff)"></button>
+            <button class="t-dot" data-set-theme="cyber_mint" title="Cyber Mint" style="background:linear-gradient(135deg,#061114,#2ee6a6)"></button>
+            <button class="t-dot" data-set-theme="crimson" title="Crimson Velvet" style="background:linear-gradient(135deg,#2b0e1a,#ff5773)"></button>
+          </div>
         </div>
         <div class="hero-visual">
-          <div class="phone phone-back"><img src="assets/shots/liquid-versions.jpg" alt="Roblox Versions in WEAO Companion"></div>
+          <div class="phone phone-back"><img src="assets/shots/liquid-scripts.jpg" alt="Scripts 2.0 in WEAO Companion"></div>
           <div class="phone phone-front"><img src="assets/shots/liquid-exploits.jpg" alt="Exploits list in WEAO Companion"></div>
         </div>
       </div>
     </section>
 
-    <section class="stats">
+    <section class="stats reveal">
       <div class="wrap stats-grid">
-        <div class="stat glass-card"><b>28+</b><span data-ru="эксплойтов онлайн" data-en="tracked exploits">эксплойтов онлайн</span></div>
-        <div class="stat glass-card"><b>4</b><span data-ru="платформы Roblox" data-en="Roblox platforms">платформы Roblox</span></div>
+        <div class="stat glass-card"><b>9</b><span data-ru="уникальных тем и фонов" data-en="themes &amp; wallpapers">уникальных тем и фонов</span></div>
+        <div class="stat glass-card"><b>8</b><span data-ru="шаблонов Luau" data-en="Luau templates">шаблонов Luau</span></div>
         <div class="stat glass-card"><b>8</b><span data-ru="языков интерфейса" data-en="languages">языков интерфейса</span></div>
         <div class="stat glass-card"><b>0</b><span data-ru="рекламы и трекеров" data-en="ads or trackers">рекламы и трекеров</span></div>
       </div>
     </section>
 
-    <section id="about">
+    <section id="themes" class="reveal">
       <div class="wrap">
-        <div class="changelog-pill glass-card">
-          <div class="changelog-badge">✨ v1.10.30</div>
-          <p data-ru="<b>Полировка iOS Liquid Glass:</b> белые переключатели в стиле iOS, единые шторки Liquid Glass, стеклянный поиск в «Скриптах», круглые кнопки на дополнительных экранах, эластичная линза нижней панели и обновлённые плавающие сферы." data-en="<b>iOS Liquid Glass polish:</b> white-thumb iOS toggles, unified rounded Liquid Glass bottom sheets, floating glass search in Scripts, circular glass top-bar buttons across secondary screens, elastic tab bar lens, and luminous floating spheres."><b>Полировка iOS Liquid Glass:</b> белые переключатели в стиле iOS, единые шторки Liquid Glass, стеклянный поиск в «Скриптах», круглые кнопки на дополнительных экранах, эластичная линза нижней панели и обновлённые плавающие сферы.</p>
+        <div class="section-head">
+          <div class="kicker" data-ru="Галерея тем" data-en="Theme gallery">Галерея тем</div>
+          <h2 data-ru="Каждая тема — свой мир и живой фон" data-en="Every theme is its own world">Каждая тема — свой мир и живой фон</h2>
+          <p data-ru="Отдельный выбор цвета больше не нужен: нажмите на любую карточку ниже, чтобы перекрасить весь сайт прямо сейчас — точно так же темы меняют фон, стекло, кнопки, тумблеры и подсветку Lua внутри приложения." data-en="No more fiddling with separate accent pickers — tap any card below to recolor the entire site live, just like each theme transforms wallpapers, glass, buttons, toggles, and Lua syntax inside the app.">Отдельный выбор цвета больше не нужен: нажмите на любую карточку ниже, чтобы перекрасить весь сайт прямо сейчас — точно так же темы меняют фон, стекло, кнопки, тумблеры и подсветку Lua внутри приложения.</p>
         </div>
-        <div class="about-grid">
-          <div class="about-copy">
-            <div class="kicker" data-ru="Что это" data-en="Overview">Что это</div>
-            <h2 data-ru="Трекер, а не экзекутор" data-en="A tracker, not an executor">Трекер, а не экзекутор</h2>
-            <p data-ru="WEAO Companion отображает публичные данные WhatExpsAre.Online: статусы обновлений, обнаружение, UNC/sUNC, цены и версии Roblox. Никакого WebView — полностью нативный Jetpack Compose с офлайн-кэшем и плавными пружинными анимациями." data-en="WEAO Companion displays public data from WhatExpsAre.Online: update statuses, detection flags, UNC/sUNC scores, prices, and Roblox versions. Zero WebView — pure Jetpack Compose with offline caching and fluid spring physics.">WEAO Companion отображает публичные данные WhatExpsAre.Online: статусы обновлений, обнаружение, UNC/sUNC, цены и версии Roblox. Никакого WebView — полностью нативный Jetpack Compose с офлайн-кэшем и плавными пружинными анимациями.</p>
-            <p data-ru="Приложение не внедряется в Roblox, не обходит античит и не исполняет код. Раздел «Скрипты» — локальная библиотека текстовых сниппетов с копированием и шарингом." data-en="The app never injects into Roblox, bypasses anti-cheat, or executes code. The Scripts tab is a local snippet library for storing, copying, and sharing notes.">Приложение не внедряется в Roblox, не обходит античит и не исполняет код. Раздел «Скрипты» — локальная библиотека текстовых сниппетов с копированием и шарингом.</p>
+        <div class="theme-grid" id="theme-grid"></div>
+      </div>
+    </section>
+
+    <section id="scripts" class="reveal">
+      <div class="wrap scripts-showcase">
+        <div>
+          <div class="kicker" data-ru="Вкладка «Скрипты» 2.0" data-en="Scripts 2.0">Вкладка «Скрипты» 2.0</div>
+          <h2 data-ru="Локальная Lua-библиотека, как мини-IDE" data-en="A local Lua library built like a mini-IDE">Локальная Lua-библиотека, как мини-IDE</h2>
+          <p class="lead" data-ru="Храните заметки и Luau-сниппеты красиво и без хаоса: всё работает офлайн на устройстве и мгновенно подстраивается под выбранную тему." data-en="Organize snippets and notes offline on your device — styled automatically to match every theme.">Храните заметки и Luau-сниппеты красиво и без хаоса: всё работает офлайн на устройстве и мгновенно подстраивается под выбранную тему.</p>
+          <div class="script-bullets">
+            <div class="script-bullet glass-card"><i>🎨</i><span data-ru="<b>Подсветка синтаксиса Lua</b> — ключевые слова, строки, комментарии, числа и вызовы подстраиваются под палитру темы." data-en="<b>Lua syntax highlighting</b> — keywords, strings, comments, numbers, and calls harmonize with the active theme."><b>Подсветка синтаксиса Lua</b> — ключевые слова, строки, комментарии, числа и вызовы подстраиваются под палитру темы.</span></div>
+            <div class="script-bullet glass-card"><i>📌</i><span data-ru="<b>Категории, теги и закрепление</b> — быстрые фильтры, сортировка по частоте копирования, игре и дате." data-en="<b>Categories, tags &amp; pinning</b> — quick filters, compact view, and sort by recent, most used, or A–Z."><b>Категории, теги и закрепление</b> — быстрые фильтры, сортировка по частоте копирования, игре и дате.</span></div>
+            <div class="script-bullet glass-card"><i>📖</i><span data-ru="<b>Просмотрщик и редактор</b> — перенос строк, масштаб шрифта, вкладки «Код / Просмотр» и защита от потери правок." data-en="<b>Reader &amp; editor</b> — line numbers, wrap toggle, font sizing, live Edit/Preview pill, and discard guard."><b>Просмотрщик и редактор</b> — перенос строк, масштаб шрифта, вкладки «Код / Просмотр» и защита от потери правок.</span></div>
+            <div class="script-bullet glass-card"><i>📦</i><span data-ru="<b>8 шаблонов и JSON-бэкап</b> — добавляйте готовые безопасные Luau-заготовки и переносите библиотеку через буфер обмена." data-en="<b>8 templates &amp; JSON backup</b> — one-tap educational Luau starters and clipboard backup/restore."><b>8 шаблонов и JSON-бэкап</b> — добавляйте готовые безопасные Luau-заготовки и переносите библиотеку через буфер обмена.</span></div>
           </div>
-          <div class="about-cards">
-            <div class="mini-card glass-card"><div class="mini-icon">🫧</div><div><b data-ru="iOS Liquid Glass" data-en="iOS Liquid Glass">iOS Liquid Glass</b><span data-ru="Оптические сферы, матовые карточки, эластичная линза навигации и переключателей." data-en="Optical spheres, frosted cards, elastic droplet lenses on nav and segmented controls.">Оптические сферы, матовые карточки, эластичная линза навигации и переключателей.</span></div></div>
-            <div class="mini-card glass-card"><div class="mini-icon">🔒</div><div><b data-ru="Приватность по умолчанию" data-en="Private by default">Приватность по умолчанию</b><span data-ru="Избранное, заметки, скрипты и история остаются только на устройстве." data-en="Favorites, notes, scripts, and history stay strictly on your device.">Избранное, заметки, скрипты и история остаются только на устройстве.</span></div></div>
-            <div class="mini-card glass-card"><div class="mini-icon">🔄</div><div><b data-ru="Живые обновления" data-en="Direct updates">Живые обновления</b><span data-ru="Проверка через Gist-манифест и GitHub Releases с SHA-256 и установкой поверх." data-en="Checks the Gist manifest with GitHub Releases fallback, SHA-256 verification, and in-place updates.">Проверка через Gist-манифест и GitHub Releases с SHA-256 и установкой поверх.</span></div></div>
+        </div>
+        <div class="ide-card glass-card">
+          <div class="ide-top">
+            <div class="ide-tabs">
+              <button class="ide-tab active" type="button" data-tpl="services">Services</button>
+              <button class="ide-tab" type="button" data-tpl="fps">FPS Probe</button>
+              <button class="ide-tab" type="button" data-tpl="pcall">Safe pcall</button>
+            </div>
+            <button class="ide-copy" type="button" id="ide-copy-btn" data-ru="Копировать" data-en="Copy">Копировать</button>
           </div>
+          <div class="lua-box">
+            <div class="lua-gutter" id="lua-gutter">1</div>
+            <div class="lua-code" id="lua-code"></div>
+          </div>
+          <div class="ide-note" data-ru="Попробуйте переключить тему выше — подсветка Lua перекрасится автоматически. Приложение хранит текст и не исполняет код." data-en="Switch any theme above to see Lua highlighting adapt live. The app stores text notes only and never executes code.">Попробуйте переключить тему выше — подсветка Lua перекрасится автоматически. Приложение хранит текст и не исполняет код.</div>
         </div>
       </div>
     </section>
 
-    <section id="features">
+    <section id="features" class="reveal">
       <div class="wrap">
         <div class="section-head">
           <div class="kicker" data-ru="Возможности" data-en="Features">Возможности</div>
-          <h2 data-ru="Всё главное в одном стеклянном интерфейсе" data-en="Everything in one glass interface">Всё главное в одном стеклянном интерфейсе</h2>
-          <p data-ru="Спроектировано для скорости, читаемости и удовольствия от каждого касания." data-en="Designed for speed, clarity, and tactile satisfaction on every interaction.">Спроектировано для скорости, читаемости и удовольствия от каждого касания.</p>
+          <h2 data-ru="Быстро, нативно и без WebView" data-en="Fast, native, zero WebView">Быстро, нативно и без WebView</h2>
         </div>
         <div class="features">
-          <div class="feature glass-card"><div class="feature-icon">🛡️</div><h3 data-ru="Статусы и обнаружение" data-en="Statuses &amp; detection">Статусы и обнаружение</h3><p data-ru="Обновлён/устарел, обнаружен/не обнаружен, проценты UNC и sUNC с подробными факторами." data-en="Updated/outdated, detected/undetected status, UNC and sUNC scores with detailed notes.">Обновлён/устарел, обнаружен/не обнаружен, проценты UNC и sUNC с подробными факторами.</p></div>
-          <div class="feature glass-card"><div class="feature-icon">🫧</div><h3 data-ru="Жидкая навигация и пружины" data-en="Liquid navigation &amp; springs">Жидкая навигация и пружины</h3><p data-ru="Перетаскиваемый пузырь-линза с растяжением, бегущий блик, сегментированные переключатели и плавные переходы iOS." data-en="Draggable jelly-stretch tab lens, traveling specular sheen, glass segmented controls, and iOS push curves.">Перетаскиваемый пузырь-линза с растяжением, бегущий блик, сегментированные переключатели и плавные переходы iOS.</p></div>
-          <div class="feature glass-card"><div class="feature-icon">📊</div><h3 data-ru="Оценка 0–100 и выгода" data-en="0–100 score &amp; value">Оценка 0–100 и выгода</h3><p data-ru="Лидер каждой категории, примерная цена за день для подписок и быстрое сравнение двух эксплойтов." data-en="Category leader ranking, estimated cost per day for subscriptions, and side-by-side comparison.">Лидер каждой категории, примерная цена за день для подписок и быстрое сравнение двух эксплойтов.</p></div>
-          <div class="feature glass-card"><div class="feature-icon">🧩</div><h3 data-ru="Версии Roblox" data-en="Roblox versions">Версии Roblox</h3><p data-ru="Current, Future и Past для Windows, Mac, Android и iOS — копирование deploy-хеша и ссылки RDD." data-en="Current, Future, and Past builds for Windows, Mac, Android, and iOS with one-tap hash copy and RDD links.">Current, Future и Past для Windows, Mac, Android и iOS — копирование deploy-хеша и ссылки RDD.</p></div>
-          <div class="feature glass-card"><div class="feature-icon">🎨</div><h3 data-ru="Темы и 6 акцентов" data-en="Themes &amp; 6 accents">Темы и 6 акцентов</h3><p data-ru="Системная, тёмная, светлая и AMOLED-темы, а также 6 объёмных пузырей-акцентов." data-en="System, dark, light, and AMOLED themes paired with 6 luminous bubble accent palettes.">Системная, тёмная, светлая и AMOLED-темы, а также 6 объёмных пузырей-акцентов.</p></div>
-          <div class="feature glass-card"><div class="feature-icon">🌍</div><h3 data-ru="8 языков и доступность" data-en="8 languages &amp; accessibility">8 языков и доступность</h3><p data-ru="Встроенный выбор языка (EN/RU/ES/PT/DE/FR/TR/UK), масштаб текста 92–112% и режим «Уменьшить анимации»." data-en="In-app picker for EN/RU/ES/PT/DE/FR/TR/UK, text scaling 92–112%, and a Reduce Motion toggle.">Встроенный выбор языка (EN/RU/ES/PT/DE/FR/TR/UK), масштаб текста 92–112% и режим «Уменьшить анимации».</p></div>
+          <div class="feature glass-card"><div class="feature-icon">🛡️</div><h3 data-ru="Живые статусы WEAO" data-en="Live WEAO statuses">Живые статусы WEAO</h3><p data-ru="Обновление, обнаружение, UNC/sUNC, фильтры, избранное и оценка 0–100." data-en="Updates, detection flags, UNC/sUNC, quick filters, favorites, and 0–100 scoring.">Обновление, обнаружение, UNC/sUNC, фильтры, избранное и оценка 0–100.</p></div>
+          <div class="feature glass-card"><div class="feature-icon">🫧</div><h3 data-ru="Эластичный Liquid Glass" data-en="Elastic Liquid Glass">Эластичный Liquid Glass</h3><p data-ru="Перетаскиваемая линза навигации, белые тумблеры iOS, скруглённые шторки и пружинная физика." data-en="Jelly-stretch tab lens, white-thumb iOS toggles, unified glass sheets, and spring physics.">Перетаскиваемая линза навигации, белые тумблеры iOS, скруглённые шторки и пружинная физика.</p></div>
+          <div class="feature glass-card"><div class="feature-icon">🧩</div><h3 data-ru="Версии Roblox" data-en="Roblox versions">Версии Roblox</h3><p data-ru="Current, Future и Past для Windows, Mac, Android и iOS — копирование хеша и ссылки RDD." data-en="Current, Future, and Past builds for Windows, Mac, Android, and iOS with RDD links.">Current, Future и Past для Windows, Mac, Android и iOS — копирование хеша и ссылки RDD.</p></div>
+          <div class="feature glass-card"><div class="feature-icon">⚖️</div><h3 data-ru="Сравнение и свайпы" data-en="Compare &amp; swipe">Сравнение и свайпы</h3><p data-ru="Два трекера рядом с подсветкой лидера и быстрая свайп-колода в полном режиме." data-en="Side-by-side comparison with leader highlights plus a swipe deck in full mode.">Два трекера рядом с подсветкой лидера и быстрая свайп-колода в полном режиме.</p></div>
+          <div class="feature glass-card"><div class="feature-icon">🌍</div><h3 data-ru="8 языков и доступность" data-en="8 languages &amp; access">8 языков и доступность</h3><p data-ru="EN/RU/ES/PT/DE/FR/TR/UK, масштаб текста 92–112% и режим «Уменьшить анимации»." data-en="EN/RU/ES/PT/DE/FR/TR/UK, text scaling 92–112%, and Reduce Motion toggle.">EN/RU/ES/PT/DE/FR/TR/UK, масштаб текста 92–112% и режим «Уменьшить анимации».</p></div>
+          <div class="feature glass-card"><div class="feature-icon">🔄</div><h3 data-ru="Автообновление" data-en="Direct updates">Автообновление</h3><p data-ru="Проверка через Gist-манифест и GitHub Releases, валидация SHA-256 и установка поверх." data-en="Gist manifest + GitHub Releases fallback, SHA-256 check, and in-place install.">Проверка через Gist-манифест и GitHub Releases, валидация SHA-256 и установка поверх.</p></div>
         </div>
       </div>
     </section>
 
-    <section id="screenshots">
+    <section id="screenshots" class="reveal">
       <div class="wrap">
         <div class="section-head">
           <div class="kicker" data-ru="Скриншоты" data-en="Screenshots">Скриншоты</div>
-          <h2 data-ru="Свежие кадры v1.10.30" data-en="Fresh v1.10.30 showcase">Свежие кадры v1.10.30</h2>
-          <p data-ru="Живой интерфейс Liquid Glass на Android — без ретуши и макетов." data-en="Real Liquid Glass UI captured straight from Android.">Живой интерфейс Liquid Glass на Android — без ретуши и макетов.</p>
+          <h2 data-ru="Реальные кадры приложения" data-en="Real app screenshots">Реальные кадры приложения</h2>
+          <p data-ru="Нажмите на любой скриншот, чтобы открыть полноэкранный просмотр." data-en="Tap any screenshot to open the fullscreen lightbox.">Нажмите на любой скриншот, чтобы открыть полноэкранный просмотр.</p>
         </div>
-        <div class="gallery">
-          <a class="shot glass-card" href="assets/shots/liquid-exploits.jpg"><img src="assets/shots/liquid-exploits.jpg" alt="Exploits" loading="lazy"><span data-ru="Эксплойты" data-en="Exploits">Эксплойты</span></a>
-          <a class="shot glass-card" href="assets/shots/liquid-versions.jpg"><img src="assets/shots/liquid-versions.jpg" alt="Roblox versions" loading="lazy"><span data-ru="Версии Roblox" data-en="Roblox Versions">Версии Roblox</span></a>
-          <a class="shot glass-card" href="assets/shots/liquid-scripts.jpg"><img src="assets/shots/liquid-scripts.jpg" alt="Scripts" loading="lazy"><span data-ru="Скрипты" data-en="Scripts">Скрипты</span></a>
-          <a class="shot glass-card" href="assets/shots/liquid-more.jpg"><img src="assets/shots/liquid-more.jpg" alt="Settings and iOS toggles" loading="lazy"><span data-ru="Настройки и переключатели iOS" data-en="Settings &amp; iOS Toggles">Настройки и переключатели iOS</span></a>
-          <a class="shot glass-card" href="assets/shots/liquid-accents.jpg"><img src="assets/shots/liquid-accents.jpg" alt="Accent bubbles" loading="lazy"><span data-ru="Акцентные пузыри" data-en="Accent Bubbles">Акцентные пузыри</span></a>
-          <a class="shot glass-card" href="assets/shots/liquid-whats-new.jpg"><img src="assets/shots/liquid-whats-new.jpg" alt="What's new sheet" loading="lazy"><span data-ru="Шторка «Что нового»" data-en="What's New Sheet">Шторка «Что нового»</span></a>
+        <div class="gallery" id="gallery">
+          <div class="shot glass-card" data-full="assets/shots/liquid-exploits.jpg" data-cap-ru="Эксплойты" data-cap-en="Exploits"><img src="assets/shots/liquid-exploits.jpg" alt="Exploits" loading="lazy"><span data-ru="Эксплойты" data-en="Exploits">Эксплойты</span></div>
+          <div class="shot glass-card" data-full="assets/shots/liquid-scripts.jpg" data-cap-ru="Скрипты 2.0" data-cap-en="Scripts 2.0"><img src="assets/shots/liquid-scripts.jpg" alt="Scripts 2.0" loading="lazy"><span data-ru="Скрипты 2.0" data-en="Scripts 2.0">Скрипты 2.0</span></div>
+          <div class="shot glass-card" data-full="assets/shots/liquid-templates.jpg" data-cap-ru="Шаблоны Luau" data-cap-en="Luau Templates"><img src="assets/shots/liquid-templates.jpg" alt="Luau Templates" loading="lazy"><span data-ru="Шаблоны Luau" data-en="Luau Templates">Шаблоны Luau</span></div>
+          <div class="shot glass-card" data-full="assets/shots/liquid-viewer.jpg" data-cap-ru="Просмотрщик кода" data-cap-en="Code Viewer"><img src="assets/shots/liquid-viewer.jpg" alt="Code Viewer" loading="lazy"><span data-ru="Просмотрщик кода" data-en="Code Viewer">Просмотрщик кода</span></div>
+          <div class="shot glass-card" data-full="assets/shots/liquid-themes.jpg" data-cap-ru="Галерея тем" data-cap-en="Theme Gallery"><img src="assets/shots/liquid-themes.jpg" alt="Theme Gallery" loading="lazy"><span data-ru="Галерея тем" data-en="Theme Gallery">Галерея тем</span></div>
+          <div class="shot glass-card" data-full="assets/shots/liquid-aurora.jpg" data-cap-ru="Северное сияние" data-cap-en="Aurora Borealis"><img src="assets/shots/liquid-aurora.jpg" alt="Aurora Borealis" loading="lazy"><span data-ru="Северное сияние" data-en="Aurora Borealis">Северное сияние</span></div>
+          <div class="shot glass-card" data-full="assets/shots/liquid-sakura.jpg" data-cap-ru="Туман сакуры" data-cap-en="Sakura Mist"><img src="assets/shots/liquid-sakura.jpg" alt="Sakura Mist" loading="lazy"><span data-ru="Туман сакуры" data-en="Sakura Mist">Туман сакуры</span></div>
+          <div class="shot glass-card" data-full="assets/shots/liquid-sunset.jpg" data-cap-ru="Янтарный закат" data-cap-en="Sunset Amber"><img src="assets/shots/liquid-sunset.jpg" alt="Sunset Amber" loading="lazy"><span data-ru="Янтарный закат" data-en="Sunset Amber">Янтарный закат</span></div>
+          <div class="shot glass-card" data-full="assets/shots/liquid-obsidian.jpg" data-cap-ru="Обсидиан OLED" data-cap-en="Obsidian OLED"><img src="assets/shots/liquid-obsidian.jpg" alt="Obsidian OLED" loading="lazy"><span data-ru="Обсидиан OLED" data-en="Obsidian OLED">Обсидиан OLED</span></div>
         </div>
       </div>
     </section>
 
-    <section id="install">
+    <section id="install" class="reveal">
       <div class="wrap">
         <div class="section-head">
-          <div class="kicker" data-ru="Установка" data-en="Installation">Установка</div>
-          <h2 data-ru="Три простых шага" data-en="Three simple steps">Три простых шага</h2>
-          <p data-ru="APK распространяется напрямую через GitHub Releases — обновления ставятся поверх без потери данных." data-en="Distributed directly via GitHub Releases — updates install in place and preserve all data.">APK распространяется напрямую через GitHub Releases — обновления ставятся поверх без потери данных.</p>
+          <div class="kicker" data-ru="Установка" data-en="Install">Установка</div>
+          <h2 data-ru="Три простых шага" data-en="Three quick steps">Три простых шага</h2>
         </div>
         <div class="install-grid">
-          <div class="step glass-card"><div class="step-num">01</div><h3 data-ru="Скачайте APK" data-en="Download APK">Скачайте APK</h3><p data-ru="Загрузите свежий WEAO.apk (~4.03 МБ) с последнего релиза." data-en="Grab the latest WEAO.apk (~4.03 MB) from GitHub Releases.">Загрузите свежий WEAO.apk (~4.03 МБ) с последнего релиза.</p></div>
-          <div class="step glass-card"><div class="step-num">02</div><h3 data-ru="Разрешите установку" data-en="Allow install">Разрешите установку</h3><p data-ru="Включите установку из неизвестных источников для браузера или файлового менеджера." data-en="Allow unknown sources for your browser or file manager.">Включите установку из неизвестных источников для браузера или файлового менеджера.</p></div>
-          <div class="step glass-card"><div class="step-num">03</div><h3 data-ru="Готово" data-en="Launch &amp; enjoy">Готово</h3><p data-ru="Дальше приложение само проверит обновления и проверит SHA-256." data-en="Future updates are checked and SHA-256 verified automatically.">Дальше приложение само проверит обновления и проверит SHA-256.</p></div>
+          <div class="step glass-card"><div class="step-num">01</div><h3 data-ru="Скачайте APK" data-en="Download APK">Скачайте APK</h3><p data-ru="Возьмите свежий WEAO.apk из последнего релиза GitHub." data-en="Grab the latest WEAO.apk from GitHub Releases.">Возьмите свежий WEAO.apk из последнего релиза GitHub.</p></div>
+          <div class="step glass-card"><div class="step-num">02</div><h3 data-ru="Разрешите установку" data-en="Allow unknown sources">Разрешите установку</h3><p data-ru="Разрешите установку из браузера или файлового менеджера." data-en="Allow installs from your browser or file manager.">Разрешите установку из браузера или файлового менеджера.</p></div>
+          <div class="step glass-card"><div class="step-num">03</div><h3 data-ru="Автообновление готово" data-en="Ready for updates">Автообновление готово</h3><p data-ru="Будущие релизы проверяются по SHA-256 и ставятся поверх." data-en="Future releases verify SHA-256 and update in place.">Будущие релизы проверяются по SHA-256 и ставятся поверх.</p></div>
         </div>
-        <div class="code">adb install -r WEAO.apk</div>
+        <div class="code-row">
+          <code id="adb-cmd">adb install -r WEAO.apk</code>
+          <button class="copy-mini" type="button" data-copy-target="adb-cmd" data-ru="Копировать" data-en="Copy">Копировать</button>
+        </div>
       </div>
     </section>
 
-    <section id="download">
+    <section id="download" class="reveal">
       <div class="wrap download-card">
         <div>
           <div class="kicker" data-ru="Последний релиз" data-en="Latest release">Последний релиз</div>
-          <h2>WEAO Companion 1.10.30</h2>
-          <p data-ru="Android 8.0+ · 4.03 МБ · iOS Liquid Glass · 8 языков · 6 акцентов · без рекламы и аналитики" data-en="Android 8.0+ · 4.03 MB · iOS Liquid Glass · 8 languages · 6 accents · no ads or analytics">Android 8.0+ · 4.03 МБ · iOS Liquid Glass · 8 языков · 6 акцентов · без рекламы и аналитики</p>
+          <h2>WEAO Companion 1.10.31</h2>
+          <p data-ru="Android 8.0+ · 9 уникальных тем · Скрипты 2.0 с подсветкой Lua · 8 языков · без рекламы и аналитики" data-en="Android 8.0+ · 9 unique themes · Scripts 2.0 with Lua highlighting · 8 languages · ad-free">Android 8.0+ · 9 уникальных тем · Скрипты 2.0 с подсветкой Lua · 8 языков · без рекламы и аналитики</p>
           <div class="actions">
             <a class="btn btn-primary" href="https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk" data-ru="Скачать WEAO.apk" data-en="Download WEAO.apk">Скачать WEAO.apk</a>
-            <a class="btn btn-ghost" href="https://github.com/gagagogus123-blip/weao-android/releases/latest" data-ru="Все файлы релиза" data-en="Release page">Все файлы релиза</a>
+            <a class="btn btn-ghost" href="https://github.com/gagagogus123-blip/weao-android/releases/latest" data-ru="Страница релиза" data-en="Release page">Страница релиза</a>
           </div>
           <div class="download-meta">
-            <span>SHA-256: <code>3EC7F9FA…91B35B85</code></span>
+            <span>SHA-256: <code id="sha-full">E33AC29202552576CA4A41A7032201A67D57B0210C2D5DB02F3F16DB145E547E</code></span>
+            <button class="copy-mini" type="button" data-copy-target="sha-full" data-ru="Копировать SHA-256" data-en="Copy SHA-256">Копировать SHA-256</button>
             <a href="https://github.com/gagagogus123-blip/weao-android/releases/latest/download/update.json">update.json</a>
-            <a href="https://github.com/gagagogus123-blip/weao-android/releases/latest/download/SHA256SUMS.txt">SHA256SUMS.txt</a>
           </div>
         </div>
         <div class="download-qr"><img src="assets/qr.png" alt="QR code"></div>
       </div>
     </section>
 
-    <section id="faq">
+    <section id="faq" class="reveal">
       <div class="wrap">
         <div class="section-head">
           <div class="kicker">FAQ</div>
           <h2 data-ru="Частые вопросы" data-en="Frequently asked questions">Частые вопросы</h2>
         </div>
-        <details class="glass-card"><summary data-ru="Это чит или экзекутор?" data-en="Is this a cheat or executor?">Это чит или экзекутор?</summary><p data-ru="Нет. Приложение только отображает публичные статусы и версии с weao.gg. Оно не внедряется в Roblox, не обходит античит и не выполняет скрипты." data-en="No. The app only displays public statuses and version data from weao.gg. It never injects into Roblox, bypasses anti-cheat, or runs scripts.">Нет. Приложение только отображает публичные статусы и версии с weao.gg. Оно не внедряется в Roblox, не обходит античит и не выполняет скрипты.</p></details>
-        <details class="glass-card"><summary data-ru="Обновления сохранят мои данные?" data-en="Will updates keep my data?">Обновления сохранят мои данные?</summary><p data-ru="Да. Package и подпись не меняются, поэтому обновление устанавливается поверх и сохраняет избранное, заметки, скрипты и настройки." data-en="Yes. Package name and signature remain consistent, so updates install in place and preserve favorites, notes, scripts, and settings.">Да. Package и подпись не меняются, поэтому обновление устанавливается поверх и сохраняет избранное, заметки, скрипты и настройки.</p></details>
-        <details class="glass-card"><summary data-ru="Можно ли уменьшить анимации?" data-en="Can I reduce animations?">Можно ли уменьшить анимации?</summary><p data-ru="Да. В разделе «Ещё» есть переключатель «Уменьшить анимации», который останавливает фоновые сферы, пульсы и пружинные переходы." data-en="Yes. In More, toggle Reduce motion to settle ambient spheres, pulses, and spring transitions.">Да. В разделе «Ещё» есть переключатель «Уменьшить анимации», который останавливает фоновые сферы, пульсы и пружинные переходы.</p></details>
-        <details class="glass-card"><summary data-ru="Куда уходят мои данные?" data-en="Where does my data go?">Куда уходят мои данные?</summary><p data-ru="Никуда. Нет аккаунтов, рекламы и аналитики. Сеть используется только для публичного API WEAO, логотипов и проверки обновлений." data-en="Nowhere. There are no accounts, ads, or analytics. Network calls only hit the public WEAO API, logo assets, and GitHub update checks.">Никуда. Нет аккаунтов, рекламы и аналитики. Сеть используется только для публичного API WEAO, логотипов и проверки обновлений.</p></details>
+        <details class="glass-card"><summary data-ru="Куда пропал отдельный выбор цвета акцента?" data-en="Where did the accent color picker go?">Куда пропал отдельный выбор цвета акцента?</summary><p data-ru="Он заменён на 9 целостных тем с продуманной палитрой и собственным живым фоном: теперь фон, стекло, кнопки, тумблеры и подсветка кода всегда сочетаются идеально." data-en="It was replaced by 9 curated full-palette themes with unique animated wallpapers so background, glass, buttons, switches, and Lua highlighting always harmonize.">Он заменён на 9 целостных тем с продуманной палитрой и собственным живым фоном: теперь фон, стекло, кнопки, тумблеры и подсветка кода всегда сочетаются идеально.</p></details>
+        <details class="glass-card"><summary data-ru="Исполняет ли вкладка «Скрипты» код в Roblox?" data-en="Does Scripts execute code in Roblox?">Исполняет ли вкладка «Скрипты» код в Roblox?</summary><p data-ru="Нет. Это офлайн-библиотека заметок и шаблонов с подсветкой синтаксиса, категориями, тегами и JSON-бэкапом." data-en="No. It is an offline snippet library with syntax highlighting, categories, tags, and JSON backup.">Нет. Это офлайн-библиотека заметок и шаблонов с подсветкой синтаксиса, категориями, тегами и JSON-бэкапом.</p></details>
+        <details class="glass-card"><summary data-ru="Сохраняются ли мои данные при обновлении?" data-en="Do updates preserve my data?">Сохраняются ли мои данные при обновлении?</summary><p data-ru="Да. Package и подпись не меняются — обновление ставится поверх и сохраняет избранное, скрипты, заметки и выбранную тему." data-en="Yes. Package and signature remain identical, keeping favorites, scripts, notes, and your selected theme.">Да. Package и подпись не меняются — обновление ставится поверх и сохраняет избранное, скрипты, заметки и выбранную тему.</p></details>
       </div>
     </section>
 
-    <section>
+    <section class="reveal">
       <div class="wrap">
         <div class="disclaimer">
           <b data-ru="Неофициальный проект." data-en="Unofficial project.">Неофициальный проект.</b>
-          <p data-ru="Не связан с WEAO, Vienna Softworks, Roblox Corporation или авторами эксплойтов. Названия, логотипы и данные принадлежат их владельцам. Используйте стороннее ПО на свой риск." data-en="Not affiliated with WEAO, Vienna Softworks, Roblox Corporation, or exploit authors. Names, logos, and data belong to their respective owners. Use third-party software at your own risk.">Не связан с WEAO, Vienna Softworks, Roblox Corporation или авторами эксплойтов. Названия, логотипы и данные принадлежат их владельцам. Используйте стороннее ПО на свой риск.</p>
+          <p data-ru="Не связан с WEAO, Vienna Softworks, Roblox Corporation или авторами эксплойтов. Используйте стороннее ПО на свой риск." data-en="Not affiliated with WEAO, Vienna Softworks, Roblox Corporation, or exploit authors. Use third-party software at your own risk.">Не связан с WEAO, Vienna Softworks, Roblox Corporation или авторами эксплойтов. Используйте стороннее ПО на свой риск.</p>
         </div>
       </div>
     </section>
@@ -225,35 +261,251 @@
           <a href="https://github.com/gagagogus123-blip/weao-android">GitHub</a>
           <a href="https://github.com/gagagogus123-blip/weao-android/releases">Releases</a>
           <a href="https://github.com/gagagogus123-blip/weao-android/discussions">Discussions</a>
-          <a href="https://github.com/gagagogus123-blip/weao-android/issues">Issues</a>
           <a href="privacy.html" data-ru="Приватность" data-en="Privacy">Приватность</a>
           <a href="https://github.com/gagagogus123-blip/weao-android/blob/main/README.en.md">README (EN)</a>
         </div>
-        <div class="share">
-          <a href="https://twitter.com/intent/tweet?text=WEAO%20Companion%20%E2%80%94%20iOS%20Liquid%20Glass%20WEAO%20tracker&url=https%3A%2F%2Fgagagogus123-blip.github.io%2Fweao-android%2F" aria-label="Share on X">X</a>
-          <a href="https://t.me/share/url?url=https%3A%2F%2Fgagagogus123-blip.github.io%2Fweao-android%2F&text=WEAO%20Companion%20%E2%80%94%20Android%20WEAO%20tracker" aria-label="Share on Telegram">TG</a>
-          <a href="https://www.reddit.com/submit?url=https%3A%2F%2Fgagagogus123-blip.github.io%2Fweao-android%2F&title=WEAO%20Companion%20%E2%80%94%20iOS%20Liquid%20Glass%20Android%20client" aria-label="Share on Reddit">R</a>
-        </div>
       </div>
-      <div class="copy">© 2026 WEAO Companion · MIT License. Third-party trademarks belong to their owners.</div>
+      <div class="copy">© 2026 WEAO Companion · MIT License. Third-party trademarks belong to their respective owners.</div>
     </div>
   </footer>
 
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot viewer">
+    <button class="lb-btn lb-close" id="lb-close" aria-label="Close">×</button>
+    <button class="lb-btn lb-prev" id="lb-prev" aria-label="Previous">‹</button>
+    <div class="lb-inner">
+      <img id="lb-img" src="" alt="">
+      <div class="lb-cap" id="lb-cap"></div>
+    </div>
+    <button class="lb-btn lb-next" id="lb-next" aria-label="Next">›</button>
+  </div>
+
   <script>
     (function () {
-      const buttons = document.querySelectorAll('.lang-btn');
-      const nodes = document.querySelectorAll('[data-ru][data-en]');
-      function apply(lang) {
-        document.documentElement.lang = lang;
-        buttons.forEach(b => b.classList.toggle('active', b.dataset.lang === lang));
-        nodes.forEach(el => { el.innerHTML = el.getAttribute('data-' + lang); });
-        try { localStorage.setItem('weao-site-lang', lang); } catch (_) {}
+      const themes = [
+        { id: 'midnight', bar: '#070d1d', light: false, ru: 'Полночное стекло', en: 'Midnight Glass', subRu: 'Сапфировые сферы · Тёмная', subEn: 'Sapphire spheres · Dark', bg: 'linear-gradient(135deg,#0e1b38,#050a16)', p: '#64a9ff', s: '#37dcfa', t: '#a78bfa' },
+        { id: 'crystal', bar: '#dcebff', light: true, ru: 'Хрустальный день', en: 'Crystal Day', subRu: 'Фарфоровое небо · Светлая', subEn: 'Porcelain sky · Light', bg: 'linear-gradient(135deg,#dcebff,#f4f8ff)', p: '#0066e5', s: '#0284c7', t: '#7c3aed' },
+        { id: 'obsidian', bar: '#000000', light: false, ru: 'Обсидиан OLED', en: 'Obsidian OLED', subRu: 'Чистый чёрный · OLED', subEn: 'Pure black halos · OLED', bg: 'linear-gradient(135deg,#000000,#0f1520)', p: '#7dd3fc', s: '#cbd5e1', t: '#38bdf8' },
+        { id: 'aurora', bar: '#041315', light: false, ru: 'Северное сияние', en: 'Aurora Borealis', subRu: 'Полярные волны · Тёмная', subEn: 'Northern curtains · Dark', bg: 'linear-gradient(135deg,#08242b,#041315)', p: '#34f5b8', s: '#38bdf8', t: '#a78bfa' },
+        { id: 'sunset', bar: '#160b12', light: false, ru: 'Янтарный закат', en: 'Sunset Amber', subRu: 'Тёплый горизонт · Тёмная', subEn: 'Warm solar horizon · Dark', bg: 'linear-gradient(135deg,#2d1420,#160b12)', p: '#ff9659', s: '#ffd166', t: '#ff5e8a' },
+        { id: 'sakura', bar: '#ffe5f0', light: true, ru: 'Туман сакуры', en: 'Sakura Mist', subRu: 'Розовые лепестки · Светлая', subEn: 'Rose glass petals · Light', bg: 'linear-gradient(135deg,#ffe5f0,#fff8fc)', p: '#d93f7c', s: '#9333ea', t: '#d97706' },
+        { id: 'lavender', bar: '#100921', light: false, ru: 'Лавандовые сумерки', en: 'Lavender Dusk', subRu: 'Аметистовые призмы · Тёмная', subEn: 'Amethyst prisms · Dark', bg: 'linear-gradient(135deg,#1c103a,#0a0516)', p: '#b89cff', s: '#f472b6', t: '#67e8f9' },
+        { id: 'cyber_mint', bar: '#061114', light: false, ru: 'Кибер-мята', en: 'Cyber Mint', subRu: 'Кольца сонара · Тёмная', subEn: 'Sonar rings · Dark', bg: 'linear-gradient(135deg,#0a2026,#040b0d)', p: '#2ee6a6', s: '#22d3ee', t: '#a3e635' },
+        { id: 'crimson', bar: '#15070d', light: false, ru: 'Алый бархат', en: 'Crimson Velvet', subRu: 'Рубиновые лучи · Тёмная', subEn: 'Ruby light beams · Dark', bg: 'linear-gradient(135deg,#2b0e1a,#0e0408)', p: '#ff5773', s: '#ffb057', t: '#e879f9' }
+      ];
+
+      function motifHtml(th) {
+        switch (th.id) {
+          case 'aurora':
+            return `<div class="motif" style="inset:-8px -20px auto -20px;height:44px;border-radius:50%;background:linear-gradient(90deg,${th.p}55,${th.s}55,${th.t}33);filter:blur(8px);transform:rotate(-8deg)"></div>
+                    <div class="motif" style="top:18px;right:-16px;width:96px;height:28px;border-radius:50%;background:linear-gradient(90deg,transparent,${th.p}66);filter:blur(6px)"></div>`;
+          case 'obsidian':
+            return `<div class="motif" style="top:-28px;right:-14px;width:98px;height:98px;border-radius:50%;border:1.5px solid ${th.p}66"></div>
+                    <div class="motif" style="top:-12px;right:2px;width:66px;height:66px;border-radius:50%;border:1px solid ${th.s}44"></div>`;
+          case 'lavender':
+            return `<div class="motif" style="top:-10px;right:10px;width:54px;height:54px;border-radius:14px;border:1px solid ${th.p}77;background:${th.p}22;transform:rotate(45deg)"></div>
+                    <div class="motif" style="top:24px;right:56px;width:30px;height:30px;border-radius:9px;border:1px solid ${th.s}66;background:${th.s}22;transform:rotate(28deg)"></div>`;
+          case 'sakura':
+            return `<div class="motif" style="top:-8px;right:6px;width:52px;height:30px;border-radius:70% 30% 70% 30%;border:1px solid #fff;background:${th.p}33;transform:rotate(-26deg)"></div>
+                    <div class="motif" style="top:22px;right:54px;width:34px;height:20px;border-radius:70% 30% 70% 30%;border:1px solid #fff;background:${th.s}26;transform:rotate(22deg)"></div>`;
+          case 'cyber_mint':
+            return `<div class="motif" style="top:-36px;right:-20px;width:120px;height:120px;border-radius:50%;border:1px solid ${th.p}44"></div>
+                    <div class="motif" style="top:-16px;right:0;width:80px;height:80px;border-radius:50%;border:1px solid ${th.s}55"></div>
+                    <div class="motif" style="top:6px;right:22px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle,${th.p}55,transparent 72%)"></div>`;
+          case 'sunset':
+            return `<div class="motif" style="top:-34px;right:8px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle,${th.s}66,${th.p}44 52%,transparent 74%)"></div>
+                    <div class="motif" style="bottom:32px;left:-10px;right:-10px;height:2px;background:linear-gradient(90deg,transparent,${th.s}88,transparent)"></div>`;
+          case 'crimson':
+            return `<div class="motif" style="top:-26px;right:18px;width:36px;height:140px;background:linear-gradient(180deg,${th.p}66,transparent);filter:blur(6px);transform:rotate(26deg)"></div>
+                    <div class="motif" style="top:-20px;right:68px;width:24px;height:130px;background:linear-gradient(180deg,${th.s}44,transparent);filter:blur(5px);transform:rotate(26deg)"></div>`;
+          default:
+            return `<div class="motif" style="top:-24px;right:-18px;width:106px;height:106px;border-radius:50%;border:1px solid rgba(255,255,255,.35);background:radial-gradient(circle at 30% 25%,rgba(255,255,255,.32),${th.p}33 58%,transparent 76%)"></div>
+                    <div class="motif" style="bottom:-26px;left:-12px;width:82px;height:82px;border-radius:50%;background:radial-gradient(circle,${th.s}44,transparent 70%)"></div>`;
+        }
       }
-      buttons.forEach(btn => btn.addEventListener('click', () => apply(btn.dataset.lang)));
-      const saved = (() => { try { return localStorage.getItem('weao-site-lang'); } catch (_) { return null; } })();
-      if (saved === 'en' || (!saved && navigator.language && !navigator.language.toLowerCase().startsWith('ru') && !navigator.language.toLowerCase().startsWith('uk'))) {
-        apply('en');
+
+      let lang = (() => {
+        try { return localStorage.getItem('weao-site-lang'); } catch (_) { return null; }
+      })() || ((navigator.language || '').toLowerCase().startsWith('ru') || (navigator.language || '').toLowerCase().startsWith('uk') ? 'ru' : 'en');
+      let currentTheme = (() => {
+        try { return localStorage.getItem('weao-site-theme'); } catch (_) { return null; }
+      })() || 'midnight';
+
+      const grid = document.getElementById('theme-grid');
+      function renderThemeGrid() {
+        grid.innerHTML = themes.map(th => `
+          <button type="button" class="theme-card ${th.id === currentTheme ? 'active' : ''}" data-set-theme="${th.id}" aria-pressed="${th.id === currentTheme}">
+            <div class="theme-preview" style="background:${th.bg}">
+              ${motifHtml(th)}
+              <div class="sw-card" style="background:${th.light ? 'rgba(255,255,255,0.68)' : 'rgba(255,255,255,0.08)'}"></div>
+              <div class="sw-pills">
+                <div class="sw-bar" style="background:${th.p}"></div>
+                <div class="sw-dot" style="background:${th.s}"></div>
+                <div class="sw-dot" style="background:${th.t}"></div>
+              </div>
+            </div>
+            <h4>${lang === 'ru' ? th.ru : th.en}</h4>
+            <p>${lang === 'ru' ? th.subRu : th.subEn}</p>
+          </button>
+        `).join('');
+        grid.querySelectorAll('[data-set-theme]').forEach(el => {
+          el.addEventListener('click', () => setTheme(el.dataset.setTheme));
+        });
       }
+
+      function setTheme(id) {
+        const meta = themes.find(t => t.id === id) || themes[0];
+        currentTheme = meta.id;
+        document.documentElement.setAttribute('data-theme', meta.id);
+        const themeMeta = document.querySelector('meta[name="theme-color"]');
+        if (themeMeta) themeMeta.setAttribute('content', meta.bar);
+        document.querySelectorAll('[data-set-theme]').forEach(el => {
+          const active = el.dataset.setTheme === meta.id;
+          el.classList.toggle('active', active);
+          if (el.hasAttribute('aria-pressed')) el.setAttribute('aria-pressed', String(active));
+        });
+        try { localStorage.setItem('weao-site-theme', meta.id); } catch (_) {}
+      }
+
+      // Lua template switcher with safe lightweight syntax highlighting
+      const snippets = {
+        services: `-- Cached Roblox services
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
+local TweenService = game:GetService("TweenService")
+
+local LocalPlayer = Players.LocalPlayer
+print("Loaded for:", LocalPlayer.Name)`,
+        fps: `local RunService = game:GetService("RunService")
+local frames, elapsed = 0, 0
+
+RunService.RenderStepped:Connect(function(dt)
+    frames += 1
+    elapsed += dt
+    if elapsed >= 1 then
+        print(string.format("FPS: %.1f", frames / elapsed))
+        frames, elapsed = 0, 0
+    end
+end)`,
+        pcall: `local function safeRun(label, fn)
+    local ok, res = pcall(fn)
+    if not ok then
+        warn(string.format("[%s] %s", label, tostring(res)))
+        return nil
+    end
+    return res
+end
+
+safeRun("Init", function() print("Ready!") end)`
+      };
+      const kwSet = new Set(['local','function','end','if','then','return','not','and','or','true','false','nil','for','in','do','else','elseif']);
+      const glSet = new Set(['game','Players','RunService','TweenService','LocalPlayer','print','warn','pcall','string','tostring','pairs','ipairs']);
+      function escHtml(s) {
+        return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      }
+      function highlight(code) {
+        const re = /(--[^\n]*)|("(?:\\.|[^"\\])*")|(\b\d+(?:\.\d+)?\b)|(\b[A-Za-z_]\w*\b)(?=\s*\()|(\b[A-Za-z_]\w*\b)/g;
+        let out = '';
+        let last = 0;
+        let m;
+        while ((m = re.exec(code)) !== null) {
+          if (m.index > last) out += escHtml(code.slice(last, m.index));
+          if (m[1]) {
+            out += `<span class="lua-cm">${escHtml(m[1])}</span>`;
+          } else if (m[2]) {
+            out += `<span class="lua-st">${escHtml(m[2])}</span>`;
+          } else if (m[3]) {
+            out += `<span class="lua-nm">${escHtml(m[3])}</span>`;
+          } else if (m[4]) {
+            const cls = kwSet.has(m[4]) ? 'lua-kw' : (glSet.has(m[4]) ? 'lua-gl' : 'lua-fn');
+            out += `<span class="${cls}">${escHtml(m[4])}</span>`;
+          } else if (m[5]) {
+            if (kwSet.has(m[5])) out += `<span class="lua-kw">${escHtml(m[5])}</span>`;
+            else if (glSet.has(m[5])) out += `<span class="lua-gl">${escHtml(m[5])}</span>`;
+            else out += escHtml(m[5]);
+          }
+          last = re.lastIndex;
+        }
+        if (last < code.length) out += escHtml(code.slice(last));
+        return out;
+      }
+      let activeTpl = 'services';
+      function showTpl(key) {
+        activeTpl = key;
+        const code = snippets[key];
+        document.querySelectorAll('.ide-tab').forEach(b => b.classList.toggle('active', b.dataset.tpl === key));
+        document.getElementById('lua-gutter').textContent = code.split('\n').map((_, i) => i + 1).join('\n');
+        document.getElementById('lua-code').innerHTML = highlight(code);
+      }
+      document.querySelectorAll('.ide-tab').forEach(b => b.addEventListener('click', () => showTpl(b.dataset.tpl)));
+      document.getElementById('ide-copy-btn').addEventListener('click', (e) => {
+        navigator.clipboard && navigator.clipboard.writeText(snippets[activeTpl]);
+        const btn = e.currentTarget;
+        const prev = btn.textContent;
+        btn.textContent = lang === 'ru' ? 'Скопировано ✓' : 'Copied ✓';
+        setTimeout(() => btn.textContent = prev, 1300);
+      });
+
+      // Generic copy buttons
+      document.querySelectorAll('[data-copy-target]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const text = document.getElementById(btn.dataset.copyTarget).textContent.trim();
+          navigator.clipboard && navigator.clipboard.writeText(text);
+          const prev = btn.textContent;
+          btn.textContent = lang === 'ru' ? 'Скопировано ✓' : 'Copied ✓';
+          setTimeout(() => btn.textContent = prev, 1300);
+        });
+      });
+
+      // Language switcher
+      function applyLang(next) {
+        lang = next;
+        document.documentElement.lang = next;
+        document.querySelectorAll('.lang-btn').forEach(b => b.classList.toggle('active', b.dataset.lang === next));
+        document.querySelectorAll('[data-ru][data-en]').forEach(el => { el.innerHTML = el.getAttribute('data-' + next); });
+        renderThemeGrid();
+        try { localStorage.setItem('weao-site-lang', next); } catch (_) {}
+      }
+      document.querySelectorAll('.lang-btn').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+      document.querySelectorAll('.quick-themes [data-set-theme]').forEach(b => b.addEventListener('click', () => setTheme(b.dataset.setTheme)));
+
+      // Lightbox
+      const shots = Array.from(document.querySelectorAll('#gallery .shot'));
+      const lb = document.getElementById('lightbox');
+      const lbImg = document.getElementById('lb-img');
+      const lbCap = document.getElementById('lb-cap');
+      let lbIdx = 0;
+      function openLb(i) {
+        lbIdx = (i + shots.length) % shots.length;
+        const shot = shots[lbIdx];
+        lbImg.src = shot.dataset.full;
+        lbCap.textContent = lang === 'ru' ? (shot.dataset.capRu || shot.querySelector('span').textContent) : (shot.dataset.capEn || shot.querySelector('span').textContent);
+        lb.classList.add('open');
+      }
+      shots.forEach((el, i) => el.addEventListener('click', () => openLb(i)));
+      document.getElementById('lb-close').addEventListener('click', () => lb.classList.remove('open'));
+      document.getElementById('lb-prev').addEventListener('click', () => openLb(lbIdx - 1));
+      document.getElementById('lb-next').addEventListener('click', () => openLb(lbIdx + 1));
+      lb.addEventListener('click', (e) => { if (e.target === lb) lb.classList.remove('open'); });
+      window.addEventListener('keydown', (e) => {
+        if (!lb.classList.contains('open')) return;
+        if (e.key === 'Escape') lb.classList.remove('open');
+        if (e.key === 'ArrowLeft') openLb(lbIdx - 1);
+        if (e.key === 'ArrowRight') openLb(lbIdx + 1);
+      });
+
+      // Scroll reveal
+      if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+        }, { threshold: 0.08 });
+        document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+      } else {
+        document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+      }
+
+      applyLang(lang);
+      setTheme(currentTheme);
+      showTpl('services');
     })();
   </script>
 </body>

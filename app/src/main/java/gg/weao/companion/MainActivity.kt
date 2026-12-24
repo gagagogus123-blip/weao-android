@@ -42,7 +42,6 @@ class MainActivity : AppCompatActivity() {
         pendingRoute = shortcutRoute(intent)
         setContent {
             val theme by viewModel.theme.collectAsStateWithLifecycle()
-            val accent by viewModel.accent.collectAsStateWithLifecycle()
             val textSize by viewModel.textSize.collectAsStateWithLifecycle()
             val reduceMotion by viewModel.reduceMotion.collectAsStateWithLifecycle()
             val exploits by viewModel.exploits.collectAsStateWithLifecycle()
@@ -65,7 +64,6 @@ class MainActivity : AppCompatActivity() {
 
             WeaoTheme(
                 theme = theme,
-                accent = accent,
                 textSize = textSize,
                 reduceMotion = reduceMotion
             ) {

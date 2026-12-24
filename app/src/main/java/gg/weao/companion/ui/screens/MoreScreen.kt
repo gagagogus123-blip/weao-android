@@ -95,12 +95,13 @@ import gg.weao.companion.ui.components.BrandMark
 import gg.weao.companion.ui.components.CardDivider
 import gg.weao.companion.ui.components.InfoCard
 import gg.weao.companion.ui.components.LinkRow
+import gg.weao.companion.ui.components.MiniThemeWallpaper
 import gg.weao.companion.ui.components.WeaoSwitch
 import gg.weao.companion.ui.theme.AppTheme
-import gg.weao.companion.ui.theme.AppAccent
 import gg.weao.companion.ui.theme.IosMotion
 import gg.weao.companion.ui.theme.iosPressScale
 import gg.weao.companion.ui.theme.isLightTheme
+import gg.weao.companion.ui.theme.resolveSpec
 import gg.weao.companion.util.openUrl
 import kotlinx.coroutines.launch
 
@@ -109,8 +110,6 @@ fun MoreScreen(
     dockPadding: androidx.compose.ui.unit.Dp,
     theme: AppTheme,
     onThemeChange: (AppTheme) -> Unit,
-    accent: AppAccent,
-    onAccentChange: (AppAccent) -> Unit,
     appLanguage: AppLanguage,
     onLanguageChange: (AppLanguage) -> Unit,
     textSize: AppTextSize,
@@ -147,11 +146,6 @@ fun MoreScreen(
     fun selectTheme(option: AppTheme) {
         haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
         onThemeChange(option)
-    }
-
-    fun selectAccent(option: AppAccent) {
-        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-        onAccentChange(option)
     }
 
     fun open(url: String) {
@@ -427,203 +421,44 @@ fun MoreScreen(
             }
         }
 
-        if (!simpleMode) {
-            item(key = "appearance") {
-                InfoCard(
-                    title = stringResource(R.string.appearance),
-                contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp)
+        item(key = "theme_gallery") {
+            val systemDark = androidx.compose.foundation.isSystemInDarkTheme()
+            InfoCard(
+                title = stringResource(R.string.themes_gallery_title),
+                contentPadding = PaddingValues(14.dp)
             ) {
-                AppTheme.entries.forEachIndexed { index, option ->
-                    if (index > 0) CardDivider()
-                    val selected = theme == option
-                    val rowBackground by animateColorAsState(
-                        targetValue = if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.08f)
-                        else androidx.compose.ui.graphics.Color.Transparent,
-                        animationSpec = if (reduceMotion) snap() else tween(200),
-                        label = "themeRowBackground"
-                    )
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clip(RoundedCornerShape(10.dp))
-                            .background(rowBackground)
-                            .clickable { selectTheme(option) }
-                            .padding(horizontal = 8.dp, vertical = 6.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        ThemePreview(option = option, selected = selected)
-                        Spacer(Modifier.width(12.dp))
-                        Text(
-                            text = stringResource(option.labelRes()),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurface,
-                            modifier = Modifier.weight(1f)
-                        )
-                        RadioButton(
-                            selected = selected,
-                            onClick = { selectTheme(option) }
-                        )
-                    }
-                }
-            }
-            }
-            item(key = "accent") {
-                InfoCard(
-                    title = stringResource(R.string.accent_title),
-                    contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp)
-                ) {
-                    Text(
-                        text = stringResource(R.string.accent_subtitle),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                    Spacer(Modifier.height(6.dp))
-                    Row(verticalAlignment = Alignment.CenterVertically) {
-                        AnimatedContent(
-                            targetState = accent,
-                            transitionSpec = {
-                                if (reduceMotion) {
-                                    androidx.compose.animation.EnterTransition.None togetherWith androidx.compose.animation.ExitTransition.None
-                                } else {
-                                    fadeIn(tween(180)) togetherWith fadeOut(tween(120))
-                                }
-                            },
-                            label = "accentName"
-                        ) { option ->
-                            Text(
-                                text = stringResource(option.labelRes),
-                                style = MaterialTheme.typography.bodyMedium,
-                                fontWeight = FontWeight.SemiBold,
-                                color = MaterialTheme.colorScheme.primary
-                            )
-                        }
-                        Spacer(Modifier.width(8.dp))
-                        Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
-                            listOf(accent.color, accent.secondary, accent.tertiary).forEach { dot ->
-                                Box(
-                                    Modifier
-                                        .size(6.dp)
-                                        .clip(CircleShape)
-                                        .background(dot)
+                Text(
+                    text = stringResource(R.string.themes_gallery_subtitle),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+                Spacer(Modifier.height(12.dp))
+                Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+                    AppTheme.entries.chunked(2).forEach { pair ->
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            pair.forEach { option ->
+                                ThemeGalleryCard(
+                                    option = option,
+                                    systemDark = systemDark,
+                                    selected = theme == option,
+                                    reduceMotion = reduceMotion,
+                                    onClick = { selectTheme(option) },
+                                    modifier = Modifier.weight(1f)
                                 )
                             }
-                        }
-                    }
-                    Spacer(Modifier.height(8.dp))
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.SpaceBetween,
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        AppAccent.entries.forEach { option ->
-                            val selected = accent == option
-                            val swatchInteraction = remember(option.key) { MutableInteractionSource() }
-                            val scale by animateFloatAsState(
-                                targetValue = if (selected && !reduceMotion) 1.12f else 1f,
-                                animationSpec = if (reduceMotion) snap() else IosMotion.bouncySpring(),
-                                label = "accentScale_${option.key}"
-                            )
-                            Box(
-                                modifier = Modifier
-                                    .size(48.dp)
-                                    .iosPressScale(swatchInteraction, pressedScale = 0.88f, label = "accentPress_${option.key}")
-                                    .clickable(
-                                        interactionSource = swatchInteraction,
-                                        indication = null,
-                                        onClickLabel = stringResource(option.labelRes)
-                                    ) { selectAccent(option) },
-                                contentAlignment = Alignment.Center
-                            ) {
-                                if (selected) {
-                                    Box(
-                                        modifier = Modifier
-                                            .size(46.dp)
-                                            .clip(CircleShape)
-                                            .background(
-                                                Brush.radialGradient(
-                                                    listOf(
-                                                        option.color.copy(alpha = 0.34f),
-                                                        Color.Transparent
-                                                    )
-                                                )
-                                            )
-                                    )
-                                }
-                                Box(
-                                    modifier = Modifier
-                                        .size(38.dp)
-                                        .graphicsLayer {
-                                            scaleX = scale
-                                            scaleY = scale
-                                        }
-                                        .shadow(
-                                            elevation = if (selected) 5.dp else 1.dp,
-                                            shape = CircleShape,
-                                            clip = false,
-                                            ambientColor = option.color.copy(alpha = 0.45f),
-                                            spotColor = option.color.copy(alpha = 0.55f)
-                                        )
-                                        .clip(CircleShape)
-                                        .background(option.color)
-                                        .drawBehind {
-                                            val glintCenter = Offset(size.width * 0.34f, size.height * 0.28f)
-                                            drawCircle(
-                                                brush = Brush.radialGradient(
-                                                    colors = listOf(
-                                                        Color.White.copy(alpha = 0.42f),
-                                                        Color.Transparent
-                                                    ),
-                                                    center = glintCenter,
-                                                    radius = size.width * 0.56f
-                                                ),
-                                                radius = size.width * 0.56f,
-                                                center = glintCenter
-                                            )
-                                            val shadeCenter = Offset(size.width * 0.72f, size.height * 0.80f)
-                                            drawCircle(
-                                                brush = Brush.radialGradient(
-                                                    colors = listOf(
-                                                        Color.Black.copy(alpha = 0.20f),
-                                                        Color.Transparent
-                                                    ),
-                                                    center = shadeCenter,
-                                                    radius = size.width * 0.62f
-                                                ),
-                                                radius = size.width * 0.62f,
-                                                center = shadeCenter
-                                            )
-                                        }
-                                        .border(
-                                            width = if (selected) 1.5.dp else 0.9.dp,
-                                            brush = Brush.linearGradient(
-                                                listOf(
-                                                    Color.White.copy(alpha = if (selected) 0.95f else 0.55f),
-                                                    Color.White.copy(alpha = 0.18f)
-                                                )
-                                            ),
-                                            shape = CircleShape
-                                        ),
-                                    contentAlignment = Alignment.Center
-                                ) {
-                                    if (selected) {
-                                        Icon(
-                                            imageVector = Icons.Rounded.Check,
-                                            contentDescription = null,
-                                            tint = if (option.color.luminance() > 0.6f) {
-                                                Color.Black
-                                            } else {
-                                                Color.White
-                                            },
-                                            modifier = Modifier.size(18.dp)
-                                        )
-                                    }
-                                }
+                            if (pair.size == 1) {
+                                Spacer(Modifier.weight(1f))
                             }
                         }
                     }
                 }
             }
+        }
 
+        if (!simpleMode) {
         item(key = "discover") {
             InfoCard(
                 title = stringResource(R.string.discover),
@@ -1056,62 +891,137 @@ fun MoreScreen(
 }
 
 @Composable
-private fun ThemePreview(option: AppTheme, selected: Boolean) {
-    val shape = RoundedCornerShape(9.dp)
-    val background = when (option) {
-        AppTheme.SYSTEM -> Brush.linearGradient(
-            listOf(Color(0xFF171A1A), Color(0xFFF6F7F9))
-        )
-        AppTheme.DARK -> Brush.linearGradient(
-            listOf(Color(0xFF1A1A1A), Color(0xFF292C2D))
-        )
-        AppTheme.LIGHT -> Brush.linearGradient(
-            listOf(Color(0xFFF6F7F9), Color.White)
-        )
-        AppTheme.AMOLED -> Brush.linearGradient(
-            listOf(Color.Black, Color(0xFF101212))
-        )
-    }
-    Box(
-        modifier = Modifier
-            .size(36.dp)
+private fun ThemeGalleryCard(
+    option: AppTheme,
+    systemDark: Boolean,
+    selected: Boolean,
+    reduceMotion: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val previewSpec = remember(option, systemDark) { option.resolveSpec(systemDark) }
+    val interaction = remember { MutableInteractionSource() }
+    val shape = RoundedCornerShape(20.dp)
+    val borderColor by animateColorAsState(
+        targetValue = if (selected) MaterialTheme.colorScheme.primary
+        else MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.55f),
+        animationSpec = if (reduceMotion) snap() else tween(220, easing = IosMotion.Smooth),
+        label = "themeCardBorder_${option.key}"
+    )
+    Column(
+        modifier = modifier
+            .iosPressScale(interaction, pressedScale = 0.955f, label = "themeCardPress_${option.key}")
             .clip(shape)
-            .background(background)
+            .background(
+                if (selected) MaterialTheme.colorScheme.primary.copy(alpha = 0.12f)
+                else MaterialTheme.colorScheme.surface.copy(alpha = 0.42f)
+            )
             .border(
-                width = if (selected) 1.5.dp else 1.dp,
-                color = if (selected) MaterialTheme.colorScheme.primary
-                else MaterialTheme.colorScheme.outlineVariant,
+                width = if (selected) 1.8.dp else 0.9.dp,
+                color = borderColor,
                 shape = shape
-            ),
-        contentAlignment = Alignment.Center
+            )
+            .clickable(
+                interactionSource = interaction,
+                indication = null,
+                onClick = onClick
+            )
+            .padding(7.dp)
     ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(3.dp)
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(82.dp)
+                .clip(RoundedCornerShape(14.dp))
         ) {
-            Box(
-                modifier = Modifier
-                    .width(15.dp)
-                    .height(4.dp)
-                    .clip(CircleShape)
-                    .background(MaterialTheme.colorScheme.primary)
+            MiniThemeWallpaper(
+                spec = previewSpec,
+                modifier = Modifier.fillMaxSize()
             )
-            Box(
+            // Tiny glass mock card & pill showing how buttons/cards harmonize
+            Column(
                 modifier = Modifier
-                    .width(10.dp)
-                    .height(3.dp)
-                    .clip(CircleShape)
-                    .background(Color(0xFF9CA3AF))
-            )
+                    .align(Alignment.BottomStart)
+                    .fillMaxWidth()
+                    .padding(7.dp),
+                verticalArrangement = Arrangement.spacedBy(4.dp)
+            ) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        Modifier
+                            .width(34.dp)
+                            .height(10.dp)
+                            .clip(CircleShape)
+                            .background(previewSpec.colors.primary)
+                    )
+                    Box(
+                        Modifier
+                            .size(9.dp)
+                            .clip(CircleShape)
+                            .background(previewSpec.colors.secondary)
+                    )
+                    Box(
+                        Modifier
+                            .size(9.dp)
+                            .clip(CircleShape)
+                            .background(previewSpec.colors.tertiary)
+                    )
+                }
+                Box(
+                    Modifier
+                        .fillMaxWidth(0.76f)
+                        .height(13.dp)
+                        .clip(RoundedCornerShape(6.dp))
+                        .background(previewSpec.glassBase.copy(alpha = 0.72f))
+                        .border(
+                            0.6.dp,
+                            Color.White.copy(alpha = if (previewSpec.isDark) 0.30f else 0.75f),
+                            RoundedCornerShape(6.dp)
+                        )
+                )
+            }
+            if (selected) {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(6.dp)
+                        .size(22.dp)
+                        .clip(CircleShape)
+                        .background(previewSpec.colors.primary)
+                        .border(1.dp, Color.White.copy(alpha = 0.75f), CircleShape),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Icon(
+                        imageVector = Icons.Rounded.Check,
+                        contentDescription = null,
+                        tint = previewSpec.colors.onPrimary,
+                        modifier = Modifier.size(13.dp)
+                    )
+                }
+            }
         }
+        Spacer(Modifier.height(7.dp))
+        Text(
+            text = stringResource(option.labelRes),
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+            color = if (selected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
+            maxLines = 1,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            modifier = Modifier.padding(horizontal = 3.dp)
+        )
+        Text(
+            text = stringResource(option.subtitleRes),
+            style = MaterialTheme.typography.labelSmall,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+            maxLines = 1,
+            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+            modifier = Modifier.padding(horizontal = 3.dp, vertical = 1.dp)
+        )
     }
-}
-
-private fun AppTheme.labelRes(): Int = when (this) {
-    AppTheme.SYSTEM -> R.string.theme_system
-    AppTheme.DARK -> R.string.theme_dark
-    AppTheme.LIGHT -> R.string.theme_light
-    AppTheme.AMOLED -> R.string.theme_amoled
 }
 
 private fun AppTextSize.labelRes(): Int = when (this) {

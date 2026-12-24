@@ -82,6 +82,12 @@ private data class VersionLog(
 
 private val versionLogs = listOf(
     VersionLog(
+        "1.10.31",
+        R.string.log_1_10_31_tagline,
+        R.string.log_1_10_31_body,
+        Icons.Rounded.AutoAwesome
+    ),
+    VersionLog(
         "1.10.30",
         R.string.log_1_10_30_tagline,
         R.string.log_1_10_30_body,
@@ -346,6 +352,7 @@ fun WhatsNewSheet(onDismiss: () -> Unit) {
         sheetState = sheetState,
         shape = WeaoSheetShape,
         containerColor = weaoSheetContainerColor(),
+        contentColor = MaterialTheme.colorScheme.onSurface,
         scrimColor = weaoSheetScrimColor()
     ) {
         Column(
