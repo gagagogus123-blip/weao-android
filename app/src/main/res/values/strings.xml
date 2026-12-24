@@ -666,4 +666,6 @@
     <string name="catalog_safety_note">Listing from ScriptBlox. Scripts are stored as text only — the app never executes Lua code.</string>
     <string name="log_1_10_32_tagline">Script Search &amp; refined light themes</string>
     <string name="log_1_10_32_body">Added game script search powered by ScriptBlox with filters (working, keyless, verified, free/paid, universal, hubs), sorting, pagination, Lua preview and one-tap save.\nCompletely overhauled Crystal Day and Sakura Mist light themes with calmer slate/rose backdrops, crisp elevated white cards, visible tinted rims and high-contrast navigation.</string>
+    <string name="log_1_10_33_tagline">UI polish &amp; bug fixes</string>
+    <string name="log_1_10_33_body">Fixed broken separator characters (·) in Exploit Details.\nFixed lowercase month names in Versions (December 15, October 22).\nRemoved the opaque slab and bulky toggles in Exploits FilterSheet.\nHarmonized light-theme contrast in Versions, Swipe Deck, Key Markets, Buy buttons and pinned the Save bar in Scripts editor.</string>
 </resources>

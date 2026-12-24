@@ -665,4 +665,6 @@
     <string name="catalog_safety_note">ScriptBlox-Katalog. Skripte werden nur als Text gespeichert und nicht ausgeführt.</string>
     <string name="log_1_10_32_tagline">Skriptsuche &amp; bessere helle Designs</string>
     <string name="log_1_10_32_body">Neue Spielskriptsuche über ScriptBlox mit Filtern, Sortierung, Vorschau und Speichern.\nCrystal Day und Sakura Mist überarbeitet: ruhigerer Hintergrund, klare weiße Karten und hoher Kontrast.</string>
+    <string name="log_1_10_33_tagline">UI-Feinschliff &amp; Fehlerbehebungen</string>
+    <string name="log_1_10_33_body">Fehlerhaftes Trennzeichen (·) in Details korrigiert.\nMonatsnamen in Versionen bleiben großgeschrieben.\nUndurchsichtige Leiste im Filterblatt entfernt, Kontrast in hellen Designs verbessert und Speichern im Editor fixiert.</string>
 </resources>

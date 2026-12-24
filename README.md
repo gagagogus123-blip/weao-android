@@ -26,7 +26,7 @@
 
 <p align="center">
   <a href="https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk">
-    <img src="https://img.shields.io/badge/Скачать_WEAO.apk_(v1.10.32)-64A9FF?style=for-the-badge&logo=android&logoColor=06132B" alt="Скачать APK">
+    <img src="https://img.shields.io/badge/Скачать_WEAO.apk_(v1.10.33)-64A9FF?style=for-the-badge&logo=android&logoColor=06132B" alt="Скачать APK">
   </a>
   &nbsp;
   <a href="https://gagagogus123-blip.github.io/weao-android/">
@@ -41,6 +41,12 @@
 > **Неофициальный клиент.** Не связан с WEAO, Vienna Softworks или Roblox. Названия, логотипы и данные принадлежат их владельцам. Приложение не внедряется в Roblox, не обходит античит и не исполняет скрипты — это информационный трекер публичных данных.
 
 ---
+
+## Что нового в 1.10.33
+
+- Исправлены 5 случаев сбоя кодировки разделителя (`В·` → `·`) в `ExploitDetailScreen`, выровнена иконка избранного и переработаны кнопки `Buy` и «Ключи за рубли».
+- Исправлены строчные названия месяцев в «Версиях» (`December 15`, `October 22`).
+- Убрана непрозрачная нижняя плашка и выровнены переключатели в `FilterSheet`; добавлен единый стеклянный стиль в `KeyMarketsScreen`, `VersionsScreen` и `SwipeDeckScreen` с высоким контрастом в светлых темах; закреплена панель `Отмена / Сохранить` в редакторе скриптов; заменена иконка внешней ссылки у «Проверить обновления».
 
 ## Что нового в 1.10.32
 
@@ -80,10 +86,10 @@
 
 ## Скачать и установить
 
-**Последняя версия: `1.10.32`** (`versionCode = 64`) · Android 8.0+ · `4,19 МБ` · бесплатно
+**Последняя версия: `1.10.33`** (`versionCode = 65`) · Android 8.0+ · `4,19 МБ` · бесплатно
 
 - [**Скачать WEAO.apk**](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk)
-- [Страница релиза v1.10.32](https://github.com/gagagogus123-blip/weao-android/releases/tag/v1.10.32)
+- [Страница релиза v1.10.33](https://github.com/gagagogus123-blip/weao-android/releases/tag/v1.10.33)
 - [Все релизы](https://github.com/gagagogus123-blip/weao-android/releases)
 
 <p align="center">
@@ -92,7 +98,7 @@
 </p>
 
 ```text
-SHA-256: D5699B5F13FD6FA73FBB107602DF6FA14ED585189743139DAD7EEF017E6433BC
+SHA-256: 71B591A5F942E4E25BDF535EB81A57219282BE12A97256A493776027F8D51EBB
 ```
 
 Установка через ADB:
@@ -101,7 +107,7 @@ SHA-256: D5699B5F13FD6FA73FBB107602DF6FA14ED585189743139DAD7EEF017E6433BC
 adb install -r WEAO.apk
 ```
 
-Обновление поверх любой предыдущей версии сохраняет все данные (`package` и подпись совпадают, `versionCode` увеличен до `64`). APK подписан debug-ключом намеренно — для непрерывности сайдлоад-обновлений; Google Play не используется из-за политики в отношении самообновления вне магазина.
+Обновление поверх любой предыдущей версии сохраняет все данные (`package` и подпись совпадают, `versionCode` увеличен до `65`). APK подписан debug-ключом намеренно — для непрерывности сайдлоад-обновлений; Google Play не используется из-за политики в отношении самообновления вне магазина.
 
 ## Приватность
 

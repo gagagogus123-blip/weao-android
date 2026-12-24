@@ -150,6 +150,10 @@ fun SwipeDeckScreen(
     val currentFavorites by rememberUpdatedState(favorites)
     val bestBySection = remember(exploits) { bestRecommendationBySection(exploits) }
 
+    val spec = gg.weao.companion.ui.theme.LocalThemeSpec.current
+    val statusGood = spec.statusUpdated
+    val statusBad = spec.statusOutdated
+    val statusFav = spec.statusKey
     val current = deck.getOrNull(index)
     val next = deck.getOrNull(index + 1)
     val third = deck.getOrNull(index + 2)
@@ -244,7 +248,7 @@ fun SwipeDeckScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.swipe_title)) },
                 navigationIcon = {
-                    IconButton(onClick = onBack, modifier = Modifier.padding(start = 4.dp).glass()) {
+                    IconButton(onClick = onBack, modifier = Modifier.padding(start = 8.dp).glass()) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                             contentDescription = null
@@ -320,7 +324,7 @@ fun SwipeDeckScreen(
                                             Brush.horizontalGradient(
                                                 listOf(
                                                     MaterialTheme.colorScheme.primary,
-                                                    WEAOAmber
+                                                    statusFav
                                                 )
                                             )
                                         )
@@ -332,7 +336,7 @@ fun SwipeDeckScreen(
                             DeckCounter(
                                 icon = Icons.Rounded.Favorite,
                                 value = favoriteCount,
-                                tint = WEAOAmber
+                                tint = statusFav
                             )
                             DeckCounter(
                                 icon = Icons.Rounded.Close,
@@ -370,14 +374,14 @@ fun SwipeDeckScreen(
                                 .background(
                                     Brush.radialGradient(
                                         listOf(
-                                            WEAOAmber.copy(alpha = ambientAlpha * 0.7f),
+                                            statusFav.copy(alpha = ambientAlpha * 0.7f),
                                             Color.Transparent
                                         )
                                     )
                                 )
                         )
                         if (progress > 0.01f) {
-                            val glowColor = if (swipingFavorite) WEAOGreen else WEAORed
+                            val glowColor = if (swipingFavorite) statusGood else statusBad
                             Box(
                                 modifier = Modifier
                                     .align(
@@ -519,13 +523,13 @@ fun SwipeDeckScreen(
                         Icon(
                             imageVector = Icons.Rounded.Close,
                             contentDescription = null,
-                            tint = WEAORed,
+                            tint = statusBad,
                             modifier = Modifier.size(12.dp)
                         )
                         Text(
                             text = stringResource(R.string.swipe_skip),
                             style = MaterialTheme.typography.labelSmall,
-                            color = WEAORed
+                            color = statusBad
                         )
                         Box(
                             modifier = Modifier
@@ -536,13 +540,13 @@ fun SwipeDeckScreen(
                         Icon(
                             imageVector = Icons.Rounded.Favorite,
                             contentDescription = null,
-                            tint = WEAOAmber,
+                            tint = statusFav,
                             modifier = Modifier.size(12.dp)
                         )
                         Text(
                             text = stringResource(R.string.swipe_favorite),
                             style = MaterialTheme.typography.labelSmall,
-                            color = WEAOAmber
+                            color = statusFav
                         )
                     }
 
@@ -558,7 +562,7 @@ fun SwipeDeckScreen(
                         DeckActionButton(
                             icon = Icons.Rounded.Close,
                             contentDescription = stringResource(R.string.swipe_skip),
-                            tint = WEAORed,
+                            tint = statusBad,
                             size = 56.dp,
                             onClick = { finishSwipe(-1) }
                         )
@@ -575,7 +579,7 @@ fun SwipeDeckScreen(
                         DeckActionButton(
                             icon = Icons.Rounded.Favorite,
                             contentDescription = stringResource(R.string.swipe_favorite),
-                            tint = WEAOAmber,
+                            tint = statusFav,
                             size = 62.dp,
                             emphasized = true,
                             onClick = { finishSwipe(1) }
@@ -751,8 +755,9 @@ private fun DeckCard(
     swipeOffset: Float,
     onClick: (() -> Unit)?,
 ) {
+    val spec = gg.weao.companion.ui.theme.LocalThemeSpec.current
     val shape = RoundedCornerShape(26.dp)
-    val accent = if (exploit.updateStatus) WEAOGreen else WEAORed
+    val accent = if (exploit.updateStatus) spec.statusUpdated else spec.statusOutdated
     val progress = (abs(swipeOffset) / SWIPE_THRESHOLD).coerceIn(0f, 1f)
     val swipingFavorite = swipeOffset >= 0f
     val rawScore = recommendationScore(exploit)
@@ -841,7 +846,7 @@ private fun DeckCard(
                 Icon(
                     imageVector = if (isFavorite) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
                     contentDescription = null,
-                    tint = if (isFavorite) WEAOAmber
+                    tint = if (isFavorite) spec.statusKey
                     else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.45f),
                     modifier = Modifier.size(23.dp)
                 )
@@ -1019,7 +1024,7 @@ private fun DeckCard(
         }
 
         if (progress > 0.02f) {
-            val overlayColor = if (swipingFavorite) WEAOGreen else WEAORed
+            val overlayColor = if (swipingFavorite) spec.statusUpdated else spec.statusOutdated
             Box(
                 modifier = Modifier
                     .align(if (swipingFavorite) Alignment.TopStart else Alignment.TopEnd)

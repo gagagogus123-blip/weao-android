@@ -665,4 +665,6 @@
     <string name="catalog_safety_note">Catalogue ScriptBlox. Texte uniquement — aucun code Lua exécuté.</string>
     <string name="log_1_10_32_tagline">Recherche de scripts et thèmes clairs affinés</string>
     <string name="log_1_10_32_body">Recherche ScriptBlox ajoutée avec filtres, tri, aperçu Lua et sauvegarde.\nThèmes clairs Crystal Day et Sakura Mist revus pour un contraste net.</string>
+    <string name="log_1_10_33_tagline">Finitions UI et correctifs</string>
+    <string name="log_1_10_33_body">Séparateur (·) corrigé dans Détails.\nMois capitalisés dans Versions.\nBande opaque retirée dans Filtres, meilleur contraste clair et bouton Enregistrer fixé.</string>
 </resources>

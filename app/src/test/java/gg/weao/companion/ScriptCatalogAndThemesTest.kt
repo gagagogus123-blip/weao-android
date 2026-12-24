@@ -153,4 +153,13 @@ class ScriptCatalogAndThemesTest {
         assertEquals(1, onlyHubs.size)
         assertEquals("Mega Hub", onlyHubs.first().title)
     }
+
+    @Test
+    fun relativeDateLowercasingPreservesMonthNames() {
+        assertTrue(gg.weao.companion.util.WeaoDates.shouldLowercaseRelative("Yesterday"))
+        assertTrue(gg.weao.companion.util.WeaoDates.shouldLowercaseRelative("Вчера"))
+        assertFalse(gg.weao.companion.util.WeaoDates.shouldLowercaseRelative("December 15"))
+        assertFalse(gg.weao.companion.util.WeaoDates.shouldLowercaseRelative("October 22"))
+        assertFalse(gg.weao.companion.util.WeaoDates.shouldLowercaseRelative("5 days ago"))
+    }
 }

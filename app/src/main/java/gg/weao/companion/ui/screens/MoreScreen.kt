@@ -732,6 +732,7 @@ fun MoreScreen(
                     icon = Icons.Rounded.SystemUpdateAlt,
                     title = stringResource(R.string.update_check),
                     subtitle = updateStatus,
+                    trailingIcon = Icons.Rounded.ChevronRight,
                     onClick = onCheckUpdates
                 )
             }

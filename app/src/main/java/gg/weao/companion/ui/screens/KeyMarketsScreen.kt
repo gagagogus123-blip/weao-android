@@ -230,7 +230,7 @@ fun KeyMarketsScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.key_markets_title)) },
                 navigationIcon = {
-                    IconButton(onClick = onBack, modifier = Modifier.padding(start = 4.dp).glass()) {
+                    IconButton(onClick = onBack, modifier = Modifier.padding(start = 8.dp).glass()) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                             contentDescription = null
@@ -322,8 +322,7 @@ fun KeyMarketsScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant)
+                        .glass(RoundedCornerShape(18.dp))
                         .padding(start = 14.dp, end = 4.dp, top = 10.dp, bottom = 10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -424,8 +423,7 @@ fun KeyMarketsScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(RoundedCornerShape(14.dp))
-                        .background(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.7f))
+                        .glass(RoundedCornerShape(16.dp))
                         .padding(12.dp),
                     verticalAlignment = Alignment.Top
                 ) {
@@ -452,19 +450,10 @@ private fun KeyMarketsHero() {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(MaterialTheme.shapes.large)
-            .background(
-                Brush.horizontalGradient(
-                    listOf(
-                        MaterialTheme.colorScheme.primary.copy(alpha = 0.16f),
-                        MaterialTheme.colorScheme.surface
-                    )
-                )
-            )
-            .border(
-                1.dp,
-                MaterialTheme.colorScheme.outlineVariant,
-                MaterialTheme.shapes.large
+            .glass(
+                MaterialTheme.shapes.large,
+                tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.08f),
+                elevation = 4.dp
             )
             .padding(16.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -508,9 +497,7 @@ private fun KeySuggestionChip(
 ) {
     Row(
         modifier = Modifier
-            .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.surface)
-            .border(1.dp, MaterialTheme.colorScheme.outlineVariant, CircleShape)
+            .glass(CircleShape)
             .clickable(onClick = onClick)
             .padding(start = 5.dp, end = 10.dp, top = 5.dp, bottom = 5.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -550,16 +537,7 @@ private fun FunPaySellerCard(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(
-                Brush.horizontalGradient(
-                    listOf(
-                        orange.copy(alpha = 0.16f),
-                        MaterialTheme.colorScheme.surface
-                    )
-                )
-            )
-            .border(1.dp, orange.copy(alpha = 0.45f), shape)
+            .glass(shape, tint = orange.copy(alpha = 0.08f), elevation = 4.dp)
             .padding(14.dp)
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
@@ -604,11 +582,11 @@ private fun FunPaySellerCard(
             Button(
                 onClick = onOpenLots,
                 modifier = Modifier.weight(1f),
-                shape = MaterialTheme.shapes.small,
-                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
+                shape = CircleShape,
+                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 10.dp),
                 colors = androidx.compose.material3.ButtonDefaults.buttonColors(
-                    containerColor = orange,
-                    contentColor = Color.White
+                    containerColor = orange.copy(alpha = 0.16f),
+                    contentColor = orange
                 )
             ) {
                 Icon(
@@ -625,8 +603,8 @@ private fun FunPaySellerCard(
             Spacer(Modifier.width(8.dp))
             OutlinedButton(
                 onClick = onOpenProfile,
-                shape = MaterialTheme.shapes.small,
-                contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
+                shape = CircleShape,
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp)
             ) {
                 Icon(
                     imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
@@ -660,9 +638,11 @@ private fun MarketCard(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .clip(shape)
-            .background(MaterialTheme.colorScheme.surface)
-            .border(1.dp, borderColor, shape)
+            .glass(
+                shape,
+                tint = if (isTop) market.accent.copy(alpha = 0.06f) else Color.Transparent,
+                elevation = 4.dp
+            )
             .padding(14.dp)
     ) {
         Row(verticalAlignment = Alignment.Top) {
@@ -773,11 +753,11 @@ private fun MarketCard(
             Button(
                 onClick = onOpen,
                 modifier = Modifier.weight(1f),
-                shape = MaterialTheme.shapes.small,
-                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
+                shape = CircleShape,
+                contentPadding = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
                 colors = androidx.compose.material3.ButtonDefaults.buttonColors(
-                    containerColor = if (isTop) market.accent else MaterialTheme.colorScheme.primary,
-                    contentColor = Color.White
+                    containerColor = if (isTop) market.accent.copy(alpha = 0.18f) else MaterialTheme.colorScheme.primary,
+                    contentColor = if (isTop) market.accent else MaterialTheme.colorScheme.onPrimary
                 )
             ) {
                 Icon(

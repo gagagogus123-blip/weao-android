@@ -665,4 +665,6 @@
     <string name="catalog_safety_note">Catálogo ScriptBlox. Apenas texto — o app nunca executa código Lua.</string>
     <string name="log_1_10_32_tagline">Busca de scripts e temas claros aprimorados</string>
     <string name="log_1_10_32_body">Nova página de busca ScriptBlox com filtros, ordenação, prévia Lua e salvamento.\nTemas claros Crystal Day e Sakura Mist refeitos com ótimo contraste.</string>
+    <string name="log_1_10_33_tagline">Polimento de UI e correções</string>
+    <string name="log_1_10_33_body">Separador (·) corrigido em Detalhes.\nMeses corrigidos em Versões.\nBarra opaca removida em Filtros, melhor contraste claro e botão Salvar fixado.</string>
 </resources>

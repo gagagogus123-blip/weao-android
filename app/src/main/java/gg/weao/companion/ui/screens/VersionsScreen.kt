@@ -223,8 +223,10 @@ fun VersionsScreen(
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .clip(MaterialTheme.shapes.medium)
-                        .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.06f))
+                        .glass(
+                            RoundedCornerShape(16.dp),
+                            tint = MaterialTheme.colorScheme.primary.copy(alpha = 0.06f)
+                        )
                         .padding(horizontal = 12.dp, vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
@@ -460,9 +462,9 @@ private fun VersionTabs(
                         .background(
                             Brush.verticalGradient(
                                 listOf(
-                                    Color.White.copy(alpha = if (light) 0.66f else 0.16f),
+                                    if (light) accent.copy(alpha = 0.22f) else Color.White.copy(alpha = 0.16f),
                                     accent.copy(alpha = if (light) 0.14f else 0.28f),
-                                    accent.copy(alpha = if (light) 0.11f else 0.20f)
+                                    accent.copy(alpha = if (light) 0.18f else 0.20f)
                                 )
                             )
                         )
@@ -470,7 +472,7 @@ private fun VersionTabs(
                             drawCircle(
                                 brush = Brush.radialGradient(
                                     listOf(
-                                        Color.White.copy(alpha = if (light) 0.50f else 0.22f),
+                                        Color.White.copy(alpha = if (light) 0.36f else 0.22f),
                                         Color.Transparent
                                     ),
                                     center = Offset(size.width * 0.35f, size.height * 0.10f),
@@ -481,11 +483,11 @@ private fun VersionTabs(
                             )
                         }
                         .border(
-                            width = 0.9.dp,
+                            width = if (light) 1.dp else 0.9.dp,
                             brush = Brush.linearGradient(
-                                0f to Color.White.copy(alpha = if (light) 0.96f else 0.56f),
-                                0.5f to accent.copy(alpha = if (light) 0.16f else 0.24f),
-                                1f to Color.White.copy(alpha = if (light) 0.80f else 0.38f)
+                                0f to if (light) accent.copy(alpha = 0.45f) else Color.White.copy(alpha = 0.56f),
+                                0.5f to accent.copy(alpha = if (light) 0.28f else 0.24f),
+                                1f to if (light) accent.copy(alpha = 0.38f) else Color.White.copy(alpha = 0.38f)
                             ),
                             shape = CircleShape
                         )
@@ -730,9 +732,13 @@ private fun RobloxPlatform.icon(): ImageVector = when (this) {
     RobloxPlatform.IOS -> Icons.Rounded.PhoneIphone
 }
 
-private fun RobloxPlatform.accent(): Color = when (this) {
-    RobloxPlatform.WINDOWS -> WEAOBlue
-    RobloxPlatform.MAC -> WEAOPurple
-    RobloxPlatform.ANDROID -> WEAOGreen
-    RobloxPlatform.IOS -> WEAOAmber
+@Composable
+private fun RobloxPlatform.accent(): Color {
+    val spec = gg.weao.companion.ui.theme.LocalThemeSpec.current
+    return when (this) {
+        RobloxPlatform.WINDOWS -> MaterialTheme.colorScheme.primary
+        RobloxPlatform.MAC -> MaterialTheme.colorScheme.tertiary
+        RobloxPlatform.ANDROID -> spec.statusUpdated
+        RobloxPlatform.IOS -> spec.statusKey
+    }
 }

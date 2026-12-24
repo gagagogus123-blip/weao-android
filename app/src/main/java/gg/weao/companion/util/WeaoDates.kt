@@ -67,15 +67,30 @@ object WeaoDates {
         }
     }
 
+    private val relativeWords = listOf(
+        "yesterday", "today", "tomorrow", "just now", "in ",
+        "вчера", "сегодня", "завтра", "только что", "через ",
+        "вчора", "сьогодні", "завтра", "щойно",
+        "gestern", "heute", "morgen", "vor ", "in ",
+        "ayer", "hoy", "hace ", "en ",
+        "hier", "aujourd", "il y a ", "dans ",
+        "ontem", "hoje", "há ", "em ",
+        "dün", "bugün", "şimdi"
+    )
+
+    internal fun shouldLowercaseRelative(value: String): Boolean {
+        val lower = value.lowercase(Locale.ROOT)
+        return relativeWords.any { lower.startsWith(it) }
+    }
+
     /**
      * Same as [relative], but suitable after a label: "Updated: yesterday"
-     * instead of "Updated: Yesterday". The first character is lowercased in
-     * the app language; languages whose relative dates start with a digit are
-     * unchanged.
+     * instead of "Updated: Yesterday", while preserving capitalized month
+     * names such as "December 15" or "October 22".
      */
     fun relativeLower(timestamp: Long?): String? {
         val value = relative(timestamp) ?: return null
-        if (value.isEmpty()) return value
+        if (value.isEmpty() || !shouldLowercaseRelative(value)) return value
         return value.replaceFirstChar { it.lowercase(dateLocale) }
     }
 

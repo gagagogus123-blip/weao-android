@@ -665,4 +665,6 @@
     <string name="catalog_safety_note">ScriptBlox kataloğu. Sadece metin — uygulama Lua kodu çalıştırmaz.</string>
     <string name="log_1_10_32_tagline">Script arama ve geliştirilmiş açık temalar</string>
     <string name="log_1_10_32_body">ScriptBlox üzerinden filtreli, sıralamalı ve Lua önizlemeli oyun script arama sayfası eklendi.\nCrystal Day ve Sakura Mist açık temaları yüksek kontrastlı kartlarla yenilendi.</string>
+    <string name="log_1_10_33_tagline">UI iyileştirmeleri ve düzeltmeler</string>
+    <string name="log_1_10_33_body">Ayrıntılar ekranındaki ayırıcı (·) düzeltildi.\nSürümler ekranında ay adları düzeltildi.\nFiltrelerdeki opak şerit kaldırıldı, açık tema kontrastı artırıldı ve Kaydet sabitlendi.</string>
 </resources>

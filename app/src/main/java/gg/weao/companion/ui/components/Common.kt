@@ -1293,6 +1293,7 @@ fun LinkRow(
     icon: ImageVector,
     title: String,
     subtitle: String? = null,
+    trailingIcon: ImageVector = Icons.AutoMirrored.Rounded.OpenInNew,
     onClick: () -> Unit
 ) {
     val interaction = remember { MutableInteractionSource() }
@@ -1340,7 +1341,7 @@ fun LinkRow(
             }
         }
         Icon(
-            imageVector = Icons.AutoMirrored.Rounded.OpenInNew,
+            imageVector = trailingIcon,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
             modifier = Modifier.size(15.dp)

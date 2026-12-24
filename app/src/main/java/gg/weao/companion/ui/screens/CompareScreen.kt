@@ -196,7 +196,7 @@ fun CompareScreen(
             TopAppBar(
                 title = { Text(stringResource(R.string.compare_title)) },
                 navigationIcon = {
-                    IconButton(onClick = onBack, modifier = Modifier.padding(start = 4.dp).glass()) {
+                    IconButton(onClick = onBack, modifier = Modifier.padding(start = 8.dp).glass()) {
                         Icon(
                             imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
                             contentDescription = null

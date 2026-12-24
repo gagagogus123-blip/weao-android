@@ -26,7 +26,7 @@
 
 <p align="center">
   <a href="https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk">
-    <img src="https://img.shields.io/badge/Download_WEAO.apk_(v1.10.32)-64A9FF?style=for-the-badge&logo=android&logoColor=06132B" alt="Download APK">
+    <img src="https://img.shields.io/badge/Download_WEAO.apk_(v1.10.33)-64A9FF?style=for-the-badge&logo=android&logoColor=06132B" alt="Download APK">
   </a>
   &nbsp;
   <a href="https://gagagogus123-blip.github.io/weao-android/">
@@ -41,6 +41,12 @@
 > **Unofficial client.** Not affiliated with WEAO, Vienna Softworks, or Roblox. Names, logos, and data belong to their respective owners. This app never injects into Roblox, bypasses anti-cheat, or executes scripts — it is an informational tracker for public data.
 
 ---
+
+## What's new in 1.10.33
+
+- Fixed 5 instances of broken separator encoding (`В·` → `·`) in `ExploitDetailScreen`, balanced top-bar icon sizing, and harmonized `Buy` & `Keys for rubles` buttons.
+- Preserved capitalized month names in `Versions` (`December 15`, `October 22`).
+- Removed the opaque bottom slab and streamlined toggles in `FilterSheet`; brought cohesive glass surfaces & theme-aware light contrast to `KeyMarketsScreen`, `VersionsScreen`, and `SwipeDeckScreen`; pinned `Cancel / Save` in the script editor; replaced the external-link icon on `Check for updates` with a chevron.
 
 ## What's new in 1.10.32
 
@@ -80,14 +86,14 @@ More screenshots live in [`screenshots/`](screenshots/) and on the [project webs
 
 ## Download & Install
 
-**Latest release: `1.10.32`** (`versionCode = 64`) · Android 8.0+ · `4.19 MB` · free & open source
+**Latest release: `1.10.33`** (`versionCode = 65`) · Android 8.0+ · `4.19 MB` · free & open source
 
 - [**Download WEAO.apk**](https://github.com/gagagogus123-blip/weao-android/releases/latest/download/WEAO.apk)
-- [Release v1.10.32](https://github.com/gagagogus123-blip/weao-android/releases/tag/v1.10.32)
+- [Release v1.10.33](https://github.com/gagagogus123-blip/weao-android/releases/tag/v1.10.33)
 - [All releases](https://github.com/gagagogus123-blip/weao-android/releases)
 
 ```text
-SHA-256: D5699B5F13FD6FA73FBB107602DF6FA14ED585189743139DAD7EEF017E6433BC
+SHA-256: 71B591A5F942E4E25BDF535EB81A57219282BE12A97256A493776027F8D51EBB
 ```
 
 Install via ADB:
@@ -96,7 +102,7 @@ Install via ADB:
 adb install -r WEAO.apk
 ```
 
-Updates keep all app data (`package` and signing key remain identical, `versionCode` incremented to `64`). Direct distribution via GitHub Releases is intentional since Google Play forbids self-updating apps outside the store.
+Updates keep all app data (`package` and signing key remain identical, `versionCode` incremented to `65`). Direct distribution via GitHub Releases is intentional since Google Play forbids self-updating apps outside the store.
 
 ## Privacy
 
